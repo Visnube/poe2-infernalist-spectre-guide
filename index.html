@@ -1,0 +1,3788 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151c28' stroke='%23e8833a' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-size='22' font-weight='800' text-anchor='middle' fill='%23f59e0b'%3EPoE2%3C/text%3E%3C/svg%3E" />
+  <title>PoE 2 v1.0 Build Cockpit — Witch Infernalist (Hands-Free Bind Spectre)</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elevated: #111620;
+      --panel: #151c28;
+      --panel-hover: #1b2434;
+      --panel-alt: #0f141d;
+      --border: #263145;
+      --border-bright: #364663;
+      --text: #e6ecf5;
+      --text-dim: #9aa7bd;
+      --text-muted: #68768f;
+      --amber: #f59e0b;
+      --amber-deep: #e8833a;
+      --amber-glow: rgba(245, 158, 11, 0.16);
+      --spirit: #38bdf8;
+      --spirit-glow: rgba(56, 189, 248, 0.15);
+      --es: #60a5fa;
+      --life: #ef4444;
+      --auto: #22c55e;
+      --auto-glow: rgba(34, 197, 94, 0.14);
+      --boss: #f59e0b;
+      --unique: #af6025;
+      --rare: #facc15;
+      --magic: #60a5fa;
+      --gem-r: #e05252;
+      --gem-g: #49b665;
+      --gem-b: #5b93e6;
+      --gem-y: #38bdf8;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #141a26 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(11, 14, 20, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(232, 131, 58, 0.25), rgba(56, 189, 248, 0.18));
+      border: 1px solid var(--amber-deep);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--amber);
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 18px rgba(232, 131, 58, 0.18);
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-bright);
+      background: var(--panel);
+      color: var(--text-dim);
+    }
+
+    .pill.auto { border-color: rgba(34, 197, 94, 0.45); background: var(--auto-glow); color: #86efac; }
+    .pill.boss { border-color: rgba(245, 158, 11, 0.45); background: var(--amber-glow); color: #fcd34d; }
+    .pill.hybrid { border-color: rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.12); color: #93c5fd; }
+    .pill.spirit { border-color: rgba(56, 189, 248, 0.45); background: var(--spirit-glow); color: #7dd3fc; }
+    .pill.v1 { border-color: rgba(232, 131, 58, 0.6); background: rgba(232, 131, 58, 0.18); color: #fed7aa; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--panel);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover { background: var(--panel-hover); border-color: var(--amber); }
+    .btn.primary { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fde68a; }
+    .btn.primary:hover { background: rgba(245, 158, 11, 0.28); }
+    .btn.danger:hover { border-color: var(--life); color: #fca5a5; }
+    .btn.sm { padding: 4px 8px; font-size: 11px; }
+
+    /* Sticky Phase Timeline */
+    .phase-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13, 17, 25, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+
+    .phase-bar {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .phase-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .phase-btn:hover {
+      border-color: var(--border-bright);
+      background: var(--panel-hover);
+    }
+
+    .phase-btn.active {
+      border-color: var(--amber);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(21, 28, 40, 0.95));
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28);
+    }
+
+    .phase-step {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .phase-btn.active .phase-step { color: var(--amber); }
+    .phase-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .phase-lvl { font-size: 11px; color: var(--text-dim); }
+
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 20px 48px;
+    }
+
+    /* Focus Action Banner */
+    .focus-banner {
+      background: linear-gradient(90deg, rgba(232, 131, 58, 0.13), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .focus-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .focus-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .focus-col {
+      background: rgba(11, 14, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .focus-col.col-gear { border-top: 3px solid var(--life); }
+    .focus-col.col-tree { border-top: 3px solid var(--spirit); }
+    .focus-col.col-gems { border-top: 3px solid var(--auto); }
+
+    .focus-col-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (max-width: 920px) {
+      .focus-grid { grid-template-columns: 1fr; }
+    }
+
+    .focus-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .focus-item:hover { border-color: var(--amber); }
+    .focus-item.done { opacity: 0.62; border-color: rgba(34, 197, 94, 0.45); }
+    .focus-item.done .focus-text { text-decoration: line-through; color: var(--text-dim); }
+    .focus-item input { margin-top: 3px; accent-color: var(--auto); cursor: pointer; }
+    .focus-text { font-size: 12.5px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--text-dim);
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 6px 6px 0 0;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .tab-btn.active {
+      color: var(--amber);
+      background: var(--panel);
+      border-color: var(--border);
+      border-bottom-color: var(--amber);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted { color: var(--text-dim); font-size: 12px; }
+
+    /* Paperdoll (poe.ninja style) */
+    .paperdoll-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gear-slot {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 76px;
+    }
+
+    .gear-slot:hover { background: var(--panel-hover); border-color: var(--border-bright); }
+    .gear-slot.selected { box-shadow: 0 0 0 2px var(--amber); border-color: var(--amber); }
+    .gear-slot.rarity-unique { border-left: 3px solid var(--unique); }
+    .gear-slot.rarity-rare { border-left: 3px solid var(--rare); }
+    .gear-slot.rarity-magic { border-left: 3px solid var(--magic); }
+    .gear-slot.equipped { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.55); }
+
+    .slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .slot-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .slot-check-badge {
+      font-size: 10px;
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .slot-status-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .slot-status-crit { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .slot-status-warn { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .slot-status-ok { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+
+    .current-gear-box {
+      border-radius: 6px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      border: 1px solid var(--border-bright);
+      background: rgba(15, 20, 29, 0.9);
+    }
+    .current-gear-box.crit { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.08); }
+    .current-gear-box.warn { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.08); }
+    .current-gear-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.07); }
+
+    .slot-item-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .rarity-unique .slot-item-name { color: #e08d4f; }
+    .rarity-rare .slot-item-name { color: #fde047; }
+    .rarity-magic .slot-item-name { color: #93c5fd; }
+
+    .slot-top-stat {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: auto;
+    }
+
+    /* Slot Inspector */
+    .inspector {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .stat-rank-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .stat-rank-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 6px 8px;
+      border-radius: 5px;
+      border: 1px solid rgba(38, 49, 69, 0.65);
+    }
+
+    .rank-num {
+      min-width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--amber-glow);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .compare-col {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .compare-col strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    /* Gems / Socket Chains */
+    .gem-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 10px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gem-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .gem-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .gem-main-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .socket-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gem-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border-bright);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .gem-chip:hover, .gem-chip.active-gem {
+      border-color: var(--amber);
+      background: var(--panel-hover);
+      transform: translateY(-1px);
+    }
+
+    .socket-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px currentColor;
+    }
+
+    .sock-r { background: var(--gem-r); color: var(--gem-r); }
+    .sock-g { background: var(--gem-g); color: var(--gem-g); }
+    .sock-b { background: var(--gem-b); color: var(--gem-b); }
+    .sock-y { background: var(--gem-y); color: var(--gem-y); }
+
+    .link-dash { color: var(--text-muted); font-weight: 700; font-size: 12px; }
+
+    .gem-detail-box {
+      margin-top: 10px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Tab 2: Skill Order & SVG Tree */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-row:hover { border-color: var(--border-bright); }
+    .check-row.checked {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.06);
+    }
+    .check-row.selected-node {
+      box-shadow: 0 0 0 2px var(--amber);
+      border-color: var(--amber);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--auto);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      background: var(--panel);
+      border: 1px solid var(--border-bright);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .callout {
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-top: 12px;
+      border: 1px solid;
+    }
+
+    .callout.warn {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    .callout.info {
+      background: rgba(56, 189, 248, 0.09);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #bae6fd;
+    }
+
+    .svg-tree-wrap {
+      background: radial-gradient(circle at center, #121926 0%, #0a0d13 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .svg-node { cursor: pointer; transition: all 0.15s; }
+    .svg-node:hover circle { stroke-width: 3.5; }
+
+    /* Tab 3: Spirit Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .input-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-pair input[type="range"] {
+      flex: 1;
+      accent-color: var(--spirit);
+    }
+
+    .num-input, .select-input, .text-input {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .num-input { width: 84px; text-align: right; font-family: var(--mono); }
+    .select-input { width: 100%; }
+
+    .spirit-bar-outer {
+      height: 24px;
+      background: #0a0d13;
+      border: 1px solid var(--border-bright);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0;
+    }
+
+    .spirit-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #081018;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .kpi-box {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      font-family: var(--mono);
+    }
+
+    .kpi-lbl { font-size: 11px; color: var(--text-dim); }
+
+    .army-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper button {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--border-bright);
+      background: var(--panel);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .stepper button:hover { border-color: var(--amber); }
+
+    /* Tab 4: Spectre DB */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .spectre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .spectre-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spectre-card.recommended {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.04);
+    }
+
+    /* Tab 5: Readiness & Notes */
+    .readiness-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .status-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .st-crit { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .st-ok { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .st-top { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+
+    .notes-area {
+      width: 100%;
+      min-height: 240px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .notes-area:focus { outline: none; border-color: var(--amber); }
+
+    /* 1:1 poe.ninja Passive Tree Workspace */
+    .tree-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .tree-stage-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--text-dim);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stage-btn:hover { border-color: var(--amber); color: var(--text); }
+    .stage-btn.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+    .stage-pts {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tree-tools-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .tree-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 230px;
+      flex: 1;
+      max-width: 340px;
+    }
+    .tree-search-wrap input {
+      width: 100%;
+      padding-right: 54px;
+    }
+    .tree-search-count {
+      position: absolute;
+      right: 8px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--amber);
+      pointer-events: none;
+    }
+
+    .tree-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .tree-canvas-wrap {
+      position: relative;
+      height: 660px;
+      background: radial-gradient(circle at center, #111927 0%, #070a10 100%);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .tree-canvas-wrap.is-fullscreen {
+      position: fixed;
+      inset: 10px;
+      height: auto;
+      z-index: 200;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78);
+    }
+
+    #poeTreeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #poeTreeCanvas:active { cursor: grabbing; }
+
+    .tree-legend {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(11, 14, 20, 0.88);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; color: var(--text-dim); }
+    .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .tree-hud-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(11, 14, 20, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .tree-tooltip {
+      position: absolute;
+      z-index: 30;
+      max-width: 310px;
+      background: rgba(11, 14, 22, 0.96);
+      border: 1px solid var(--amber);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      pointer-events: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+    .tree-tooltip.interactive {
+      pointer-events: auto;
+      max-width: calc(100% - 20px);
+    }
+    .tree-tooltip .tt-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .tree-tooltip .tt-title { font-weight: 700; font-size: 13px; color: #fde68a; margin-bottom: 3px; }
+    .tree-tooltip .tt-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tree-tooltip .tt-stats { color: #93c5fd; display: flex; flex-direction: column; gap: 2px; }
+
+    .tree-sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      height: 660px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .node-jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .node-jump-item {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+    .node-jump-item:hover { border-color: var(--amber); background: var(--panel-hover); }
+    .node-jump-item.user-done { border-color: rgba(34, 197, 94, 0.55); background: rgba(34, 197, 94, 0.07); }
+
+    .stat-sum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .stat-sum-row {
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(38, 49, 69, 0.55);
+      color: #bfdbfe;
+    }
+
+    @media (max-width: 1120px) {
+      .tree-workspace { grid-template-columns: 1fr; }
+      .tree-canvas-wrap { height: 520px; }
+      .tree-sidebar { height: auto; max-height: 460px; }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #141d2b;
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .dashboard-grid, .two-col, .calc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      input, select, textarea { font-size: 16px; }
+      .btn { min-height: 40px; padding: 8px 12px; }
+      .btn.sm { min-height: 36px; padding: 6px 10px; }
+      .stepper button { width: 38px; height: 38px; font-size: 16px; }
+
+      .topbar { padding: 10px 12px; gap: 10px; }
+      .brand-title h1 { font-size: 14.5px; }
+      .top-actions { width: 100%; }
+
+      .phase-sticky { position: static; padding: 8px 12px; }
+      .phase-bar {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+      .phase-btn {
+        min-width: 195px;
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+      }
+
+      .container { padding: 12px 12px 92px; }
+      .tabs { display: none; }
+
+      .paperdoll-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .compare-box { grid-template-columns: 1fr; }
+
+      .tree-controls-bar { padding: 10px; }
+      .tree-search-wrap { min-width: 100%; max-width: none; }
+      .tree-tools-group { justify-content: flex-start; }
+      .tree-canvas-wrap { height: 56vh; min-height: 360px; max-height: 480px; }
+      .tree-canvas-wrap.is-fullscreen {
+        inset: 0;
+        border-radius: 0;
+        height: 100dvh;
+        max-height: none;
+        z-index: 250;
+      }
+      .tree-hud-hint { display: none; }
+      .tree-legend { left: 8px; right: 8px; bottom: 8px; padding: 5px 8px; gap: 7px; font-size: 10px; }
+
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        background: rgba(11, 14, 20, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-bright);
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-nav-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-dim);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px 2px;
+        min-height: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .mobile-nav-btn .mnav-ico { font-size: 16px; line-height: 1; }
+      .mobile-nav-btn.active {
+        color: var(--amber);
+        background: rgba(245, 158, 11, 0.14);
+      }
+
+      .toast {
+        right: 12px;
+        left: 12px;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">PoE2<br>v1.0</div>
+      <div class="brand-title">
+        <h1>Tenuun (Lvl 33) • Witch Infernalist — Bind Spectre Cockpit <span class="pill v1">Conquerors of Wraeclast (1.0)</span></h1>
+        <div class="brand-sub">
+          <span class="pill auto">🟢 0-Button Map Clear</span>
+          <span class="pill boss">🟡 Pain Offering (Boss Only)</span>
+          <span class="pill hybrid">🔵 520 Life + 472 ES • 189 Spirit</span>
+          <span class="pill spirit">💠 Vassal of K'Tash (Demon Magus)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🔗 poe.ninja: Tenuun (Lvl 33)</a>
+      <button class="btn" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">⬇ Export JSON</button>
+      <button class="btn" id="btnImport" title="Gesichertes JSON wiederherstellen">⬆ Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden />
+      <button class="btn danger" id="btnReset" title="Alle Häkchen und Eingaben zurücksetzen">↺ Reset</button>
+    </div>
+  </header>
+
+  <!-- Sticky Phase Timeline -->
+  <div class="phase-sticky">
+    <div class="phase-bar" id="phaseBar"></div>
+  </div>
+
+  <main class="container">
+    <!-- Dynamic "What do I do NOW?" Banner -->
+    <section class="focus-banner" id="focusBanner"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">1. Build Übersicht (Gear &amp; Gems)</button>
+      <button class="tab-btn" data-tab="skillorder">2. Passive Tree 1:1 (wie poe.ninja)</button>
+      <button class="tab-btn" data-tab="calculator">3. Spirit- &amp; Armee-Rechner</button>
+      <button class="tab-btn" data-tab="spectres">4. Spectre-Datenbank &amp; Fang-Guide</button>
+      <button class="tab-btn" data-tab="readiness">5. Readiness-Check &amp; Notizen</button>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="dashboard-grid">
+        <!-- Left: Gear Paperdoll -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛡️ Gear Paperdoll <span class="muted" id="gearPhaseTag"></span></div>
+            <span class="muted">Klicke einen Slot für Stats &amp; Trade-Suche</span>
+          </div>
+
+          <div class="paperdoll-grid" id="paperdollGrid"></div>
+
+          <div class="inspector" id="slotInspector"></div>
+        </div>
+
+        <!-- Right: Skill & Support Gems -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💎 Skills &amp; Support-Gems (v1.0) <span class="muted" id="gemPhaseTag"></span></div>
+            <span class="muted">Klicke auf einen Gem für Details</span>
+          </div>
+
+          <div id="tenuunSkillCheck" class="callout info" style="margin-top:0; margin-bottom:10px;">
+            <strong>🔎 Tenuun Skill-Check (abgeglichen mit Lvl-97 Hands-Free Meta):</strong>
+            <ul style="margin-left:18px; margin-top:4px; font-size:12px;">
+              <li><strong>Schon S-Tier:</strong> <code>Spectre: Plague Harvester</code> (Endgame-Wespe — unbedingt behalten!), <code>Pain Offering</code> (<code>Danse Macabre</code> + <code>Prolonged Duration I</code>), <code>Skeletal Warrior</code> &amp; <code>Ravenous Swarm</code>.</li>
+              <li><strong>Hands-Free Mega-Combo:</strong> <code>Detonate Dead</code> <strong>NICHT</strong> rauswerfen, sondern <strong>IN <code>Demon Magus</code> sockeln</strong> (<code>+ Rapid Casting II + Magnified Area II</code>) → er sprengt Leichen vollautomatisch! <em>(Wichtig: Gesockelte Magus-Gems manuell nachleveln!)</em></li>
+              <li><strong>Nächste Gem-Upgrades:</strong> <code>Feeding Frenzy II</code> + <code>Rage</code> auf <code>Plague Harvester</code>; später den <code>Muster</code>-Zoo aufbauen (1× <code>Skeletal Storm Mage</code> für Auto-Shock, 1× <code>Skeletal Cleric</code>, 1× <code>Skeletal Brute</code> mit <code>Culling Strike II</code>).</li>
+            </ul>
+          </div>
+
+          <div id="gemListContainer"></div>
+
+          <div class="gem-detail-box" id="gemDetailBox">
+            <strong>Gem-Info:</strong> Klicke oben auf einen Skill- oder Support-Gem, um zu sehen, warum er in PoE 2 v1.0 genau hier verlinkt wird.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 1:1 poe.ninja Passive Tree + Ascendancy & Quests -->
+    <section class="tab-panel" id="tab-skillorder">
+      <div class="tree-controls-bar">
+        <div class="tree-stage-group" id="treeStageBar"></div>
+        <div class="tree-tools-group">
+          <div class="tree-search-wrap">
+            <input type="text" class="text-input" id="treeSearch" placeholder="Suche Node / Stat (z. B. Lord of Horrors, Spirit, ES)..." />
+            <span class="tree-search-count" id="treeSearchCount"></span>
+          </div>
+          <button class="btn sm primary" id="btnTreeFitBuild" title="Auf deinen aktuellen + nächsten Build-Pfad zoomen">🧙 Mein Build</button>
+          <button class="btn sm" id="btnTreeInfernalist" title="Zum Infernalist Ascendancy-Rad springen">🔥 Infernalist</button>
+          <button class="btn sm" id="btnTreeFitAll" title="Kompletten PoE 2 v1.0 Baum anzeigen">🌍 Ganzer Baum</button>
+          <label class="btn sm" style="cursor:pointer;" title="Zukünftigen Level-97-Endgame-Pfad als Vorschau einblenden">
+            <input type="checkbox" id="chkTreePreview" style="accent-color:#2dd4bf;" />
+            Endgame-Vorschau
+          </label>
+          <button class="btn sm" id="btnTreeZoomIn" title="Hineinzoomen">+</button>
+          <button class="btn sm" id="btnTreeZoomOut" title="Herauszoomen">-</button>
+          <button class="btn sm" id="btnTreeFullscreen" title="Vollbild umschalten">⛶ Vollbild</button>
+        </div>
+      </div>
+
+      <div class="tree-workspace">
+        <div class="tree-canvas-wrap" id="treeCanvasWrap">
+          <canvas id="poeTreeCanvas"></canvas>
+          <div class="tree-tooltip" id="treeTooltip"></div>
+          <div class="tree-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:#f59e0b;"></span> Tenuun (Lvl 33)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#22c55e;"></span> Selbst abgehakt ✓</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span> JETZT skillen (Stufe)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#2dd4bf; opacity:0.65;"></span> Endgame-Vorschau</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#ef4444;"></span> Optional Respec (1 Node)</span>
+          </div>
+          <div class="tree-hud-hint">Ziehen = Bewegen • Mausrad = Zoom • Klick auf Node = Abhaken ✓</div>
+        </div>
+
+        <aside class="tree-sidebar" id="treeSidebar">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <strong id="treeStageTitle" style="font-size:13.5px; color:#fde68a;">Stufe</strong>
+              <span class="pill spirit" id="treePointCount">0 / 131 Punkte</span>
+            </div>
+            <div class="muted" id="treeStageDesc" style="margin-top:4px;"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-section-title">
+              <span>👉 Als Nächstes skillen (Klick = Hinzoomen)</span>
+              <span class="muted" id="treeNextCount">0</span>
+            </div>
+            <div class="node-jump-list" id="treeNextList"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-section-title">
+              <span>✓ Bereits auf Tenuun aktiv</span>
+              <span class="muted" id="treeOwnedCount">0</span>
+            </div>
+            <div class="node-jump-list" id="treeOwnedList"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-section-title">
+              <span>📊 Summierte Baum-Stats (Stufe)</span>
+            </div>
+            <div class="stat-sum-list" id="treeAggStats"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="callout info" style="margin-top:0; margin-bottom:14px;">
+        <strong>🔎 Exakter PoB2-Abgleich (Tenuun Lvl 33 vs. Lvl-97-Endgame):</strong>
+        <strong>43 von Tenuun's 44 Nodes</strong> stimmen bereits <strong>1:1</strong> mit dem Level-97-Infernalist-Endgame-Baum (<code>EZMT_Ishaellis</code>) überein!
+        Nur <strong>1 einziger Node</strong> (<code>Spell and Minion Damage</code> #41130, rot markiert) wird später optional umgeskillt — und dein nächster Notable <strong><code>Emboldening Lead</code></strong> ist buchstäblich nur <strong>1 Punkt</strong> entfernt!
+        <br />• <strong>Endgame-Juwelen für die 2 Jewel Sockets (#28544 &amp; #7960):</strong> <code>Prism of Belief</code> (+Minion Skill Level) &amp; <code>Pale Sovereign's Demand</code>.
+      </div>
+
+      <div class="callout warn" style="margin-top:0; margin-bottom:16px;">
+        <strong>⚠️ Wichtig für <code>Lord of Horrors</code> (12% Minion Reservation Efficiency):</strong>
+        In PoE 2 aktualisiert das Skill-Menü die Spirit-Kosten oft erst nach einem Refresh!
+        Nachdem du <strong>Lord of Horrors</strong> geskillt hast: Gehe ins Skills-Menü, stelle deine Minion-Anzahl kurz auf <strong>0</strong> und füge sie dann wieder <strong>+1</strong> hinzu — erst dann greift der Rabatt!
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔥 Infernalist Ascendancy v1.0 (1.–4. Trial)</div>
+            <span class="muted" id="ascProgressLabel">0 / 4 erledigt</span>
+          </div>
+          <div class="checklist" id="ascChecklist"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📜 6-Akte Kampagnen-Pflichtquests (100 Base Spirit)</div>
+            <span class="muted" id="questProgressLabel">0 / 8 erledigt</span>
+          </div>
+          <div class="checklist" id="questChecklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Spirit Calculator -->
+    <section class="tab-panel" id="tab-calculator">
+      <div class="calc-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💠 Dein Spirit &amp; Boni (v1.0)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn sm" id="presetAct2">Akt 2 (~130 Spirit)</button>
+              <button class="btn sm" id="presetAct3">Akt 3 (~190 Spirit)</button>
+              <button class="btn sm" id="presetMaps">Endgame (~380+ Spirit)</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span>Base Spirit (Kampagne max. 100 + Sceptre + Amulett + Chest)</span>
+              <span class="muted" id="lblBaseSpirit">130</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="rngBaseSpirit" min="30" max="500" step="5" />
+              <input type="number" inputmode="numeric" class="num-input" id="numBaseSpirit" min="0" max="1000" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span>Max Life (für Beidat's Will: +1 Spirit pro 25 Life)</span>
+              <span class="muted" id="lblMaxLife">850</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="rngMaxLife" min="300" max="4000" step="25" />
+              <input type="number" inputmode="numeric" class="num-input" id="numMaxLife" min="100" max="10000" />
+            </div>
+          </div>
+
+          <div class="checklist" style="margin-bottom:12px;">
+            <label class="check-row" id="rowBeidat">
+              <input type="checkbox" id="chkBeidat" />
+              <div>
+                <strong>Beidat's Will aktivieren</strong> <span class="pill spirit" id="beidatBonusPill">+0 Spirit</span>
+                <div class="muted">Reserviert in v1.0 <strong>33% deines Max Life</strong> — gibt dafür +1 Max Spirit pro 25 Life. Erst aktivieren, wenn dein Energy Shield + <code>Convalescence</code> stabil sind!</div>
+              </div>
+            </label>
+
+            <label class="check-row" id="rowLordHorrors">
+              <input type="checkbox" id="chkLordHorrors" />
+              <div>
+                <strong>Lord of Horrors (+12% Minion Reservation Efficiency)</strong>
+                <div class="muted">Senkt die Spirit-Kosten pro Minion spürbar.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              <span>Zusätzliche Reservation Efficiency (z. B. Bones of Ullr / Tree) %</span>
+              <span class="muted" id="lblExtraEff">0%</span>
+            </label>
+            <div class="input-pair">
+              <input type="range" id="rngExtraEff" min="0" max="40" step="1" />
+              <input type="number" inputmode="numeric" class="num-input" id="numExtraEff" min="0" max="80" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              👻 Armee-Zusammenstellung
+              <span class="pill auto" id="musterCountPill">Muster-Typen aktiv: 0</span>
+            </div>
+            <button class="btn primary sm" id="btnAutoFillSpectres">✨ Max Spectres auffüllen</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--spirit);" id="kpiTotalSpirit">0</div>
+              <div class="kpi-lbl">Gesamt-Spirit</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--amber);" id="kpiUsedSpirit">0</div>
+              <div class="kpi-lbl">Reserviert</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:var(--auto);" id="kpiFreeSpirit">0</div>
+              <div class="kpi-lbl">Freier Spirit</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" style="color:#fde047;" id="kpiMaxSpectres">0</div>
+              <div class="kpi-lbl">Max Spectres</div>
+            </div>
+          </div>
+
+          <div class="spirit-bar-outer" id="spiritBar"></div>
+          <div class="muted" id="nextSpectreHint" style="margin-bottom:12px;"></div>
+
+          <div class="form-row">
+            <label><span>Gewählter Spectre-Typ (v1.0 Spirit-Kosten, schwächere bis -35% günstiger)</span></label>
+            <div style="display:flex; gap:8px;">
+              <select class="select-input" id="selSpectreType">
+                <option value="84">Plague Harvester (Akt 2 Dreadnought — 84 Spirit • Dein S-Tier!)</option>
+                <option value="55">Vaal Guard (Akt 3 Utzaal — ~55 Spirit • Günstigere Alternative)</option>
+                <option value="50">Gelid Zealot (Akt 3 Utzaal / Aggorat — ~50 Spirit)</option>
+                <option value="55">Powered Zealot (Akt 6 Etched Ravine / Maps — ~55 Spirit)</option>
+                <option value="60">Maraketh Marksman (Endgame Maps — ~60 Spirit)</option>
+                <option value="40">Quill Crab / Utility Spectre (v1.0 bis -35% Kosten — ~40 Spirit)</option>
+              </select>
+              <input type="number" inputmode="numeric" class="num-input" id="numSpectreCost" min="20" max="150" title="Manuelle Spirit-Kosten" />
+            </div>
+          </div>
+
+          <div class="army-row">
+            <div>
+              <strong>Bind Spectre (Hauptarmee)</strong>
+              <div class="muted" id="lblEffSpectreCost">Effektive Kosten: 55 Spirit / Spectre</div>
+            </div>
+            <div class="stepper">
+              <button type="button" id="decSpectres">-</button>
+              <strong style="min-width:24px; text-align:center;" id="cntSpectres">2</strong>
+              <button type="button" id="incSpectres">+</button>
+            </div>
+          </div>
+
+          <div class="army-row">
+            <div>
+              <strong>Skeletal Cleric (Auto-Heiler &amp; +1 Muster-Typ)</strong>
+              <div class="muted" id="lblEffClericCost">Base ~25 Spirit / Cleric</div>
+            </div>
+            <div class="stepper">
+              <button type="button" id="decClerics">-</button>
+              <strong style="min-width:24px; text-align:center;" id="cntClerics">1</strong>
+              <button type="button" id="incClerics">+</button>
+            </div>
+          </div>
+
+          <div class="army-row">
+            <div>
+              <strong>Skeletal Arsonist / Sniper (Übergang + Muster-Typ)</strong>
+              <div class="muted">Base ~36 Spirit / Stück (ab Akt 3 durch Spectres ersetzen — 1x optional für Muster behalten)</div>
+            </div>
+            <div class="stepper">
+              <button type="button" id="decLevelMinions">-</button>
+              <strong style="min-width:24px; text-align:center;" id="cntLevelMinions">0</strong>
+              <button type="button" id="incLevelMinions">+</button>
+            </div>
+          </div>
+
+          <div class="army-row">
+            <div>
+              <strong>Summon Demon Magus (Vassal of K'Tash)</strong>
+              <div class="muted">v1.0 Ascendancy — castet deine gesockelten Flüche/Spells automatisch (+1 Muster-Typ)</div>
+            </div>
+            <span class="pill auto">0 Spirit (Gratis)</span>
+          </div>
+
+          <div class="army-row">
+            <div>
+              <strong>Summon Infernal Hound (Loyal Hellhound)</strong>
+              <div class="muted">Optionaler Tank-Hund (in 1.0 kein Companion mehr, direkte Befehle, +1 Muster-Typ)</div>
+            </div>
+            <span class="pill auto">0 Spirit (Gratis)</span>
+          </div>
+
+          <label class="army-row" style="cursor:pointer;">
+            <div>
+              <strong>Ravenous Swarm (30 Spirit)</strong>
+              <div class="muted">v1.0 Buff: 40% schneller &amp; läuft permanent! Ideal mit <code>Armor Demolisher</code></div>
+            </div>
+            <input type="checkbox" id="chkRavenousSwarm" style="width:16px;height:16px;accent-color:var(--spirit);" />
+          </label>
+
+          <label class="army-row" style="cursor:pointer;">
+            <div>
+              <strong>Convalescence (30 Spirit)</strong>
+              <div class="muted">v1.0 ES-Recharge-Sustain (ersetzt altes Grim Feast für Energy Shield!)</div>
+            </div>
+            <input type="checkbox" id="chkConvalescence" style="width:16px;height:16px;accent-color:var(--spirit);" />
+          </label>
+
+          <label class="army-row" style="cursor:pointer;">
+            <div>
+              <strong>Raging Spirits (30 Spirit)</strong>
+              <div class="muted">Optionale Auto-Fire-Skulls (+1 Muster-Typ bei Fire-Hybrid)</div>
+            </div>
+            <input type="checkbox" id="chkRagingSpirits" style="width:16px;height:16px;accent-color:var(--spirit);" />
+          </label>
+
+          <label class="army-row" style="cursor:pointer;">
+            <div>
+              <strong>Blasphemy + Curse (60 Spirit)</strong>
+              <div class="muted">Optional — mit <code>Demon Magus</code> (0 Spirit) meist gar nicht mehr nötig!</div>
+            </div>
+            <input type="checkbox" id="chkBlasphemy" style="width:16px;height:16px;accent-color:var(--spirit);" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Spectre DB -->
+    <section class="tab-panel" id="tab-spectres">
+      <div class="callout info" style="margin-top:0; margin-bottom:14px;">
+        <strong>🎯 So funktioniert <code>Bind Spectre</code> in PoE 2 v1.0:</strong>
+        <ul style="margin-left:18px; margin-top:4px;">
+          <li><strong>v1.0 Spirit-Reduktion:</strong> Monster mit weniger Leben/Basis-Schaden kosten jetzt bis zu <strong>35% weniger Spirit</strong>!</li>
+          <li><strong>Leiche binden &amp; Gem-Lock:</strong> Töte das Wunsch-Monster (nicht sprengen/shattern) und wirke <code>Bind Spectre</code> — der Gem verwandelt sich dauerhaft in ein Reviving Minion dieses Monsters.</li>
+          <li><strong>Gem zurücksetzen / tauschen:</strong> Willst du ein anderes Monster binden? Du kannst einen gebundenen Gem über die <strong>Reforge Bench / Vendor</strong> wieder zurücksetzen oder einfach einen frischen <code>Bind Spectre</code>-Gem nutzen.</li>
+          <li><strong>Muster-Tipp:</strong> Unterschiedliche Spectres zählen in v1.0 zusammen meist nur als <em>ein</em> Typ für <code>Muster</code> — echte Vielfalt holst du über <code>Demon Magus</code>, <code>Skeletal Cleric</code>, <code>Skeletal Warrior</code> (Zepter) &amp; <code>Infernal Hound</code>. Exakte Zonen-Spawns findest du bei Bedarf auch im <code>poe2spectrewiki.com</code>.</li>
+        </ul>
+      </div>
+
+      <div class="filter-bar" id="spectreFilters">
+        <button class="btn primary" data-filter="all">Alle Spectres</button>
+        <button class="btn" data-filter="early">Akt 3 Einstieg (Nächster Schritt!)</button>
+        <button class="btn" data-filter="mid">Akt 4–6 / Midgame</button>
+        <button class="btn" data-filter="endgame">Endgame T15+</button>
+      </div>
+
+      <div class="spectre-grid" id="spectreGrid"></div>
+    </section>
+
+    <!-- TAB 5: Readiness & Notes -->
+    <section class="tab-panel" id="tab-readiness">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🛡️ Defensive &amp; Resistenzen-Check <span class="muted" id="readinessPhaseTag"></span></div>
+            <span class="muted">Vergleicht deine Werte mit dem aktuellen v1.0 Phasen-Ziel</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+            <div class="form-row">
+              <label><span>Fire Res %</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statFireRes" />
+            </div>
+            <div class="form-row">
+              <label><span>Cold Res %</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statColdRes" />
+            </div>
+            <div class="form-row">
+              <label><span>Lightning Res %</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statLightRes" />
+            </div>
+            <div class="form-row">
+              <label><span>Chaos Res %</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statChaosRes" />
+            </div>
+            <div class="form-row">
+              <label><span>Max Life</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statLife" />
+            </div>
+            <div class="form-row">
+              <label><span>Energy Shield</span></label>
+              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statES" />
+            </div>
+          </div>
+
+          <div class="readiness-grid" id="readinessOutput"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 Persönlicher Build-Notizblock</div>
+            <span class="muted">Speichert automatisch im Browser</span>
+          </div>
+          <textarea class="notes-area" id="userNotes" placeholder="Hier kannst du Trade-Links, aktuelle Upgrades, gewünschte Spirit-Ziele oder Boss-Notizen festhalten..."></textarea>
+          <div class="callout info">
+            <strong>💡 Tipp für den 2. Monitor:</strong> Du kannst diese HTML-Datei jederzeit als Lesezeichen speichern. Alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn active" data-tab="overview"><span class="mnav-ico">🛡️</span><span>Build</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="skillorder"><span class="mnav-ico">🌳</span><span>Tree</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="calculator"><span class="mnav-ico">💠</span><span>Spirit</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="spectres"><span class="mnav-ico">👻</span><span>Spectre</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="readiness"><span class="mnav-ico">✅</span><span>Check</span></button>
+  </nav>
+
+  <div class="toast" id="toast">Gespeichert</div>
+
+  <script src="tree-data-1.0.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_1";
+      const LEGACY_STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_0";
+
+      const PHASES = [
+        {
+          id: "p1",
+          step: "Phase 1",
+          name: "Akt 1–2 (Start & Basis)",
+          lvl: "Level 1–28",
+          focus: [
+            { id: "p1_f1", col: "gear", text: "Rattling Sceptre (gratis Skeletal Warriors) + Boots mit Movement Speed & Lightning Res." },
+            { id: "p1_f2", col: "tree", text: "Akt 1 (Freythorn): 'The King in the Mists' → Gembloom Skull (+30 Spirit). Ende Akt 2: Trial of the Sekhemas." },
+            { id: "p1_f3", col: "gems", text: "Skeletal Snipers / Arsonists + Ende Akt 2 (Dreadnought): Spectre 'Plague Harvester' fangen!" }
+          ],
+          targets: { res: 30, chaos: -10, life: 450, es: 150, spirit: 110 }
+        },
+        {
+          id: "p2",
+          step: "Phase 2 • Dein Stand ⭐",
+          name: "Ende Akt 2 → Akt 3",
+          lvl: "Level 28–45",
+          focus: [
+            { id: "p2_f1", col: "gear", text: "🚨 Belt (iLvl 5!) & Gale Nail Ring sofort tauschen gegen Max Life + Lightning/Cold Res (-60% / -25% fixen!)." },
+            { id: "p2_f2", col: "gear", text: "👟 'Vortex Trail' Boots (0% MS!) gegen 15–25% Movement Speed + Res tauschen & Topaz Charm in 2. Slot legen." },
+            { id: "p2_f3", col: "tree", text: "Akt 2 Quest 'Sisters of Garukhan' (+10% Light Res) nachholen; im Tree zuerst 'Emboldening Lead' (1 Punkt!) → 'Profane Commander' → 'Relentless Fallen' → 'Lord of Horrors'." },
+            { id: "p2_f4", col: "tree", text: "Akt 3 (Azak Bog): Ignagduk (+30 Spirit = 219 Spirit!) & 2. Ascendancy Trial → 'Altered Flesh'." },
+            { id: "p2_f5", col: "gems", text: "👻 'Plague Harvester' BEHALTEN (S-Tier!) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
+            { id: "p2_f6", col: "gems", text: "🔥 'Detonate Dead' IN den 'Demon Magus' sockeln (+ Rapid Casting II + Magnified Area II) → sprengt Leichen vollautomatisch!" }
+          ],
+          targets: { res: 50, chaos: 0, life: 800, es: 450, spirit: 160 }
+        },
+        {
+          id: "p3",
+          step: "Phase 3",
+          name: "Akt 4–6 → Early Maps",
+          lvl: "Level 46–70",
+          focus: [
+            { id: "p3_f1", col: "gear", text: "Sceptre (+3 Minion Skills & Spirit), 'Ash Crown' / +2 Minion Helm & auf 'Prism Guardian' Shield / 'Bones of Ullr' sparen." },
+            { id: "p3_f2", col: "tree", text: "Akt 5 (Blighted Crypt): Gemcrust Skull (+40 Spirit = 100 Kampagnen-Spirit!), Jewel Socket #1 & 3. Trial → 'Beidat's Will'." },
+            { id: "p3_f3", col: "gems", text: "'Muster'-Zoo komplettieren: Plague Harvester + 1× Storm Mage (Shock) + 1× Cleric + 'Convalescence' (Second Wind III)." }
+          ],
+          targets: { res: 75, chaos: 20, life: 1200, es: 1800, spirit: 260 }
+        },
+        {
+          id: "p4",
+          step: "Phase 4",
+          name: "Endgame T15+ (Full Hands-Free)",
+          lvl: "Level 71–95+",
+          focus: [
+            { id: "p4_f1", col: "gear", text: "'Prism Guardian' + 'Bones of Ullr' + +4/+5 Minion Sceptre (500–600 Spirit) & 5k–10k+ ES + 'Prism of Belief' Juwel." },
+            { id: "p4_f2", col: "tree", text: "4. Trial → 'Beidat's Hand' + restliche ES/Barrier-Cluster (131 Punkte nach Lvl-97-Vorbild)." },
+            { id: "p4_f3", col: "gems", text: "4+× Plague Harvester (Muster + Rage III + Dialla's Desire + Uul-Netol's), Magus-DD (Romira's), Brute (Culling Strike II), Boss-Only Pain Offering." }
+          ],
+          targets: { res: 75, chaos: 50, life: 1500, es: 5000, spirit: 380 }
+        }
+      ];
+
+      const GEAR_SLOTS = [
+        {
+          id: "sceptre", label: "Weapon (Mainhand)",
+          current: { item: "Corruption Spell (Rattling Sceptre, 127 Spirit)", status: "warn", badge: "⚠️ UPGRADE", note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!" },
+          phases: {
+            p1: { name: "Rattling Sceptre", rarity: "rare", topStat: "+1–2 Minion Skills / Spirit", budget: "Rattling Sceptre (Shop/Drop) mit +1 Minion Skills", endgame: "Rattling Sceptre mit +2 Minion Skills & Spirit%", trade: "+Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
+              ["+Level of all Minion Skills", "Stärkster Damage-Stat im ganzen Spiel für Minions."],
+              ["#% increased Spirit", "Mehr Spirit = mehr Spectres & Support-Minions."],
+              ["Allies in your Presence deal #% increased Damage", "Bufft alle Minions permanent ohne Button."],
+              ["Allies in your Presence have #% increased Attack/Cast Speed", "Macht Clear & Boss-DPS spürbar schneller."]
+            ]},
+            p2: { name: "Rattling Sceptre", rarity: "rare", topStat: "+2 Minion Skills & Spirit", budget: "Rattling Sceptre (+2 Minion Skills, gratis Skeletal Warriors für Muster!)", endgame: "+3 Minion Skills + Spirit% + Allies Damage", trade: "+2 to Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
+              ["+2 to Level of all Minion Skills", "Massiver Schadenssprung für Vaal Guards / Gelid Zealots."],
+              ["#% increased Spirit / +Max Spirit", "Jeder Punkt hilft auf dem Weg zum nächsten Spectre."],
+              ["Allies in your Presence deal #% increased Damage", "Passive Aura direkt vom Zepter."],
+              ["Gratis Skeletal Warriors", "Zählen in v1.0 als eigener Minion-Typ für 'Muster' und als Ziel für 'Pain Offering'!"]
+            ]},
+            p3: { name: "Rattling Sceptre", rarity: "rare", topStat: "+3–4 Minion Skills & 40%+ Spirit", budget: "+3 Minion Skills + Allies Damage", endgame: "+4 Minion Skills + High Spirit + Cast/Attack Speed Aura", trade: "+3 to Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence have #% increased Attack and Cast Speed", stats: [
+              ["+3/+4 to Level of all Minion Skills", "Hauptziel ab Akt 5–6 / Early Maps."],
+              ["#% increased Spirit", "Skaliert deinen Basis-Spirit enorm."],
+              ["Allies in your Presence Attack/Cast Speed", "Bestes DPS-Suffix für deine Spectres."],
+              ["Allies in your Presence Crit / Damage", "Zusätzlicher passiver Multiplikator."]
+            ]},
+            p4: { name: "Omen / Rattling Sceptre", rarity: "rare", topStat: "+5 Minion Skills & 50%+ Spirit", budget: "+4 Minion Skills + Spirit%", endgame: "+5 Minion Skills, 55%+ Spirit, Allies Attack/Cast Speed & Damage", trade: "+5 to Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage\nAllies in your Presence have #% increased Attack and Cast Speed", stats: [
+              ["+5 to Level of all Minion Skills", "Endgame-BiS für maximalen Spectre-Grundschaden."],
+              ["50%+ increased Spirit", "Ermöglicht volle Spectre-Armee + Ravenous Swarm + Convalescence."],
+              ["Allies in your Presence Attack & Cast Speed", "Skaliert Boss-DPS extrem."],
+              ["Allies in your Presence Damage / Crit Chance", "Perfekter Feinschliff."]
+            ]}
+          }
+        },
+        {
+          id: "offhand", label: "Offhand (Focus / Shield)",
+          current: { item: "Sol Chant (Engraved Focus, 43 ES)", status: "ok", badge: "✓ SOLIDE", note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res." },
+          phases: {
+            p1: { name: "Energy Shield Focus", rarity: "rare", topStat: "+ES & Elemental Res", budget: "Beliebiger Focus mit Energy Shield & Resistenzen", endgame: "Oaksworn (Unique) oder Rare High-ES Focus", trade: "+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
+              ["Maximum Energy Shield", "Erster Puffer über deinem Leben."],
+              ["Elemental Resistances", "Hält dich bei Bossen am Leben."],
+              ["Maximum Life", "Gut für Überleben & später Beidat's Will."]
+            ]},
+            p2: { name: "Oaksworn / ES Focus", rarity: "unique", topStat: "+50 Spirit (Oaksworn) oder High ES", budget: "Rare Focus mit ES + ES Recharge + Resistenzen", endgame: "Oaksworn (Sigil Crest Shield) für +50 Spirit & Chaos Res!", trade: "Oaksworn\n(oder Rare Focus: Maximum Energy Shield + Faster Start of Energy Shield Recharge)", stats: [
+              ["+50 to Spirit (Oaksworn)", "Falls du ein günstiges Oaksworn findest: direkt +1 Spectre!"],
+              ["Block Chance / Chaos Resistance", "Macht das Herumlaufen in Akt 3 extrem entspannt."],
+              ["Alternative: Rare Focus", "Mit +ES, Faster Start of ES Recharge & +Minion Level/Damage."]
+            ]},
+            p3: { name: "Prism Guardian / High-ES Focus", rarity: "unique", topStat: "Massiv Spirit über Max Life!", budget: "Oaksworn Shield oder High-ES Focus", endgame: "Prism Guardian (Intricate Crest Shield — Unique) für riesigen Spirit-Pool!", trade: "Prism Guardian\n(oder Focus: +# to Maximum Energy Shield + #% increased ES Recharge Rate)", stats: [
+              ["Prism Guardian (v1.0 Meta Shield)", "Skaliert Spirit direkt über dein Max Life — zusammen mit Beidat's Will der Schlüssel für 4+ Plague Harvester!"],
+              ["Alternative: High-ES Focus", "Mit ES Recharge Rate & +Minion Skills, falls du noch ohne Life-Spirit spielst."],
+              ["Elemental / Chaos Resistances", "Schließt Resi-Lücken bis 75%."]
+            ]},
+            p4: { name: "Prism Guardian", rarity: "unique", topStat: "500–600 Spirit Endgame-Ziel!", budget: "Prism Guardian (Unique Shield)", endgame: "Prism Guardian (Intricate Crest Shield) + Block + Max Life Gear", trade: "Prism Guardian", stats: [
+              ["Prism Guardian (BiS Shield)", "Ermöglicht 500–600 Spirit für 4+ Plague Harvesters + vollen Muster-Zoo + Convalescence."],
+              ["36%+ Block + Raise Shield", "Sehr hohe Überlebensfähigkeit bei Bossen."]
+            ]}
+          }
+        },
+        {
+          id: "helmet", label: "Helmet",
+          current: { item: "Brood Glance (Chain Tiara, 73 ES)", status: "warn", badge: "⚠️ UPGRADE", note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res." },
+          phases: {
+            p1: { name: "ES / Life Helmet", rarity: "rare", topStat: "Life + Resistances", budget: "Drop-Helm mit Leben & Resi", endgame: "Ash Crown (Unique) oder +1 Minion Helmet", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Maximum Life", "Basis-Überleben in Akt 1–2."],
+              ["Elemental Resistances", "Besonders Lightning Res für Akt 2 Endboss!"],
+              ["Energy Shield", "Extra Puffer."]
+            ]},
+            p2: { name: "Ash Crown / +Minion Helm", rarity: "unique", topStat: "+1–2 Minion Skills & Life/ES", budget: "Ash Crown (+1 Minion Skills Unique, super günstig!) oder Rare ES-Helm", endgame: "Rare ES-Helm mit +2 Minion Skills + ES + Life + Res", trade: "Ash Crown\n(oder Rare Helmet: +# to Level of all Minion Skills + Energy Shield)", stats: [
+              ["Ash Crown / +Minion Skills", "Ash Crown liefert zuverlässig +1 Minion Skills in der Kampagne; Rare Helme bis +2."],
+              ["Maximum Energy Shield & Life", "Schützt vor One-Shots in Akt 3."],
+              ["Elemental Resistances", "Ziel: 50%+ auf alles."]
+            ]},
+            p3: { name: "Minion ES Helmet", rarity: "rare", topStat: "+2 Minion Skills & 250+ ES", budget: "Ash Crown oder +2 Minion Skills + 1 Res", endgame: "+2 Minion Skills + 300+ ES + Max Life + Dual Res", trade: "+2 to Level of all Minion Skills\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["+2 to Level of all Minion Skills", "Pflichtstat auf dem Helm ab Akt 5–6 / Maps."],
+              ["High Energy Shield + Max Life", "Synergiert mit Beidat's Will & Convalescence."],
+              ["Elemental / Chaos Res", "Hält Resistenzen auf 75%."]
+            ]},
+            p4: { name: "Endgame Crown / Tiara", rarity: "rare", topStat: "+2 Minion Skills & 400+ ES", budget: "+2 Minion Skills + 280 ES", endgame: "+2 Minion Skills, 400+ ES, Max Life, Chaos Res", trade: "+2 to Level of all Minion Skills\n+# to Maximum Energy Shield\n+# to Chaos Resistance", stats: [
+              ["+2 Minion Skills", "Unverzichtbar."],
+              ["400+ Energy Shield", "Essentiell für den 1.0 High-ES Endgame-Pool."],
+              ["Chaos Resistance & Life", "Keine Schwachstellen gegen Chaos-Schaden."]
+            ]}
+          }
+        },
+        {
+          id: "body", label: "Body Armour",
+          current: { item: "Vortex Suit (Mail Vestments, +32 Spirit)", status: "ok", badge: "✓ SOLIDE", note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest." },
+          phases: {
+            p1: { name: "Enfolding Dawn / ES Chest", rarity: "unique", topStat: "+100 Spirit (Enfolding Dawn)", budget: "Rare Chest mit Life + ES + Res", endgame: "Enfolding Dawn (Unique) für riesigen frühen Spirit-Boost", trade: "Enfolding Dawn\n(oder Rare Body Armour: Life + Energy Shield + Resistances)", stats: [
+              ["+100 Spirit (Enfolding Dawn)", "Falls verfügbar, verdoppelt es fast deine Armee in der Kampagne!"],
+              ["Alternative: Rare Body Armour", "Mit Maximum Life, Energy Shield und zwei Resistenzen."]
+            ]},
+            p2: { name: "Enfolding Dawn / Spirit Chest", rarity: "unique", topStat: "Spirit + Life/ES + Res", budget: "Enfolding Dawn (günstig!) oder Rare ES-Rüstung mit +Spirit", endgame: "Rare High-ES Chest mit +45–60 Spirit & Resistenzen", trade: "Enfolding Dawn\n(oder Rare Body Armour: +# to Spirit + Energy Shield + Life)", stats: [
+              ["+Spirit auf der Rüstung", "Body Armour kann direkt Flat Spirit rollen (oder Enfolding Dawn nutzen)."],
+              ["Energy Shield & Max Life", "Wichtigstes Defensive-Teil am Charakter."],
+              ["Elemental Resistances", "Erleichtert das Cap in Akt 3 massiv."]
+            ]},
+            p3: { name: "High-ES Spirit Vestment", rarity: "rare", topStat: "+50 Spirit & 500+ ES", budget: "Enfolding Dawn oder Rare Chest mit +40 Spirit & 350 ES", endgame: "Rare Body Armour: +55 Spirit, 550+ ES, Max Life, Dual Res", trade: "+# to Spirit\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["+# to Spirit (45–60)", "Ersetzt Enfolding Dawn, sobald du viel ES für 1.0-Endgame brauchst."],
+              ["500+ Energy Shield", "Hauptquelle für dein EHP zusammen mit ES Recharge / Convalescence."],
+              ["Max Life + Resistances", "Erhöht Life für Beidat's Will gleich mit!"]
+            ]},
+            p4: { name: "Endgame Vaal/ES Vestment", rarity: "rare", topStat: "+60 Spirit & 800+ ES", budget: "+50 Spirit & 550 ES", endgame: "+60+ Spirit, 800+ ES, Max Life, Chaos & Ele Res", trade: "+# to Spirit\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+              ["60+ Spirit", "Maximale Spirit-Roll auf Body Armour."],
+              ["800+ Energy Shield", "Bringt dich Richtung 8k–10k ES für Arbiter & T15+."],
+              ["Max Life & Chaos Res", "Maximiert Beidat's Will und schützt vor Chaos-Schaden."]
+            ]}
+          }
+        },
+        {
+          id: "amulet", label: "Amulet",
+          current: { item: "Blood Collar (Jade Amulet)", status: "warn", badge: "⚠️ UPGRADE", note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!" },
+          phases: {
+            p1: { name: "Solar Amulet", rarity: "magic", topStat: "+Spirit Implicit & Life", budget: "Solar Amulet (gibt von Natur aus Spirit!)", endgame: "Solar Amulet mit +Spirit & +Minion Skills", trade: "Solar Amulet\n+# to Spirit\n+# to Maximum Life", stats: [
+              ["Solar Amulet Base", "Hat automatisch +10 bis +15 Spirit als Implicit!"],
+              ["Maximum Life / Resistances", "Schließt Lücken und schützt."]
+            ]},
+            p2: { name: "Solar Amulet", rarity: "rare", topStat: "+30–50 Total Spirit", budget: "Solar Amulet mit +Spirit oder +1 Minion Skills", endgame: "Solar Amulet mit +Spirit, +1/+2 Minion Skills, Max Life", trade: "Solar Amulet\n+# to Spirit\n+# to Level of all Minion Skills\n+# to Maximum Life", stats: [
+              ["Implicit + Explicit Spirit", "Amulett ist dein wichtigster Spirit-Slot neben dem Zepter!"],
+              ["+Level of all Minion Skills", "Skaliert deinen gesamten Schaden."],
+              ["Maximum Life & Resistances", "Solide Kampagnen-Defensive."]
+            ]},
+            p3: { name: "Solar Amulet (+Minion & Spirit)", rarity: "rare", topStat: "+50+ Spirit & +2 Minion Skills", budget: "+40 Total Spirit + Life", endgame: "Solar Amulet: +50 Spirit, +2 Minion Skills, Max Life, %ES, Anoint", trade: "Solar Amulet\n+# to Spirit\n+2 to Level of all Minion Skills\n#% increased Maximum Energy Shield", stats: [
+              ["+50+ Total Spirit", "Zwingend für volle Endgame-Armee."],
+              ["+2 to Level of all Minion Skills", "Enormer Schadensmultiplikator."],
+              ["Instill / Anoint", "Spare dir Skillpunkte durch einen verzauberten Notable auf dem Amulett!"]
+            ]},
+            p4: { name: "BiS Solar Amulet", rarity: "rare", topStat: "+60+ Spirit & +3 Minion Skills", budget: "+50 Spirit & +2 Minion Skills", endgame: "Solar Amulet mit +3 Minion Skills, +60 Spirit, %ES & Max Life", trade: "Solar Amulet\n+# to Spirit\n+3 to Level of all Minion Skills\n#% increased Maximum Energy Shield", stats: [
+              ["+3 to Level of all Minion Skills", "Höchster möglicher Roll."],
+              ["+60+ Total Spirit", "Schaltet extra Spectre frei."],
+              ["% increased ES & Max Life", "Perfekt für 1.0 High-ES Infernalist."]
+            ]}
+          }
+        },
+        {
+          id: "gloves", label: "Gloves",
+          current: { item: "Rift Clutches (Jewelled Gloves, 35 ES)", status: "warn", badge: "⚠️ UPGRADE", note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!" },
+          phases: {
+            p1: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + 2x Res", budget: "Handschuhe mit Leben & Resistenzen", endgame: "ES Gloves mit Life + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Maximum Life", "Überleben."],
+              ["Elemental Resistances", "Billigster Slot um Resis auszugleichen."]
+            ]},
+            p2: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + ES + Res", budget: "Rare Handschuhe mit Life + 2 Resistenzen", endgame: "High ES + Max Life + Dual Res", trade: "+# to Maximum Life\n+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
+              ["Maximum Life & Energy Shield", "Mehr EHP für späteres Beidat's Will."],
+              ["Elemental Resistances", "Mindestens 40%+ Gesamt-Resis auf Handschuhen."],
+              ["Attributes (Int/Str/Dex)", "Falls dir Attribute für Gems fehlen."]
+            ]},
+            p3: { name: "ES Gloves", rarity: "rare", topStat: "130+ ES, Life & Res", budget: "90+ ES + Dual Res", endgame: "High ES + Max Life + Chaos/Ele Res", trade: "+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Energy Shield & Life", "Beide Pools pushen."],
+              ["Resistances & Attributes", "Löst Dex/Str-Anforderungen von Support-Gems."]
+            ]},
+            p4: { name: "Endgame ES Gloves", rarity: "rare", topStat: "200+ ES, Life & Chaos Res", budget: "140+ ES + Res", endgame: "200+ ES, Max Life, Chaos Res + Dual Ele Res", trade: "+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+              ["Maximum Energy Shield", "Stark mit ES Recharge Scaling."],
+              ["Chaos + Elemental Res", "Macht Gear-Balancing kinderleicht."]
+            ]}
+          }
+        },
+        {
+          id: "ring1", label: "Ring 1",
+          current: { item: "Gale Nail (Amethyst Ring)", status: "crit", badge: "🚨 TAUSCHEN", note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!" },
+          phases: {
+            p1: { name: "Resi / Life Ring", rarity: "rare", topStat: "Lightning/Fire Res + Life", budget: "Topaz / Ruby Ring mit Life", endgame: "Amethyst / Prismatic Ring mit Life & Dual Res", trade: "+# to Maximum Life\n#% to Lightning Resistance", stats: [
+              ["Elemental Resistances", "In Akt 2 unbedingt Lightning Res stacken!"],
+              ["Maximum Life", "Basis-HP."]
+            ]},
+            p2: { name: "Amethyst / Ele Ring", rarity: "rare", topStat: "Life + Dual Res + Attributes", budget: "Ring mit Max Life + 40%+ Gesamt-Resistenzen", endgame: "Amethyst Ring mit Life, ES, Dual Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Elemental & Chaos Res", "Schützt dich während deine Minions arbeiten."],
+              ["Maximum Life", "Basis-Pool."],
+              ["Dexterity / Strength", "Falls Support-Gems Attribute brauchen."]
+            ]},
+            p3: { name: "Minion / Res Ring", rarity: "rare", topStat: "Life + ES + High Res", budget: "Amethyst Ring mit Life + Dual Res", endgame: "Life, Energy Shield, Faster ES Recharge, Chaos & Ele Res", trade: "+# to Maximum Life\n+# to Maximum Energy Shield\n#% to Chaos Resistance", stats: [
+              ["Maximum Life & ES", "Direkter Push für Beidat's Will + Überleben."],
+              ["Chaos + Ele Resistances", "Cap auf 75% halten."]
+            ]},
+            p4: { name: "Endgame Amethyst Ring", rarity: "rare", topStat: "High Life, ES & Triple Res", budget: "Life + Chaos Res + Dual Ele Res", endgame: "T1 Life, T1 ES, ES Recharge, Chaos Res, Ele Res", trade: "+# to Maximum Life\n+# to Maximum Energy Shield\n#% to Chaos Resistance\n#% to Elemental Resistances", stats: [
+              ["Max Life + Max ES", "Perfekte Hybrid-Stats."],
+              ["Chaos Resistance", "Pflicht für T15+ Maps & Bosse."]
+            ]}
+          }
+        },
+        {
+          id: "ring2", label: "Ring 2",
+          current: { item: "Dusk Spiral (Ruby Ring)", status: "ok", badge: "✓ SOLIDE", note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!" },
+          phases: {
+            p1: { name: "Resi / Mana Ring", rarity: "rare", topStat: "Fire/Cold Res + Life", budget: "Ring mit Resistenzen + Life", endgame: "Dual Res + Life", trade: "+# to Maximum Life\n#% to Fire Resistance", stats: [
+              ["Resistances + Life", "Ausgleich zu Ring 1."],
+              ["Mana / Mana Regen", "Hilft bei Demon Magus Spells & Pain Offering."]
+            ]},
+            p2: { name: "Resi / Life Ring", rarity: "rare", topStat: "Life + 45%+ Total Res", budget: "Günstiger Dual-Res Ring mit Leben", endgame: "Amethyst Ring mit Life + ES + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Resistances", "Fehlende Ele-Resis auffüllen."],
+              ["Maximum Life", "Solide Grundlage."]
+            ]},
+            p3: { name: "Hybrid Ring", rarity: "rare", topStat: "Life + ES + Res/Attr", budget: "Life + Dual Res", endgame: "High Life + ES + Chaos Res", trade: "+# to Maximum Life\n+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
+              ["Life + Energy Shield", "Stärkt Hybrid-Verteidigung."],
+              ["Attributes (Str/Dex)", "Hilft enorm bei Gem-Anforderungen."]
+            ]},
+            p4: { name: "Ventor's / Rare ES Ring", rarity: "rare", topStat: "Spirit (Ventor's) oder Triple Res", budget: "High Life + Chaos/Ele Res", endgame: "Ventor's Gamble (+Spirit!) oder T1 ES/Life Ring", trade: "Ventor's Gamble\n(oder Rare: Maximum Life + Energy Shield + Chaos Resistance)", stats: [
+              ["Ventor's Gamble (Endgame-Geheimtipp)", "Kann +Spirit auf einem Ring rollen, wenn Resis stimmen!"],
+              ["Alternative: Rare Hybrid Ring", "Maximale ES/Life + Resistenzen."]
+            ]}
+          }
+        },
+        {
+          id: "belt", label: "Belt",
+          current: { item: "Beryl Linen Belt of the Newt (iLvl 5!!)", status: "crit", badge: "🚨 TAUSCHEN", note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!" },
+          phases: {
+            p1: { name: "Life / Charm Belt", rarity: "rare", topStat: "Max Life + 2 Res", budget: "Belt mit Maximum Life + Resistenzen", endgame: "2-Charm-Slot Belt mit Life & Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
+              ["Maximum Life", "Gürtel liefert viel flaches Leben."],
+              ["Elemental Resistances", "Lücken schließen."]
+            ]},
+            p2: { name: "Heavy / Plate Belt", rarity: "rare", topStat: "+70 Life & Dual Res", budget: "Belt mit Life + Fire/Lightning Res", endgame: "Belt mit +100 Life, Strength, Dual Res, Charm Slots", trade: "+# to Maximum Life\n+# to Strength\n#% to Elemental Resistances", stats: [
+              ["Maximum Life", "Sehr günstig mit hohem Life-Roll zu bekommen."],
+              ["Strength", "Hilft bei roten Support-Gems & Pain Offering."],
+              ["Elemental Resistances", "Schützt in Akt 3."]
+            ]},
+            p3: { name: "Darkness Enthroned / 2-Charm", rarity: "unique", topStat: "Socketed Jewels (v1.0) / +Charm", budget: "100+ Life + 2-Charm Rare Belt", endgame: "Darkness Enthroned (mit Minion/ES Jewels) oder 2-Charm High-Life Belt", trade: "Darkness Enthroned\n(oder Rare Belt: +# to Maximum Life + Charm Slots + Chaos Resistance)", stats: [
+              ["Darkness Enthroned (v1.0 Favorit)", "Verstärkt gesockelte Juwelen massiv — top für Minion-Damage, Spirit-Reservation oder ES!"],
+              ["Alternative: 2-Charm Rare Belt", "Zweiter Freeze/Stun-Charm verhindert Tode im Walking-Simulator."]
+            ]},
+            p4: { name: "Darkness Enthroned / Ingenuity", rarity: "unique", topStat: "Jewel-Scaling oder Ring-Buff", budget: "Darkness Enthroned / 2-Charm Belt", endgame: "Darkness Enthroned (BiS Minion/ES Jewels) oder Ingenuity (mit Ventor's)", trade: "Darkness Enthroned\nIngenuity", stats: [
+              ["Darkness Enthroned", "Skaliert gesockelte Minion/ES Juwelen enorm in v1.0."],
+              ["Ingenuity", "Multipliziert Ringe (ideal mit Ventor's +Spirit oder High-ES Ringen)."]
+            ]}
+          }
+        },
+        {
+          id: "boots", label: "Boots",
+          current: { item: "Vortex Trail (Threaded Shoes, 0% MS!)", status: "crit", badge: "🚨 TAUSCHEN", note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen." },
+          phases: {
+            p1: { name: "Movement Speed Boots", rarity: "magic", topStat: "15–20% Move Speed + Res", budget: "Hauptsache Movement Speed! (Hands-Free = Laufen)", endgame: "20% Movement Speed + Life + Res", trade: "#% increased Movement Speed\n+# to Maximum Life", stats: [
+              ["Movement Speed", "Dein einziger 'aktiver Skill' ist Laufen — je schneller, desto besser!"],
+              ["Life / Resistenzen", "Überleben."]
+            ]},
+            p2: { name: "Bones of Ullr / MS Boots", rarity: "unique", topStat: "Minion Reservation oder 25% MS", budget: "Rare Boots mit 20–25% Movement Speed + Life + Res", endgame: "Bones of Ullr (verringert Minion Reservation!) oder 25% MS ES-Boots", trade: "Bones of Ullr\n(oder Rare Boots: 25% increased Movement Speed + Maximum Life + Resistances)", stats: [
+              ["Bones of Ullr (Unique)", "Klassische Summoner-Stiefel mit Minion Reservation Efficiency = mehr Spectres!"],
+              ["Achtung Movement Speed", "Bones of Ullr sind langsamer — teste selbst, ob dir mehr Spectres oder 25% Move Speed lieber sind!"]
+            ]},
+            p3: { name: "Bones of Ullr / 30% MS", rarity: "unique", topStat: "Minion Cost Reduction / 30% MS", budget: "Bones of Ullr (wenn Spirit knapp) oder 30% MS ES-Boots", endgame: "30% Movement Speed ES-Boots (sobald Spirit reicht) oder Bones of Ullr", trade: "Bones of Ullr\n(oder Rare ES Boots: 30% Movement Speed + Energy Shield + Life)", stats: [
+              ["Bones of Ullr", "Bringt dich in Akt 5–6 / Early Maps oft auf einen ganzen extra Spectre!"],
+              ["30% Movement Speed ES-Boots", "Die Alternative für maximal flüssigen Walking-Simulator + viel ES."]
+            ]},
+            p4: { name: "35% MS ES Boots / Bones of Ullr", rarity: "rare", topStat: "35% Move Speed & 220+ ES", budget: "Bones of Ullr oder 30% MS Boots", endgame: "35% Movement Speed, 220+ ES, Max Life, Chaos Res", trade: "35% increased Movement Speed\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+              ["35% Movement Speed", "Mit Endgame-Spirit auf Zepter/Amulett/Chest kannst du ultraschnell laufen!"],
+              ["220+ Energy Shield & Life", "Stark für den High-ES Pool in 1.0."]
+            ]}
+          }
+        },
+        {
+          id: "flasks", label: "Flasks & Charms",
+          current: { item: "Grand Life/Mana Flask + Ruby Charm", status: "warn", badge: "⚠️ UPGRADE", note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!" },
+          phases: {
+            p1: { name: "Life Flask + Thawing Charm", rarity: "magic", topStat: "Instant/Recovery + Freeze Schutz", budget: "Aktuelle Life Flask + Freeze Charm", endgame: "Instant Recovery Life Flask + Thawing Charm", trade: "Thawing Charm\nLife Flask", stats: [
+              ["Life Flask", "Mit 'Recover immediately' oder hoher Recovery."],
+              ["Thawing Charm", "Verhindert, dass du eingefroren wirst."]
+            ]},
+            p2: { name: "Life Flask + Thawing Charm", rarity: "magic", topStat: "High Life Rec + Anti-Freeze", budget: "Flask auf Akt-3-Level upgraden (Vendor!)", endgame: "Bleed/Poison-Immun Life Flask + Thawing Charm", trade: "Thawing Charm\nAmethyst Charm", stats: [
+              ["Flask-Upgrade nicht vergessen!", "Ende Akt 2 / Anfang Akt 3 beim Händler größere Life-Flasks kaufen."],
+              ["Thawing Charm", "Schützt automatisch vor Freeze beim Durchlaufen."]
+            ]},
+            p3: { name: "Endgame Flasks + 2 Charms", rarity: "magic", topStat: "Bleed Immunity + Anti-Freeze/Stun", budget: "Gute Life Flask + Thawing & Stone Charm", endgame: "Life Flask (Bleed) + Thawing Charm + Stone Charm", trade: "Thawing Charm\nStone Charm", stats: [
+              ["Thawing + Stone Charm", "Kein Freeze, kein Stun — du bleibst nie stecken!"],
+              ["Mana Flask", "Hilft falls dein Demon Magus bei langen Bossen viel Mana für Spells verbraucht."]
+            ]},
+            p4: { name: "BiS Flasks & Charms", rarity: "unique", topStat: "Bleed-Immun + Anti-Freeze/Chaos", budget: "Life Flask + Thawing + Stone Charm", endgame: "High Instant Life/Mana Flask + Thawing + Amethyst/Stone Charm", trade: "Thawing Charm\nStone Charm\nAmethyst Charm", stats: [
+              ["100% CC-Immunität über Charms", "Essentiell für ein echtes Hands-Free-Gefühl in T15+."]
+            ]}
+          }
+        }
+      ];
+
+      const GEM_DATA = {
+        p1: {
+          auto: [
+            {
+              main: { name: "Skeletal Arsonist / Skeletal Sniper", color: "r", spirit: "~36 Spirit/ea", desc: "Dein bester Übergangs-Minion in Akt 1–2, bis du in Akt 3 'Bind Spectre' freischaltest." },
+              links: [
+                { name: "Minion Splash I", color: "r", desc: "Flächenschaden beim Durchlaufen der Kampagne." },
+                { name: "Rapid Attacks", color: "g", desc: "Schnellere Angriffe für alle Minions." },
+                { name: "Feeding Frenzy", color: "b", desc: "Mehr Minion-Schaden." }
+              ]
+            },
+            {
+              main: { name: "Skeletal Warrior (von Rattling Sceptre)", color: "r", spirit: "0 Spirit (Gratis)", desc: "Kommt gratis mit dem Zepter. Tankt vorne und zählt später als eigener Typ für 'Muster'!" },
+              links: [
+                { name: "Meat Shield", color: "b", desc: "Macht die Skelette deutlich zäher." },
+                { name: "Minion Mastery", color: "b", desc: "+1 Gem-Level für Leben & Schaden." }
+              ]
+            },
+            {
+              main: { name: "Raging Spirits", color: "r", spirit: "30 Spirit", desc: "Optionale Feuer-Totenköpfe (kannst du ab Akt 3 gegen Ravenous Swarm tauschen, wenn du 0-Button willst)." },
+              links: [
+                { name: "Feeding Frenzy", color: "b", desc: "Mehr Minion-Schaden." },
+                { name: "Fire Attunement", color: "r", desc: "Extra Feuerschaden." }
+              ]
+            }
+          ],
+          boss: [
+            {
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "NUR BEI BOSSEN drücken! Opfert kurz ein Skelett und gibt deiner gesamten Armee einen riesigen Speed- & Schadens-Boost." },
+              links: [
+                { name: "Prolonged Duration", color: "b", desc: "Verlängert die Buff-Dauer beim Boss." },
+                { name: "Magnified Area", color: "b", desc: "Vergrößert die Aura auf alle deine Fernkampf-Minions." }
+              ]
+            }
+          ]
+        },
+        p2: {
+          auto: [
+            {
+              main: { name: "Spectre: Plague Harvester (BEHALTEN!)", color: "b", spirit: "84 Base Spirit", desc: "Dein aktueller Spectre aus Akt 2 Dreadnought ist bereits S-Tier Endgame! Hat Gap-Closer-Dash, eigenen Physical Leech & extrem schnelle Angriffe. (Günstigere Alternative bei wenig Spirit: Vaal Guard ~55 Spirit)." },
+              links: [
+                { name: "Brutality II", color: "r", desc: "Hast du schon! Starker physischer Multiplikator für die Wespe." },
+                { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-More-Damage & Aggressivität." },
+                { name: "Rage", color: "r", desc: "Skaliert die extrem schnellen Mehrfach-Treffer von Plague Harvester brutal!" }
+              ]
+            },
+            {
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (1.0 Ascendancy!)", desc: "Der Hands-Free-Trick: Sockle Detonate Dead DIREKT in deinen Demon Magus — er sprengt Leichen vollautomatisch mit 0 Tasten für dich! (Gesockelte Spells manuell nachleveln!)" },
+              links: [
+                { name: "Detonate Dead", color: "b", desc: "Magus sprengt getötete Mobs automatisch — riesiger Map-Clear!" },
+                { name: "Rapid Casting II", color: "b", desc: "Magus castet deutlich schneller." },
+                { name: "Magnified Area II", color: "b", desc: "Größerer Explosionsradius." }
+              ]
+            },
+            {
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "v1.0 Buff: Greift 40% schneller an & läuft PERMANENT! Arbeitet als zweiter physischer Schwarm neben Plague Harvester." },
+              links: [
+                { name: "Brutality II", color: "r", desc: "Hast du schon — starker Phys-Multiplikator." },
+                { name: "Rapid Attacks I / II", color: "g", desc: "Noch schnellere Swarm-Hits." },
+                { name: "Feeding Frenzy II", color: "b", desc: "Mehr Minion-Schaden." }
+              ]
+            },
+            {
+              main: { name: "Skeletal Warrior + Cleric / Sniper (Muster-Basis)", color: "b", spirit: "0 + ~25 Spirit", desc: "Gratis Warriors vom Zepter (mit Meat Shield + Sacrificial Lamb I + Last Gasp) als Tank & Pain-Offering-Opfer + 1× Cleric für Heilung." },
+              links: [
+                { name: "Meat Shield", color: "b", desc: "Hält Frontline & Cleric am Leben." },
+                { name: "Sacrificial Lamb I", color: "r", desc: "Perfekt für Pain Offering." }
+              ]
+            }
+          ],
+          boss: [
+            {
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Beim normalen Laufen 0 Tasten — nur bei Bossen einmal stellen für massiven Attack/Cast-Speed & Damage!" },
+              links: [
+                { name: "Danse Macabre", color: "r", desc: "Hast du schon — stärkt den Offering-Buff!" },
+                { name: "Prolonged Duration I", color: "b", desc: "Längere Buff-Zeit." },
+                { name: "Magnified Area", color: "b", desc: "Trifft alle Minions gleichzeitig." }
+              ]
+            }
+          ]
+        },
+        p3: {
+          auto: [
+            {
+              main: { name: "Spectre: Plague Harvester (2–3x)", color: "b", spirit: "84 Base Spirit", desc: "Mit Ignagduk (+30), Gemcrust Skull (+40) & Lord of Horrors laufen 2–3+ Wespen plus der gesamte Muster-Zoo!" },
+              links: [
+                { name: "Muster", color: "b", desc: "v1.0 Core-Support! Gibt massig More Damage pro unterschiedlichem aktivem Minion-Typ!" },
+                { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-Schadensmultiplikator." },
+                { name: "Rage III", color: "r", desc: "Maximaler Attack-Speed- & Schadens-Snowball." },
+                { name: "Brutality II", color: "r", desc: "Reiner physischer More-Damage." }
+              ]
+            },
+            {
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", desc: "Automatischer Detonate-Dead-Sprengmeister (0 Spirit!)." },
+              links: [
+                { name: "Detonate Dead", color: "b", desc: "Auto-Corpse-Explosionen." },
+                { name: "Rapid Casting II", color: "b", desc: "Schnellere Casts." },
+                { name: "Magnified Area II", color: "b", desc: "Großer Radius." }
+              ]
+            },
+            {
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "Permanenter v1.0-Schwarm + weiterer eigener Typ für 'Muster'." },
+              links: [
+                { name: "Brutality II", color: "r", desc: "Mehr Phys-Damage." },
+                { name: "Feeding Frenzy II", color: "b", desc: "Mehr Minion-Damage." },
+                { name: "Heft / Rage III", color: "r", desc: "Maximiert Swarm-DPS." }
+              ]
+            },
+            {
+              main: { name: "Convalescence", color: "b", spirit: "30 Spirit", desc: "v1.0 ES-Sustain! (Altes Grim Feast verdoppelt in 1.0 kein ES mehr)." },
+              links: [
+                { name: "Second Wind III", color: "g", desc: "Extra Aufladung für Notfälle." },
+                { name: "Cooldown Recovery II", color: "b", desc: "Schneller wieder bereit." },
+                { name: "Rapid Casting II", color: "b", desc: "Sofortige Aktivierung." }
+              ]
+            },
+            {
+              main: { name: "1× Skeletal Storm Mage + 1× Cleric (Muster-Zoo)", color: "b", spirit: "~25 Spirit/ea", desc: "Storm Mage setzt automatisch Shock (+20%+ Damage für alles!); Cleric heilt & belebt Minions." },
+              links: [
+                { name: "Shock + Elemental Penetration", color: "b", desc: "Auf Storm Mage für konstanten Boss-Shock." },
+                { name: "Meat Shield II + Elemental Army", color: "b", desc: "Auf Cleric für Überleben." }
+              ]
+            }
+          ],
+          boss: [
+            {
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Einziger aktiver Button beim Bosskampf." },
+              links: [
+                { name: "Magnified Area II", color: "b", desc: "Große Aura für alle Spectres." },
+                { name: "Meat Shield II", color: "b", desc: "Schützt den Offering-Spike davor, in Boss-AoEs sofort zu zerplatzen!" },
+                { name: "Prolonged Duration II", color: "b", desc: "Längere Dauer." },
+                { name: "Efficiency II", color: "b", desc: "Weniger Kosten." }
+              ]
+            }
+          ]
+        },
+        p4: {
+          auto: [
+            {
+              main: { name: "Spectre: Plague Harvester (4+x — Lvl-97-Vorbild)", color: "b", spirit: "84 Base Spirit", desc: "Mit Prism Guardian + Beidat's Will + Bones of Ullr (500–600 Spirit) zerlegen 4+ Plague Harvesters jede T15+ Map." },
+              links: [
+                { name: "Muster", color: "b", desc: "Skaliert mit deinem gesamten 6–7-Typen-Zoo." },
+                { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-More-Damage Link." },
+                { name: "Rage III", color: "r", desc: "Extremer Attack-Speed & Damage." },
+                { name: "Dialla's Desire", color: "b", desc: "Endgame-Gem-Level & Quality Boost." },
+                { name: "Uul-Netol's Embrace", color: "r", desc: "Endgame Phys/Chaos Burst." }
+              ]
+            },
+            {
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", desc: "Vollautomatischer Corpse-Explosion-Turret auf deinem Rücken." },
+              links: [
+                { name: "Detonate Dead", color: "b", desc: "Auto-Clear." },
+                { name: "Rapid Casting II", color: "b", desc: "Schnellere Magus-Casts." },
+                { name: "Magnified Area II", color: "b", desc: "Maximale Explosionen." },
+                { name: "Romira's Requital", color: "b", desc: "Endgame-Magus-Link." }
+              ]
+            },
+            {
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "Permanenter 1.0-Schwarm — volle Endgame-Links." },
+              links: [
+                { name: "Brutality II", color: "r", desc: "Phys More Damage." },
+                { name: "Feeding Frenzy II", color: "b", desc: "Minion Damage." },
+                { name: "Rage III", color: "r", desc: "Speed + Damage." },
+                { name: "Heft", color: "r", desc: "Höherer Max-Hit." },
+                { name: "Uruk's Smelting", color: "r", desc: "Endgame-Smelting-Support." }
+              ]
+            },
+            {
+              main: { name: "Muster-Zoo: Storm Mage + Brute + Cleric + Convalescence", color: "b", spirit: "Zoo + 30 Spirit", desc: "1× Storm Mage (Shock), 1× Brute (Culling Strike II + Amanamu's Tithe), 1× Cleric (Heal), Warriors (0 Spirit) & Convalescence (Second Wind III + Cooldown Recovery II)." },
+              links: [
+                { name: "Culling Strike II (auf Brute)", color: "r", desc: "Exekutiert Bosse automatisch!" },
+                { name: "Shock (auf Storm Mage)", color: "b", desc: "Erhöht erlittenen Schaden auf Bossen." }
+              ]
+            }
+          ],
+          boss: [
+            {
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Kurz beim Map-Boss oder Pinnacle-Boss stellen, danach nur ausweichen." },
+              links: [
+                { name: "Magnified Area II", color: "b", desc: "Deckt die ganze Arena ab." },
+                { name: "Meat Shield II", color: "b", desc: "Hält den Spike am Leben." },
+                { name: "Prolonged Duration II", color: "b", desc: "Maximale Uptime." },
+                { name: "Efficiency II", color: "b", desc: "Komfortable Kosten." }
+              ]
+            }
+          ]
+        }
+      };
+
+      const ASCENDANCY_STEPS = [
+        { id: "a1", order: "1. Trial (Ende Akt 2 — JETZT!)", name: "Vassal of K'Tash (oder Loyal Hellhound)", desc: "v1.0 Top-Empfehlung für Hands-Free: 'Vassal of K'Tash' gibt dir den 0-Spirit Demon Magus, der deine Flüche/Spells automatisch castet! Alternativ: 'Loyal Hellhound' als früher Tank (+2 Hounds später über 'Loyal Pack')." },
+        { id: "a2", order: "2. Trial (Akt 3 — Trial of Chaos)", name: "Altered Flesh (oder Vassal of K'Tash)", desc: "Wandelt Elementar-/Physischen Schaden um → deutlich stabiler beim entspannten Laufen. (Falls du im 1. Trial den Hound genommen hast, hol dir hier den Demon Magus!)." },
+        { id: "a3", order: "3. Trial (Akt 5–6 / Early Maps)", name: "Beidat's Will", desc: "Reserviert in v1.0 exakt 33% deines Max Life → +1 Max Spirit pro 25 Max Life. Erst skillen, wenn dein Energy Shield + Convalescence stabil stehen!" },
+        { id: "a4", order: "4. Trial (Endgame)", name: "Beidat's Hand / Infernal Covenants / Loyal Pack", desc: "Beidat's Hand reserviert weitere 33% Life (=66% Life reserviert!) für massig Energy Shield — oder 'Infernal Covenants' (v1.0 Dämonenpakt) bzw. 'Loyal Pack' (+2 Hounds)." }
+      ];
+
+      const QUEST_STEPS = [
+        { id: "q1", act: "Akt 1", name: "The King in the Mists (Freythorn)", reward: "+30 Permanent Spirit (Gembloom Skull)", tip: "Überprüfen, ob du den Schädel im Inventar wirklich rechtsgeklickt hast!" },
+        { id: "q2", act: "Akt 2", name: "Trial of the Sekhemas", reward: "1. Ascendancy (2 Punkte)", tip: "Dein aktueller Meilenstein Ende Akt 2 → Infernalist!" },
+        { id: "q3", act: "Akt 2", name: "Kabala, Constrictor Queen (Keth)", reward: "+2 Passive Skill Points", tip: "Falls noch nicht gemacht, kurz mitnehmen." },
+        { id: "q4", act: "Akt 2", name: "Sisters of Garukhan (The Spires of Deshar)", reward: "+10% Lightning Resistance", tip: "🚨 FEHLT DIR LAUT POE.NINJA NOCH! Jetzt noch schnell abholen — gibt gratis +10% Lightning Res gegen deine -60%!" },
+        { id: "q5", act: "Akt 3 (NÄCHSTES!)", name: "Ignagduk, the Bog Witch (The Azak Bog)", reward: "+30 Permanent Spirit (Gemrot Skull)", tip: "Zugang über The Matlan Waterways — UNBEDINGT machen & Schädel konsumieren (Total: 60 Spirit)!" },
+        { id: "q6", act: "Akt 3", name: "Trial of Chaos (Temple of Chaos)", reward: "2. Ascendancy (Punkte 3 & 4)", tip: "Für Altered Flesh / Vassal of K'Tash." },
+        { id: "q7", act: "Akt 4", name: "Karui Islands — Permanente Tattoos", reward: "Permanente Charakter-Boni (0 Spirit)", tip: "In Akt 4 gibt es keinen Spirit, aber starke permanente Tattoo-Upgrades." },
+        { id: "q8", act: "Akt 5 (WICHTIG!)", name: "The Blighted / Blighted Revulsion (The Blighted Crypt)", reward: "+40 Permanent Spirit (Gemcrust Skull)", tip: "Seitenbereich bei 'The Hallowed Tombs'! Bringt dich auf die vollen 100 Base Spirit der 1.0 Kampagne!" }
+      ];
+
+      const SPECTRES = [
+        {
+          id: "plague_harvester", name: "Plague Harvester", tier: "early", tag: "Dein Spectre • S-Tier bis Endgame ⭐",
+          zone: "Akt 2 — The Dreadnought (Wespe mit langen Flügeln)", spirit: "84 Base Spirit", dmg: "Physical Melee + Dash & Leech", stars: "★★★★★",
+          pros: "Auch in v1.0 einer der besten Hands-Free-Spectres im ganzen Endgame! Eingebauter Gap-Closer-Dash, eigener Physical Leech & extrem schnelle Angriffe (ideal mit Rage III & Muster).",
+          cons: "Teuer mit 84 Spirit pro Stück — unter ~250 Spirit laufen 1–2 Stück; 4+ Stück erst mit Endgame-Spirit."
+        },
+        {
+          id: "vaal_guard", name: "Vaal Guard", tier: "early", tag: "Akt 3 Alternative (günstiger)",
+          zone: "Akt 3 — Utzaal / Vaal City", spirit: "~55 Spirit", dmg: "Fire / AoE Bomb & Burst", stars: "★★★★★",
+          pros: "Auch in v1.0 einer der besten Spectres überhaupt! Extrem starker Burst & Flächenschaden, trägt dich von Akt 3 bis ins späte Endgame.",
+          cons: "Viele Explosionen auf dem Bildschirm (visuell recht laut)."
+        },
+        {
+          id: "gelid_zealot", name: "Gelid Zealot", tier: "early", tag: "Akt 3 Caster-Alternative",
+          zone: "Akt 3 — Utzaal & Aggorat", spirit: "~50 Spirit", dmg: "Cold Spell (Eye of Winter)", stars: "★★★★☆",
+          pros: "Sehr sicherer Cold-Caster, friert/verlangsamt Gegner automatisch aus der Distanz — in v1.0 oft etwas günstiger als Heavy Elites.",
+          cons: "Etwas weniger Single-Target-Burst als Vaal Guard."
+        },
+        {
+          id: "powered_zealot", name: "Powered Zealot", tier: "mid", tag: "Akt 6 / Maps Speed-Clear",
+          zone: "Akt 6 — Etched Ravine / Trial of Chaos / Maps", spirit: "~55 Spirit", dmg: "Lightning Spell (Spark)", stars: "★★★★★",
+          pros: "Flutet den ganzen Bildschirm mit Spark-Projektilen! Traumhafter Map-Clear ohne stecken zu bleiben.",
+          cons: "Erst ab Akt 6 (Etched Ravine) fangbar."
+        },
+        {
+          id: "maraketh_marksman", name: "Maraketh Marksman", tier: "endgame", tag: "Endgame T15+ Favorit",
+          zone: "Endgame Maps / Maraketh Zones", spirit: "~60 Spirit", dmg: "Physical Projectile", stars: "★★★★★",
+          pros: "Echte Fernkämpfer! Löschen Packs am Bildschirmrand, bleiben aus Boss-AOEs raus und harmonieren perfekt mit Ravenous Swarm + Armor Demolisher.",
+          cons: "Brauchen +Minion Level Gear & gute Links (Multishot/Muster) für maximales Potenzial."
+        },
+        {
+          id: "quill_crab", name: "Quill Crab", tier: "mid", tag: "v1.0 Low-Cost Phys",
+          zone: "Kampagne / Maps", spirit: "~40–45 Spirit", dmg: "Physical Projectile", stars: "★★★★☆",
+          pros: "Profitiert von der v1.0 Spirit-Reduktion (bis -35% für kleinere Monster) und liefert starken physischen Projektil-Schaden.",
+          cons: "Langsamere Laufgeschwindigkeit — kann beim schnellen Sprinten hinterherhinken."
+        },
+        {
+          id: "utility_spectre", name: "Utility / Curse / Aura Spectre", tier: "endgame", tag: "2. Bind-Spectre Slot",
+          zone: "Diverse Zonen (siehe poe2spectrewiki.com)", spirit: "~35–45 Spirit", dmg: "Buffs / Debuffs / Curses", stars: "★★★★☆",
+          pros: "In einem zweiten Bind-Spectre-Gem gehalten als günstige v1.0-Unterstützung (Auren/Buffs), falls du keinen zweiten Fluch brauchst.",
+          cons: "Macht selbst kaum Schaden — lohnt sich erst ab hohem Endgame-Spirit."
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        phase: "p2",
+        activeTab: "overview",
+        selectedSlot: "belt",
+        treeStage: 1,
+        treeShowPreview: true,
+        treeUserAllocated: {},
+        spectreFilter: "all",
+        focusCollapsed: false,
+        checkedFocus: {},
+        equippedSlots: {},
+        checkedAscendancy: { a1: true },
+        checkedQuests: { q1: true, q2: true },
+        calc: {
+          baseSpirit: 189,
+          maxLife: 520,
+          beidat: false,
+          lordHorrors: false,
+          extraEff: 0,
+          spectreCost: 84,
+          spectres: 1,
+          clerics: 0,
+          levelMinions: 1,
+          ravenousSwarm: true,
+          convalescence: false,
+          ragingSpirits: false,
+          blasphemy: false
+        },
+        readiness: {
+          fireRes: 48,
+          coldRes: -25,
+          lightRes: -60,
+          chaosRes: 12,
+          life: 520,
+          es: 472
+        },
+        notes: "Tenuun (Lvl 33 • 189 Spirit • 520 Life / 472 ES • Res: 48% / -25% / -60% / 12%):\n1. DRINGEND Resis & Speed fixen: iLvl-5 Belt, Gale Nail Ring & Vortex Trail (0% MS) tauschen + Sisters of Garukhan (+10% Light Res) nachholen!\n2. Tree: Nächster Punkt = Emboldening Lead (1 Punkt!), dann Profane Commander -> Relentless Fallen -> Lord of Horrors.\n3. Gems (Hands-Free!): Plague Harvester BEHALTEN (S-Tier!) + Detonate Dead IN Demon Magus sockeln (+ Rapid Casting II + Magnified Area II)!\n4. Akt 3: Ignagduk (+30 Spirit = 219!) & 2. Trial Altered Flesh."
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              ...structuredClone(DEFAULT_STATE),
+              ...parsed,
+              treeUserAllocated: { ...(parsed.treeUserAllocated || {}) },
+              calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
+              readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
+            };
+          }
+          // Preserve user notes if migrating from pre-1.0 key
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacy = JSON.parse(legacyRaw);
+            const fresh = structuredClone(DEFAULT_STATE);
+            if (legacy && typeof legacy.notes === "string" && legacy.notes.trim()) {
+              fresh.notes = legacy.notes;
+            }
+            return fresh;
+          }
+          return structuredClone(DEFAULT_STATE);
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+
+      function saveState(silent = true) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!silent) showToast("Fortschritt gespeichert");
+        } catch { /* ignore storage quota errors */ }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function currentPhaseObj() {
+        return PHASES.find(p => p.id === state.phase) || PHASES[1];
+      }
+
+      function renderAll() {
+        renderPhaseBar();
+        renderFocusBanner();
+        renderTabs();
+        renderPaperdoll();
+        renderSlotInspector();
+        renderGems();
+        renderPassiveTree();
+        renderAscendancy();
+        renderQuests();
+        syncCalculatorInputs();
+        renderCalculator();
+        renderSpectres();
+        syncReadinessInputs();
+        renderReadiness();
+        document.getElementById("userNotes").value = state.notes || "";
+      }
+
+      function renderPhaseBar() {
+        const bar = document.getElementById("phaseBar");
+        bar.innerHTML = PHASES.map(p => `
+          <button class="phase-btn ${p.id === state.phase ? "active" : ""}" data-phase="${p.id}">
+            <span class="phase-step">${p.step}</span>
+            <span class="phase-name">${p.name}</span>
+            <span class="phase-lvl">${p.lvl}</span>
+          </button>
+        `).join("");
+
+        bar.querySelectorAll(".phase-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.phase = btn.dataset.phase;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderFocusBanner() {
+        const p = currentPhaseObj();
+        const banner = document.getElementById("focusBanner");
+        const doneCount = p.focus.filter(f => state.checkedFocus[f.id]).length;
+        const collapsed = !!state.focusCollapsed;
+        const cols = [
+          { key: "gear", cls: "col-gear", title: "🚨 1. Gear & Resis" },
+          { key: "tree", cls: "col-tree", title: "🌳 2. Tree & Quests" },
+          { key: "gems", cls: "col-gems", title: "💎 3. Gems & Hands-Free" }
+        ];
+        banner.innerHTML = `
+          <div class="focus-header" id="focusHeaderToggle" style="cursor:pointer; ${collapsed ? "margin-bottom:0;" : ""}">
+            <div class="focus-title">${collapsed ? "▸" : "▾"} ⚡ Auf einen Blick: Was du JETZT tun musst — ${p.name} (${p.lvl})</div>
+            <span class="pill auto">${doneCount} / ${p.focus.length} erledigt</span>
+          </div>
+          ${collapsed ? "" : `
+          <div class="focus-grid">
+            ${cols.map(c => {
+              const items = p.focus.filter(f => f.col === c.key);
+              const colDone = items.filter(f => state.checkedFocus[f.id]).length;
+              return `
+                <div class="focus-col ${c.cls}">
+                  <div class="focus-col-title">
+                    <span>${c.title}</span>
+                    <span class="muted">${colDone}/${items.length}</span>
+                  </div>
+                  ${items.map(f => {
+                    const checked = !!state.checkedFocus[f.id];
+                    return `
+                      <label class="focus-item ${checked ? "done" : ""}">
+                        <input type="checkbox" data-focus="${f.id}" ${checked ? "checked" : ""} />
+                        <span class="focus-text">${f.text}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              `;
+            }).join("")}
+          </div>`}
+        `;
+        document.getElementById("focusHeaderToggle").addEventListener("click", () => {
+          state.focusCollapsed = !state.focusCollapsed;
+          saveState();
+          renderFocusBanner();
+        });
+        banner.querySelectorAll("input[data-focus]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            state.checkedFocus[chk.dataset.focus] = chk.checked;
+            saveState();
+            renderFocusBanner();
+          });
+        });
+      }
+
+      function renderTabs() {
+        document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.tab === state.activeTab);
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => {
+          p.classList.toggle("active", p.id === `tab-${state.activeTab}`);
+        });
+        if (state.activeTab === "skillorder") {
+          requestAnimationFrame(() => resizeAndRenderTree(!treeCam.initialized));
+        }
+      }
+
+      function renderPaperdoll() {
+        const p = currentPhaseObj();
+        document.getElementById("gearPhaseTag").textContent = `(${p.name})`;
+        const grid = document.getElementById("paperdollGrid");
+        grid.innerHTML = GEAR_SLOTS.map(slot => {
+          const info = slot.phases[state.phase];
+          const isSel = state.selectedSlot === slot.id;
+          const isEq = !!state.equippedSlots[`${state.phase}_${slot.id}`];
+          const showDiag = state.phase === "p2" && slot.current && !isEq;
+          return `
+            <div class="gear-slot rarity-${info.rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+              <div class="slot-top">
+                <span class="slot-label">${slot.label}</span>
+                ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${slot.current.status}">${slot.current.badge}</span>` : "")}
+              </div>
+              <div class="slot-item-name">${info.name}</div>
+              <div class="slot-top-stat">${info.topStat}</div>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".gear-slot").forEach(el => {
+          el.addEventListener("click", () => {
+            state.selectedSlot = el.dataset.slot;
+            saveState();
+            renderPaperdoll();
+            renderSlotInspector();
+            if (window.innerWidth <= 900) {
+              document.getElementById("slotInspector")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          });
+        });
+      }
+
+      function renderSlotInspector() {
+        const slot = GEAR_SLOTS.find(s => s.id === state.selectedSlot) || GEAR_SLOTS[0];
+        const info = slot.phases[state.phase];
+        const eqKey = `${state.phase}_${slot.id}`;
+        const isEq = !!state.equippedSlots[eqKey];
+        const el = document.getElementById("slotInspector");
+
+        el.innerHTML = `
+          <div class="inspector-head">
+            <div>
+              <div class="slot-label">${slot.label}</div>
+              <h3 style="font-size:15px; color:${info.rarity === "unique" ? "#e08d4f" : info.rarity === "rare" ? "#fde047" : "#93c5fd"};">${info.name}</h3>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn primary sm" id="btnCopyTrade">📋 Trade-Stats kopieren</button>
+              <label class="btn sm" style="cursor:pointer;">
+                <input type="checkbox" id="chkSlotEquipped" ${isEq ? "checked" : ""} style="accent-color:var(--auto);" />
+                Ausgerüstet
+              </label>
+            </div>
+          </div>
+
+          <div class="compare-box">
+            <div class="compare-col">
+              <strong>Budget / Kampagnen-Ziel</strong>
+              <div>${info.budget}</div>
+            </div>
+            <div class="compare-col">
+              <strong>Phasen-Optimum</strong>
+              <div>${info.endgame}</div>
+            </div>
+          </div>
+
+          ${slot.current ? `
+            <div class="current-gear-box ${slot.current.status}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>🔎 Dein aktuelles Item (Tenuun Lvl 33): ${slot.current.item}</strong>
+                <span class="slot-status-badge slot-status-${slot.current.status}">${slot.current.badge}</span>
+              </div>
+              <div class="muted">${slot.current.note}</div>
+            </div>
+          ` : ""}
+
+          <strong style="font-size:12px; color:var(--text-dim);">Must-Have Stat-Priorität:</strong>
+          <ul class="stat-rank-list">
+            ${info.stats.map((st, idx) => `
+              <li>
+                <span class="rank-num">${idx + 1}</span>
+                <div><strong>${st[0]}</strong><div class="muted">${st[1]}</div></div>
+              </li>
+            `).join("")}
+          </ul>
+        `;
+
+        document.getElementById("btnCopyTrade").addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(info.trade).then(() => showToast("Trade-Stats kopiert!"));
+          } else {
+            showToast(info.trade.replace(/\n/g, " | "));
+          }
+        });
+
+        document.getElementById("chkSlotEquipped").addEventListener("change", (e) => {
+          state.equippedSlots[eqKey] = e.target.checked;
+          saveState();
+          renderPaperdoll();
+        });
+      }
+
+      function renderGems() {
+        const p = currentPhaseObj();
+        document.getElementById("gemPhaseTag").textContent = `(${p.name})`;
+        const data = GEM_DATA[state.phase];
+        const container = document.getElementById("gemListContainer");
+
+        const renderGroup = (title, badgeClass, items) => `
+          <div class="gem-group-title"><span class="pill ${badgeClass}">${title}</span></div>
+          ${items.map(g => `
+            <div class="gem-card">
+              <div class="gem-card-head">
+                <div class="gem-main-name">
+                  <span class="gem-chip" data-gemdesc="${escapeHtml(g.main.desc)}" data-gemname="${escapeHtml(g.main.name)}">
+                    <span class="socket-dot sock-${g.main.color}"></span>
+                    <strong>${g.main.name}</strong>
+                  </span>
+                </div>
+                <span class="pill spirit">${g.main.spirit}</span>
+              </div>
+              <div class="socket-chain">
+                ${g.links.length ? g.links.map((l, li) => `
+                  ${li > 0 ? '<span class="link-dash">─</span>' : '<span class="muted">Supports:</span>'}
+                  <span class="gem-chip" data-gemdesc="${escapeHtml(l.desc)}" data-gemname="${escapeHtml(l.name)}">
+                    <span class="socket-dot sock-${l.color}"></span>
+                    <span>${l.name}</span>
+                  </span>
+                `).join("") : '<span class="muted">Keine Support-Gems nötig — einfach aktivieren.</span>'}
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        container.innerHTML =
+          renderGroup("🟢 100% Auto / Hands-Free Armee", "auto", data.auto) +
+          renderGroup("🟡 Nur bei Bossen (1-Button)", "boss", data.boss);
+
+        container.querySelectorAll(".gem-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            container.querySelectorAll(".gem-chip").forEach(c => c.classList.remove("active-gem"));
+            chip.classList.add("active-gem");
+            document.getElementById("gemDetailBox").innerHTML =
+              `<strong>${chip.dataset.gemname}:</strong> ${chip.dataset.gemdesc}`;
+          });
+        });
+      }
+
+      // ================================================================
+      // 1:1 poe.ninja Passive Tree Engine (PoE 2 v1.0)
+      // ================================================================
+      const T = window.POE2_TREE_1_0 || { n: {}, e: [], g: {}, r: [], tenuun: [], endgame: [], respec: [], stages: [] };
+      const treeCam = { cx: -1200, cy: -6500, scale: 0.055, initialized: false };
+      let treeHoverId = null;
+      let treePulseId = null;
+      let treePulseUntil = 0;
+      let treeSearchQuery = "";
+      let treeSearchMatches = new Set();
+      let treeAnimFrame = null;
+
+      function getTreeSets() {
+        const tenuunSet = new Set(T.tenuun || []);
+        const endgameSet = new Set(T.endgame || []);
+        const respecSet = new Set(T.respec || []);
+        const stageIdx = Math.max(0, Math.min((T.stages?.length || 1) - 1, state.treeStage ?? 1));
+        const stageObj = T.stages[stageIdx] || { nodes: [] };
+        const stageSet = new Set(stageObj.nodes || []);
+        const userSet = new Set(
+          Object.entries(state.treeUserAllocated || {})
+            .filter(([, v]) => v)
+            .map(([k]) => Number(k))
+        );
+        return { tenuunSet, endgameSet, respecSet, stageSet, userSet, stageObj, stageIdx };
+      }
+
+      function nodeRadiusWorld(type) {
+        if (type === "C") return 56;
+        if (type === "K") return 44;
+        if (type === "A") return 38;
+        if (type === "N") return 33;
+        if (type === "J") return 28;
+        return 17;
+      }
+
+      function worldToScreen(wx, wy, w, h) {
+        return [(wx - treeCam.cx) * treeCam.scale + w / 2, (wy - treeCam.cy) * treeCam.scale + h / 2];
+      }
+
+      function screenToWorld(sx, sy, w, h) {
+        return [(sx - w / 2) / treeCam.scale + treeCam.cx, (sy - h / 2) / treeCam.scale + treeCam.cy];
+      }
+
+      function frameNodes(nodeIds, padPx = 56, animate = true) {
+        const canvas = document.getElementById("poeTreeCanvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width || 800;
+        const h = rect.height || 660;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const id of nodeIds) {
+          const nd = T.n[id];
+          if (!nd) continue;
+          if (nd[0] < minX) minX = nd[0];
+          if (nd[0] > maxX) maxX = nd[0];
+          if (nd[1] < minY) minY = nd[1];
+          if (nd[1] > maxY) maxY = nd[1];
+        }
+        if (!Number.isFinite(minX)) return;
+        const spanX = Math.max(800, maxX - minX);
+        const spanY = Math.max(800, maxY - minY);
+        const targetCx = (minX + maxX) / 2;
+        const targetCy = (minY + maxY) / 2;
+        const targetScale = Math.max(0.014, Math.min(0.22, Math.min((w - padPx * 2) / spanX, (h - padPx * 2) / spanY)));
+        if (animate && treeCam.initialized) {
+          animateCamera(targetCx, targetCy, targetScale);
+        } else {
+          treeCam.cx = targetCx;
+          treeCam.cy = targetCy;
+          treeCam.scale = targetScale;
+          treeCam.initialized = true;
+          drawTree();
+        }
+      }
+
+      function animateCamera(targetCx, targetCy, targetScale, durationMs = 340) {
+        cancelAnimationFrame(treeAnimFrame);
+        const startCx = treeCam.cx, startCy = treeCam.cy, startScale = treeCam.scale;
+        const t0 = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - t0) / durationMs);
+          const ease = 1 - Math.pow(1 - p, 3);
+          treeCam.cx = startCx + (targetCx - startCx) * ease;
+          treeCam.cy = startCy + (targetCy - startCy) * ease;
+          treeCam.scale = startScale + (targetScale - startScale) * ease;
+          treeCam.initialized = true;
+          drawTree();
+          if (p < 1 || (treePulseId && performance.now() < treePulseUntil)) {
+            treeAnimFrame = requestAnimationFrame(step);
+          }
+        }
+        treeAnimFrame = requestAnimationFrame(step);
+      }
+
+      function resizeAndRenderTree(fitBuild = false) {
+        const canvas = document.getElementById("poeTreeCanvas");
+        const wrap = document.getElementById("treeCanvasWrap");
+        if (!canvas || !wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        if (fitBuild) {
+          const { stageSet } = getTreeSets();
+          frameNodes([...stageSet], 64, false);
+        } else {
+          drawTree();
+        }
+      }
+
+      function drawTree() {
+        const canvas = document.getElementById("poeTreeCanvas");
+        if (!canvas || !canvas.width || !canvas.height) return;
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = canvas.width / dpr;
+        const h = canvas.height / dpr;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const { tenuunSet, endgameSet, respecSet, stageSet, userSet, stageIdx } = getTreeSets();
+        const showPreview = !!state.treeShowPreview;
+        const sc = treeCam.scale;
+        const halfW = w / 2, halfH = h / 2;
+
+        // Infernalist Ascendancy wheel backdrop (group 1000)
+        const ascCenter = T.g[1000];
+        if (ascCenter) {
+          const [ax, ay] = worldToScreen(ascCenter[0], ascCenter[1], w, h);
+          const ar = 1480 * sc;
+          if (ax + ar > -40 && ax - ar < w + 40 && ay + ar > -40 && ay - ar < h + 40) {
+            ctx.beginPath();
+            ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(232, 131, 58, 0.05)";
+            ctx.fill();
+            ctx.lineWidth = Math.max(1, 2 * sc * 15);
+            ctx.strokeStyle = "rgba(232, 131, 58, 0.35)";
+            ctx.stroke();
+            if (sc > 0.025) {
+              ctx.fillStyle = "rgba(253, 230, 138, 0.45)";
+              ctx.font = `700 ${Math.max(10, Math.min(18, 220 * sc))}px sans-serif`;
+              ctx.textAlign = "center";
+              ctx.fillText("INFERNALIST ASCENDANCY", ax, ay - ar + Math.max(16, 260 * sc));
+            }
+          }
+        }
+
+        function edgeCategory(u, v) {
+          const uUser = userSet.has(u), vUser = userSet.has(v);
+          const uTen = tenuunSet.has(u), vTen = tenuunSet.has(v);
+          const uSt = stageSet.has(u), vSt = stageSet.has(v);
+          const uEnd = endgameSet.has(u), vEnd = endgameSet.has(v);
+          if ((uTen || uUser) && (vTen || vUser)) return (uUser || vUser) ? 4 : 3;
+          if (uSt && vSt) return 2;
+          if (showPreview && uEnd && vEnd) return 1;
+          return 0;
+        }
+
+        function drawEdgeList(targetCat, strokeStyle, lineWidth) {
+          ctx.beginPath();
+          ctx.strokeStyle = strokeStyle;
+          ctx.lineWidth = lineWidth;
+          for (let i = 0; i < T.e.length; i++) {
+            const edge = T.e[i];
+            const u = edge[0], v = edge[1];
+            if (edgeCategory(u, v) !== targetCat) continue;
+            const nu = T.n[u], nv = T.n[v];
+            if (!nu || !nv) continue;
+            const x1 = (nu[0] - treeCam.cx) * sc + halfW;
+            const y1 = (nu[1] - treeCam.cy) * sc + halfH;
+            const x2 = (nv[0] - treeCam.cx) * sc + halfW;
+            const y2 = (nv[1] - treeCam.cy) * sc + halfH;
+            if ((x1 < -120 && x2 < -120) || (x1 > w + 120 && x2 > w + 120) || (y1 < -120 && y2 < -120) || (y1 > h + 120 && y2 > h + 120)) continue;
+
+            if (edge[2] === 1 && T.g[nu[6]]) {
+              const gc = T.g[nu[6]];
+              const gsx = (gc[0] - treeCam.cx) * sc + halfW;
+              const gsy = (gc[1] - treeCam.cy) * sc + halfH;
+              const rad = Math.hypot(x1 - gsx, y1 - gsy);
+              if (rad > 1) {
+                const a1 = Math.atan2(y1 - gsy, x1 - gsx);
+                const a2 = Math.atan2(y2 - gsy, x2 - gsx);
+                const da = ((a2 - a1 + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+                ctx.moveTo(x1, y1);
+                ctx.arc(gsx, gsy, rad, a1, a2, da < 0);
+                continue;
+              }
+            }
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+          }
+          ctx.stroke();
+        }
+
+        const baseLw = Math.max(0.9, Math.min(2.2, sc * 32));
+        drawEdgeList(0, "#1f2a3d", baseLw);
+        if (showPreview) drawEdgeList(1, "rgba(45, 212, 191, 0.38)", Math.max(1.6, baseLw * 1.6));
+        drawEdgeList(2, "#38bdf8", Math.max(2.2, baseLw * 2.1));
+        drawEdgeList(3, "#f59e0b", Math.max(2.5, baseLw * 2.4));
+        drawEdgeList(4, "#22c55e", Math.max(2.6, baseLw * 2.5));
+
+        // Draw Nodes
+        const labelsToDraw = [];
+        const now = performance.now();
+        const isPulsing = treePulseId && now < treePulseUntil;
+
+        for (const [idStr, nd] of Object.entries(T.n)) {
+          const id = Number(idStr);
+          const sx = (nd[0] - treeCam.cx) * sc + halfW;
+          const sy = (nd[1] - treeCam.cy) * sc + halfH;
+          if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
+
+          const type = nd[2];
+          const baseR = nodeRadiusWorld(type);
+          const rPx = Math.max(type === "S" ? 1.8 : 3.4, Math.min(type === "S" ? 8 : 17, baseR * sc));
+
+          const isRespec = stageIdx >= 1 && respecSet.has(id);
+          const isUser = userSet.has(id);
+          const isTenuun = tenuunSet.has(id);
+          const isStage = stageSet.has(id);
+          const isEndgame = showPreview && endgameSet.has(id);
+          const isMatch = treeSearchMatches.has(id);
+          const isHovered = treeHoverId === id;
+
+          let fill = "#131a27";
+          let stroke = type === "S" ? "#303e56" : "#4b5e7e";
+          let lw = type === "S" ? 1 : 1.5;
+
+          if (isEndgame) { fill = "#0f2e34"; stroke = "rgba(45, 212, 191, 0.72)"; lw = 1.8; }
+          if (isStage) { fill = "#0b3b59"; stroke = "#38bdf8"; lw = 2.2; }
+          if (isTenuun) { fill = "#78350f"; stroke = "#fbbf24"; lw = 2.3; }
+          if (isUser) { fill = "#14532d"; stroke = "#22c55e"; lw = 2.5; }
+          if (isRespec) { fill = "#450a0a"; stroke = "#ef4444"; lw = 2.6; }
+
+          if (isMatch) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, rPx + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = "#f472b6";
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+          }
+
+          if (isPulsing && treePulseId === id) {
+            const pulse = 0.5 + 0.5 * Math.sin(now * 0.015);
+            ctx.beginPath();
+            ctx.arc(sx, sy, rPx + 6 + pulse * 6, 0, Math.PI * 2);
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          if (type === "J") {
+            ctx.rect(sx - rPx * 0.85, sy - rPx * 0.85, rPx * 1.7, rPx * 1.7);
+          } else {
+            ctx.arc(sx, sy, rPx, 0, Math.PI * 2);
+          }
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = isHovered ? lw + 1.4 : lw;
+          ctx.strokeStyle = isHovered ? "#ffffff" : stroke;
+          ctx.stroke();
+
+          // Queue readable labels
+          const isImportant = type !== "S";
+          const isActive = isTenuun || isStage || isUser || isEndgame || isRespec;
+          if ((isImportant && isActive && sc >= 0.042) || (isImportant && sc >= 0.095) || isMatch) {
+            if (nd[3]) {
+              labelsToDraw.push({ sx, sy: sy + rPx + 11, text: nd[3], active: isActive, respec: isRespec, user: isUser, tenuun: isTenuun, match: isMatch });
+            }
+          }
+        }
+
+        // Draw labels cleanly on top
+        if (labelsToDraw.length) {
+          ctx.font = "600 11px sans-serif";
+          ctx.textAlign = "center";
+          for (const lb of labelsToDraw) {
+            const tw = ctx.measureText(lb.text).width;
+            ctx.fillStyle = "rgba(8, 11, 17, 0.82)";
+            ctx.fillRect(lb.sx - tw / 2 - 4, lb.sy - 9.5, tw + 8, 13);
+            ctx.fillStyle = lb.respec ? "#fca5a5" : lb.user ? "#86efac" : lb.tenuun ? "#fde68a" : lb.match ? "#f9a8d4" : lb.active ? "#7dd3fc" : "#9aa7bd";
+            ctx.fillText(lb.text, lb.sx, lb.sy);
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function flyToNode(id, targetScale = 0.13) {
+        const nd = T.n[id];
+        if (!nd) return;
+        treePulseId = id;
+        treePulseUntil = performance.now() + 1800;
+        animateCamera(nd[0], nd[1], Math.max(treeCam.scale, targetScale));
+      }
+
+      function aggregateStageStats(nodeSet) {
+        const sums = new Map();
+        for (const id of nodeSet) {
+          const nd = T.n[id];
+          if (!nd || !Array.isArray(nd[4])) continue;
+          for (const stat of nd[4]) {
+            const nums = [];
+            const tpl = stat.replace(/([+-]?\d+(?:\.\d+)?)/g, (_, num) => {
+              nums.push(Number(num));
+              return "{N}";
+            });
+            if (!nums.length) {
+              sums.set(stat, { tpl: stat, totals: null });
+              continue;
+            }
+            const cur = sums.get(tpl);
+            if (!cur) {
+              sums.set(tpl, { tpl, totals: nums });
+            } else {
+              for (let k = 0; k < nums.length; k++) {
+                cur.totals[k] = (cur.totals[k] || 0) + nums[k];
+              }
+            }
+          }
+        }
+        const lines = [];
+        for (const item of sums.values()) {
+          if (!item.totals) {
+            lines.push(item.tpl);
+          } else {
+            let idx = 0;
+            const formatted = item.tpl.replace(/\{N\}/g, () => {
+              const v = item.totals[idx++];
+              return Number.isInteger(v) ? String(v) : v.toFixed(1);
+            });
+            lines.push(formatted);
+          }
+        }
+        const score = s => /minion|spirit|energy shield|resistance|life|intelligence|grants skill/i.test(s) ? 0 : 1;
+        return lines.sort((a, b) => score(a) - score(b) || a.localeCompare(b));
+      }
+
+      function renderTreeSidebarAndStageBar() {
+        const bar = document.getElementById("treeStageBar");
+        if (!bar) return;
+        const { tenuunSet, stageSet, userSet, stageObj, stageIdx } = getTreeSets();
+
+        bar.innerHTML = T.stages.map((st, idx) => `
+          <button class="stage-btn ${idx === stageIdx ? "active" : ""}" data-stage="${idx}">
+            <span>${st.short}</span>
+            <span class="stage-pts">${st.nodes.length}</span>
+          </button>
+        `).join("");
+
+        bar.querySelectorAll(".stage-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.treeStage = Number(btn.dataset.stage);
+            saveState();
+            renderTreeSidebarAndStageBar();
+            frameNodes([...getTreeSets().stageSet], 64, true);
+          });
+        });
+
+        document.getElementById("chkTreePreview").checked = !!state.treeShowPreview;
+        document.getElementById("treeStageTitle").textContent = stageObj.label;
+        document.getElementById("treeStageDesc").textContent = stageObj.desc;
+        document.getElementById("treePointCount").textContent = `${stageSet.size} / ${T.endgame.length} Punkte (+${userSet.size} abgehakt)`;
+
+        // Next notables/jewels/ascendancy in active stage not yet on Tenuun
+        const nextNodes = [...stageSet]
+          .filter(id => !tenuunSet.has(id) && T.n[id] && T.n[id][2] !== "S")
+          .sort((a, b) => T.n[a][5] - T.n[b][5] || T.n[a][3].localeCompare(T.n[b][3]));
+
+        document.getElementById("treeNextCount").textContent = nextNodes.length;
+        const nextList = document.getElementById("treeNextList");
+        nextList.innerHTML = nextNodes.length ? nextNodes.map(id => {
+          const nd = T.n[id];
+          const done = userSet.has(id);
+          const tag = nd[5] ? "Ascendancy" : nd[2] === "J" ? "Jewel Socket" : nd[2] === "K" ? "Keystone" : "Notable";
+          return `
+            <button type="button" class="node-jump-item ${done ? "user-done" : ""}" data-jump="${id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="color:${done ? "#86efac" : "#7dd3fc"};">${done ? "✓ " : ""}${nd[3]}</strong>
+                <span class="pill ${nd[5] ? "boss" : "spirit"}" style="font-size:10px;">${tag}</span>
+              </div>
+              <span class="muted" style="font-size:11px;">${(nd[4] || []).slice(0, 2).join(" • ")}</span>
+            </button>
+          `;
+        }).join("") : '<div class="muted">Wähle Stufe 1–4 oben, um die nächsten Pflicht-Notables zu sehen.</div>';
+
+        // Owned notables/ascendancy on Tenuun
+        const ownedNodes = [...tenuunSet]
+          .filter(id => T.n[id] && T.n[id][2] !== "S" && T.n[id][2] !== "C" && T.n[id][2] !== "A")
+          .sort((a, b) => T.n[a][5] - T.n[b][5] || T.n[a][3].localeCompare(T.n[b][3]));
+
+        document.getElementById("treeOwnedCount").textContent = ownedNodes.length;
+        const ownedList = document.getElementById("treeOwnedList");
+        ownedList.innerHTML = ownedNodes.map(id => {
+          const nd = T.n[id];
+          const isRespec = T.respec.includes(id);
+          return `
+            <button type="button" class="node-jump-item" data-jump="${id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="color:${isRespec ? "#fca5a5" : "#fde68a"};">${nd[3]}</strong>
+                <span class="pill ${isRespec ? "boss" : "auto"}" style="font-size:10px;">${isRespec ? "Optional Respec" : nd[5] ? "Ascendancy" : "Aktiv ✓"}</span>
+              </div>
+              <span class="muted" style="font-size:11px;">${(nd[4] || []).slice(0, 2).join(" • ")}</span>
+            </button>
+          `;
+        }).join("");
+
+        document.querySelectorAll("#treeSidebar [data-jump]").forEach(btn => {
+          btn.addEventListener("click", () => flyToNode(Number(btn.dataset.jump)));
+        });
+
+        const aggLines = aggregateStageStats(stageSet);
+        document.getElementById("treeAggStats").innerHTML = aggLines.map(s => `<div class="stat-sum-row">${escapeHtml(s)}</div>`).join("");
+      }
+
+      function renderPassiveTree() {
+        renderTreeSidebarAndStageBar();
+        if (state.activeTab === "skillorder") {
+          resizeAndRenderTree(!treeCam.initialized);
+        }
+      }
+
+      function initTreeEvents() {
+        const canvas = document.getElementById("poeTreeCanvas");
+        const wrap = document.getElementById("treeCanvasWrap");
+        const tt = document.getElementById("treeTooltip");
+        if (!canvas || !wrap || !tt) return;
+
+        let dragging = false;
+        let downX = 0, downY = 0, lastX = 0, lastY = 0, movedDist = 0;
+
+        function findNodeAt(sx, sy) {
+          const rect = canvas.getBoundingClientRect();
+          const [wx, wy] = screenToWorld(sx, sy, rect.width, rect.height);
+          const hitPad = Math.max(45, 13 / treeCam.scale);
+          let best = null, bestD = Infinity;
+          for (const [idStr, nd] of Object.entries(T.n)) {
+            const d = Math.hypot(nd[0] - wx, nd[1] - wy);
+            const rHit = nodeRadiusWorld(nd[2]) + hitPad;
+            if (d <= rHit && d < bestD) {
+              bestD = d;
+              best = Number(idStr);
+            }
+          }
+          return best;
+        }
+
+        function updateTooltip(id, sx, sy, interactive = false) {
+          if (!id || !T.n[id]) {
+            tt.style.display = "none";
+            tt.classList.remove("interactive");
+            return;
+          }
+          const nd = T.n[id];
+          const { tenuunSet, endgameSet, respecSet, stageSet, userSet } = getTreeSets();
+          const typeLbl = nd[5] ? "Infernalist Ascendancy" : nd[2] === "K" ? "Keystone" : nd[2] === "N" ? "Notable" : nd[2] === "J" ? "Jewel Socket" : nd[2] === "C" ? "Class Start" : nd[2] === "A" ? "Ascendancy Start" : "Passive";
+          let statusLbl = "Nicht im Build", statusCls = "";
+          if (respecSet.has(id)) { statusLbl = "↩️ Optional Respec"; statusCls = "boss"; }
+          else if (userSet.has(id)) { statusLbl = "✓ Selbst abgehakt"; statusCls = "auto"; }
+          else if (tenuunSet.has(id)) { statusLbl = "✓ Tenuun Lvl 33"; statusCls = "boss"; }
+          else if (stageSet.has(id)) { statusLbl = "👉 JETZT skillen (Stufe)"; statusCls = "spirit"; }
+          else if (endgameSet.has(id)) { statusLbl = "🗺️ Späteres Endgame"; statusCls = "hybrid"; }
+
+          const canToggle = nd[2] !== "C" && nd[2] !== "A" && (endgameSet.has(id) || tenuunSet.has(id));
+          const isChecked = !!state.treeUserAllocated[id];
+          tt.classList.toggle("interactive", interactive);
+          tt.innerHTML = `
+            <div class="tt-title">${escapeHtml(nd[3] || "Passive Node")}</div>
+            <div class="tt-meta">
+              <span class="pill" style="font-size:10px;">${typeLbl}</span>
+              <span class="pill ${statusCls}" style="font-size:10px;">${statusLbl}</span>
+            </div>
+            <div class="tt-stats">${(nd[4] || []).length ? nd[4].map(s => `<div>${escapeHtml(s)}</div>`).join("") : '<div class="muted">Reise- / Startknoten</div>'}</div>
+            ${interactive ? `
+              <div class="tt-actions">
+                ${canToggle ? `<button type="button" class="btn sm primary" id="btnTtToggle">${isChecked ? "✕ Haken entfernen" : "✓ Als geskillt abhaken"}</button>` : ""}
+                <button type="button" class="btn sm" id="btnTtClose">✕</button>
+              </div>
+            ` : ""}
+          `;
+          tt.style.display = "block";
+          const rect = wrap.getBoundingClientRect();
+          const tw = tt.offsetWidth || 240, th = tt.offsetHeight || 110;
+          const left = interactive ? 10 : Math.min(rect.width - tw - 10, Math.max(10, sx + 16));
+          const top = interactive ? 10 : Math.min(rect.height - th - 10, Math.max(10, sy + 16));
+          tt.style.left = `${left}px`;
+          tt.style.top = `${top}px`;
+
+          if (interactive) {
+            const tBtn = document.getElementById("btnTtToggle");
+            if (tBtn) {
+              tBtn.addEventListener("click", ev => {
+                ev.stopPropagation();
+                state.treeUserAllocated[id] = !state.treeUserAllocated[id];
+                saveState();
+                renderTreeSidebarAndStageBar();
+                drawTree();
+                updateTooltip(id, sx, sy, true);
+              });
+            }
+            document.getElementById("btnTtClose")?.addEventListener("click", ev => {
+              ev.stopPropagation();
+              treeHoverId = null;
+              tt.style.display = "none";
+              tt.classList.remove("interactive");
+              drawTree();
+            });
+          }
+        }
+
+        canvas.addEventListener("mousedown", e => {
+          dragging = true;
+          downX = lastX = e.clientX;
+          downY = lastY = e.clientY;
+          movedDist = 0;
+        });
+
+        window.addEventListener("mousemove", e => {
+          const rect = canvas.getBoundingClientRect();
+          if (dragging) {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            movedDist += Math.hypot(dx, dy);
+            lastX = e.clientX;
+            lastY = e.clientY;
+            treeCam.cx -= dx / treeCam.scale;
+            treeCam.cy -= dy / treeCam.scale;
+            drawTree();
+            tt.style.display = "none";
+            return;
+          }
+          if (state.activeTab !== "skillorder") return;
+          if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+            if (treeHoverId !== null) { treeHoverId = null; tt.style.display = "none"; drawTree(); }
+            return;
+          }
+          const sx = e.clientX - rect.left;
+          const sy = e.clientY - rect.top;
+          const hit = findNodeAt(sx, sy);
+          if (hit !== treeHoverId) {
+            treeHoverId = hit;
+            drawTree();
+          }
+          canvas.style.cursor = hit ? "pointer" : "grab";
+          updateTooltip(hit, sx, sy);
+        });
+
+        window.addEventListener("mouseup", e => {
+          if (!dragging) return;
+          dragging = false;
+          if (movedDist < 5) {
+            const rect = canvas.getBoundingClientRect();
+            const hit = findNodeAt(e.clientX - rect.left, e.clientY - rect.top);
+            if (hit && T.n[hit] && T.n[hit][2] !== "C" && T.n[hit][2] !== "A") {
+              const { endgameSet, tenuunSet } = getTreeSets();
+              if (endgameSet.has(hit) || tenuunSet.has(hit)) {
+                state.treeUserAllocated[hit] = !state.treeUserAllocated[hit];
+                saveState();
+                renderTreeSidebarAndStageBar();
+                drawTree();
+              }
+            }
+          }
+        });
+
+        canvas.addEventListener("wheel", e => {
+          e.preventDefault();
+          const rect = canvas.getBoundingClientRect();
+          const sx = e.clientX - rect.left;
+          const sy = e.clientY - rect.top;
+          const [wx, wy] = screenToWorld(sx, sy, rect.width, rect.height);
+          const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+          const nextScale = Math.max(0.012, Math.min(0.45, treeCam.scale * factor));
+          treeCam.scale = nextScale;
+          treeCam.cx = wx - (sx - rect.width / 2) / nextScale;
+          treeCam.cy = wy - (sy - rect.height / 2) / nextScale;
+          drawTree();
+        }, { passive: false });
+
+        // Touch support (1-finger pan, 2-finger pinch-to-zoom, single tap to inspect/check)
+        let touchMode = null;
+        let tMoved = 0;
+        let tLastX = 0, tLastY = 0;
+        let tPinchDist = 0, tPinchMidX = 0, tPinchMidY = 0;
+
+        canvas.addEventListener("touchstart", e => {
+          if (e.touches.length === 1) {
+            touchMode = "pan";
+            tMoved = 0;
+            tLastX = e.touches[0].clientX;
+            tLastY = e.touches[0].clientY;
+          } else if (e.touches.length === 2) {
+            touchMode = "pinch";
+            tMoved = 999;
+            const [a, b] = e.touches;
+            tPinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+            tPinchMidX = (a.clientX + b.clientX) / 2;
+            tPinchMidY = (a.clientY + b.clientY) / 2;
+          }
+        }, { passive: false });
+
+        canvas.addEventListener("touchmove", e => {
+          e.preventDefault();
+          const rect = canvas.getBoundingClientRect();
+          if (touchMode === "pan" && e.touches.length === 1) {
+            const dx = e.touches[0].clientX - tLastX;
+            const dy = e.touches[0].clientY - tLastY;
+            tMoved += Math.hypot(dx, dy);
+            tLastX = e.touches[0].clientX;
+            tLastY = e.touches[0].clientY;
+            treeCam.cx -= dx / treeCam.scale;
+            treeCam.cy -= dy / treeCam.scale;
+            drawTree();
+            if (tMoved > 8) {
+              tt.style.display = "none";
+              tt.classList.remove("interactive");
+            }
+          } else if (e.touches.length === 2) {
+            touchMode = "pinch";
+            const [a, b] = e.touches;
+            const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+            const midX = (a.clientX + b.clientX) / 2;
+            const midY = (a.clientY + b.clientY) / 2;
+            const sx = midX - rect.left;
+            const sy = midY - rect.top;
+            const [wx, wy] = screenToWorld(sx - (midX - tPinchMidX), sy - (midY - tPinchMidY), rect.width, rect.height);
+            const factor = dist / (tPinchDist || dist);
+            const nextScale = Math.max(0.012, Math.min(0.45, treeCam.scale * factor));
+            treeCam.scale = nextScale;
+            treeCam.cx = wx - (sx - rect.width / 2) / nextScale;
+            treeCam.cy = wy - (sy - rect.height / 2) / nextScale;
+            tPinchDist = dist;
+            tPinchMidX = midX;
+            tPinchMidY = midY;
+            drawTree();
+          }
+        }, { passive: false });
+
+        canvas.addEventListener("touchend", e => {
+          if (touchMode === "pan" && tMoved < 8 && e.changedTouches.length === 1) {
+            const rect = canvas.getBoundingClientRect();
+            const sx = e.changedTouches[0].clientX - rect.left;
+            const sy = e.changedTouches[0].clientY - rect.top;
+            const hit = findNodeAt(sx, sy);
+            treeHoverId = hit;
+            drawTree();
+            updateTooltip(hit, sx, sy, true);
+          }
+          if (e.touches.length === 0) touchMode = null;
+          else if (e.touches.length === 1) {
+            touchMode = "pan";
+            tLastX = e.touches[0].clientX;
+            tLastY = e.touches[0].clientY;
+            tMoved = 999;
+          }
+        });
+
+        document.getElementById("btnTreeFitBuild").addEventListener("click", () => {
+          frameNodes([...getTreeSets().stageSet], 64, true);
+        });
+        document.getElementById("btnTreeInfernalist").addEventListener("click", () => {
+          const ascIds = Object.keys(T.n).filter(id => T.n[id][5] === 1).map(Number);
+          frameNodes(ascIds, 54, true);
+        });
+        document.getElementById("btnTreeFitAll").addEventListener("click", () => {
+          frameNodes(Object.keys(T.n).filter(id => T.n[id][5] === 0).map(Number), 28, true);
+        });
+        document.getElementById("chkTreePreview").addEventListener("change", e => {
+          state.treeShowPreview = e.target.checked;
+          saveState();
+          drawTree();
+        });
+        document.getElementById("btnTreeZoomIn").addEventListener("click", () => {
+          animateCamera(treeCam.cx, treeCam.cy, Math.min(0.45, treeCam.scale * 1.45), 180);
+        });
+        document.getElementById("btnTreeZoomOut").addEventListener("click", () => {
+          animateCamera(treeCam.cx, treeCam.cy, Math.max(0.012, treeCam.scale / 1.45), 180);
+        });
+        document.getElementById("btnTreeFullscreen").addEventListener("click", () => {
+          wrap.classList.toggle("is-fullscreen");
+          document.getElementById("btnTreeFullscreen").textContent = wrap.classList.contains("is-fullscreen") ? "✕ Schließen" : "⛶ Vollbild";
+          requestAnimationFrame(() => resizeAndRenderTree(false));
+        });
+
+        const searchEl = document.getElementById("treeSearch");
+        const countEl = document.getElementById("treeSearchCount");
+        searchEl.addEventListener("input", () => {
+          treeSearchQuery = searchEl.value.trim().toLowerCase();
+          treeSearchMatches = new Set();
+          if (treeSearchQuery.length >= 2) {
+            for (const [idStr, nd] of Object.entries(T.n)) {
+              const hay = `${nd[3]} ${(nd[4] || []).join(" ")}`.toLowerCase();
+              if (hay.includes(treeSearchQuery)) treeSearchMatches.add(Number(idStr));
+            }
+            countEl.textContent = `${treeSearchMatches.size} Treffer`;
+          } else {
+            countEl.textContent = "";
+          }
+          drawTree();
+        });
+        searchEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" && treeSearchMatches.size > 0) {
+            const { endgameSet } = getTreeSets();
+            const arr = [...treeSearchMatches];
+            const preferred = arr.find(id => endgameSet.has(id)) || arr[0];
+            flyToNode(preferred, 0.12);
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (state.activeTab === "skillorder") resizeAndRenderTree(false);
+        });
+      }
+
+      function renderAscendancy() {
+        const doneCount = ASCENDANCY_STEPS.filter(a => state.checkedAscendancy[a.id]).length;
+        document.getElementById("ascProgressLabel").textContent = `${doneCount} / ${ASCENDANCY_STEPS.length} erledigt`;
+        const el = document.getElementById("ascChecklist");
+        el.innerHTML = ASCENDANCY_STEPS.map(a => {
+          const done = !!state.checkedAscendancy[a.id];
+          return `
+            <label class="check-row ${done ? "checked" : ""}">
+              <input type="checkbox" data-asc="${a.id}" ${done ? "checked" : ""} />
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <span class="step-badge">${a.order}</span>
+                  <strong>${a.name}</strong>
+                </div>
+                <div class="muted" style="margin-top:3px;">${a.desc}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        el.querySelectorAll("input[data-asc]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            state.checkedAscendancy[chk.dataset.asc] = chk.checked;
+            saveState();
+            renderAscendancy();
+          });
+        });
+      }
+
+      function renderQuests() {
+        const doneCount = QUEST_STEPS.filter(q => state.checkedQuests[q.id]).length;
+        document.getElementById("questProgressLabel").textContent = `${doneCount} / ${QUEST_STEPS.length} erledigt`;
+        const el = document.getElementById("questChecklist");
+        el.innerHTML = QUEST_STEPS.map(q => {
+          const done = !!state.checkedQuests[q.id];
+          return `
+            <label class="check-row ${done ? "checked" : ""}">
+              <input type="checkbox" data-quest="${q.id}" ${done ? "checked" : ""} />
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                  <span class="step-badge">${q.act}</span>
+                  <strong>${q.name}</strong>
+                  <span class="pill spirit">${q.reward}</span>
+                </div>
+                <div class="muted" style="margin-top:3px;">${q.tip}</div>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        el.querySelectorAll("input[data-quest]").forEach(chk => {
+          chk.addEventListener("change", () => {
+            state.checkedQuests[chk.dataset.quest] = chk.checked;
+            saveState();
+            renderQuests();
+          });
+        });
+      }
+
+      function syncCalculatorInputs() {
+        const c = state.calc;
+        document.getElementById("rngBaseSpirit").value = Math.min(500, c.baseSpirit);
+        document.getElementById("numBaseSpirit").value = c.baseSpirit;
+        document.getElementById("lblBaseSpirit").textContent = c.baseSpirit;
+
+        document.getElementById("rngMaxLife").value = Math.min(4000, c.maxLife);
+        document.getElementById("numMaxLife").value = c.maxLife;
+        document.getElementById("lblMaxLife").textContent = c.maxLife;
+
+        document.getElementById("chkBeidat").checked = c.beidat;
+        document.getElementById("chkLordHorrors").checked = c.lordHorrors;
+        document.getElementById("rngExtraEff").value = Math.min(40, c.extraEff);
+        document.getElementById("numExtraEff").value = c.extraEff;
+        document.getElementById("lblExtraEff").textContent = `${c.extraEff}%`;
+
+        document.getElementById("numSpectreCost").value = c.spectreCost;
+        document.getElementById("cntSpectres").textContent = c.spectres;
+        document.getElementById("cntClerics").textContent = c.clerics;
+        document.getElementById("cntLevelMinions").textContent = c.levelMinions;
+        document.getElementById("chkRavenousSwarm").checked = c.ravenousSwarm;
+        document.getElementById("chkConvalescence").checked = c.convalescence;
+        document.getElementById("chkRagingSpirits").checked = c.ragingSpirits;
+        document.getElementById("chkBlasphemy").checked = c.blasphemy;
+      }
+
+      function calcStats() {
+        const c = state.calc;
+        const beidatBonus = c.beidat ? Math.floor(c.maxLife / 25) : 0;
+        const totalSpirit = c.baseSpirit + beidatBonus;
+        const totalEff = (c.lordHorrors ? 12 : 0) + (c.extraEff || 0);
+        const effFactor = 1 / (1 + totalEff / 100);
+
+        const effSpectre = Math.max(1, Math.round(c.spectreCost * effFactor));
+        const effCleric = Math.max(1, Math.round(25 * effFactor));
+        const effLevel = Math.max(1, Math.round(36 * effFactor));
+
+        const costSpectres = c.spectres * effSpectre;
+        const costClerics = c.clerics * effCleric;
+        const costLevel = c.levelMinions * effLevel;
+        const costAuras = (c.ravenousSwarm ? 30 : 0) + (c.convalescence ? 30 : 0) + (c.ragingSpirits ? 30 : 0) + (c.blasphemy ? 60 : 0);
+
+        const used = costSpectres + costClerics + costLevel + costAuras;
+        const free = totalSpirit - used;
+        const maxPossibleSpectres = Math.max(0, Math.floor((totalSpirit - costClerics - costLevel - costAuras) / effSpectre));
+
+        // Count distinct active reviving minion types for Muster (Demon Magus + Rattling Sceptre Warriors assumed base = 2)
+        let musterTypes = 2; // Demon Magus (or Infernal Hound) + Rattling Sceptre Warriors
+        if (c.spectres > 0) musterTypes += 1;
+        if (c.clerics > 0) musterTypes += 1;
+        if (c.levelMinions > 0) musterTypes += 1;
+        if (c.ravenousSwarm) musterTypes += 1;
+        if (c.ragingSpirits) musterTypes += 1;
+
+        return { beidatBonus, totalSpirit, totalEff, effSpectre, effCleric, costSpectres, costClerics, costLevel, costAuras, used, free, maxPossibleSpectres, musterTypes };
+      }
+
+      function renderCalculator() {
+        const s = calcStats();
+        document.getElementById("beidatBonusPill").textContent = `+${s.beidatBonus} Spirit`;
+        document.getElementById("rowBeidat").classList.toggle("checked", state.calc.beidat);
+        document.getElementById("rowLordHorrors").classList.toggle("checked", state.calc.lordHorrors);
+        document.getElementById("musterCountPill").textContent = `Muster-Typen aktiv: ${s.musterTypes}`;
+
+        document.getElementById("kpiTotalSpirit").textContent = s.totalSpirit;
+        document.getElementById("kpiUsedSpirit").textContent = s.used;
+        const freeEl = document.getElementById("kpiFreeSpirit");
+        freeEl.textContent = s.free;
+        freeEl.style.color = s.free < 0 ? "var(--life)" : "var(--auto)";
+        document.getElementById("kpiMaxSpectres").textContent = s.maxPossibleSpectres;
+
+        document.getElementById("lblEffSpectreCost").textContent =
+          `Effektive Kosten: ${s.effSpectre} Spirit / Spectre (Rabatt: ${s.totalEff}%)`;
+        document.getElementById("lblEffClericCost").textContent =
+          `Effektive Kosten: ~${s.effCleric} Spirit / Cleric`;
+
+        const hintEl = document.getElementById("nextSpectreHint");
+        if (s.free < 0) {
+          hintEl.innerHTML = `<span style="color:#fca5a5;">⚠️ Dir fehlen <strong>${Math.abs(s.free)} Spirit</strong> für diese Armee!</span>`;
+        } else {
+          const needed = Math.max(0, s.effSpectre - s.free);
+          hintEl.innerHTML = needed === 0
+            ? `<span style="color:#86efac;">✅ Du hast genug freien Spirit für noch einen Spectre!</span>`
+            : `Noch <strong>${needed} Spirit</strong> bis zum nächsten zusätzlichen Spectre.`;
+        }
+
+        const denom = Math.max(s.totalSpirit, s.used, 1);
+        const pct = v => ((v / denom) * 100).toFixed(1);
+        document.getElementById("spiritBar").innerHTML = `
+          <div class="spirit-seg" style="width:${pct(s.costSpectres)}%; background:#f59e0b;" title="Spectres: ${s.costSpectres}">${s.costSpectres > 20 ? "Spectres" : ""}</div>
+          <div class="spirit-seg" style="width:${pct(s.costClerics)}%; background:#22c55e;" title="Clerics: ${s.costClerics}">${s.costClerics > 18 ? "Cleric" : ""}</div>
+          <div class="spirit-seg" style="width:${pct(s.costLevel)}%; background:#a855f7;" title="Übergangs-Minions: ${s.costLevel}"></div>
+          <div class="spirit-seg" style="width:${pct(s.costAuras)}%; background:#38bdf8;" title="Swarm / Buffs: ${s.costAuras}">${s.costAuras > 18 ? "Buffs" : ""}</div>
+        `;
+      }
+
+      function renderSpectres() {
+        document.querySelectorAll("#spectreFilters .btn").forEach(b => {
+          b.classList.toggle("primary", b.dataset.filter === state.spectreFilter);
+        });
+        const items = SPECTRES.filter(sp => state.spectreFilter === "all" || sp.tier === state.spectreFilter);
+        document.getElementById("spectreGrid").innerHTML = items.map(sp => `
+          <article class="spectre-card ${sp.id === "vaal_guard" || sp.id === "powered_zealot" || sp.id === "maraketh_marksman" ? "recommended" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="pill ${sp.tier === "early" ? "boss" : sp.tier === "endgame" ? "auto" : "spirit"}">${sp.tag}</span>
+                <h3 style="margin-top:6px; font-size:16px;">${sp.name}</h3>
+              </div>
+              <span title="Hands-Free Rating" style="color:var(--amber); font-size:13px;">${sp.stars}</span>
+            </div>
+            <div class="muted"><strong>Fundort:</strong> ${sp.zone}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="pill spirit">${sp.spirit}</span>
+              <span class="pill">${sp.dmg}</span>
+            </div>
+            <div style="font-size:12.5px;"><strong style="color:#86efac;">+ Stärken:</strong> ${sp.pros}</div>
+            <div style="font-size:12.5px;"><strong style="color:#fca5a5;">- Schwächen:</strong> ${sp.cons}</div>
+          </article>
+        `).join("");
+      }
+
+      function syncReadinessInputs() {
+        const r = state.readiness;
+        document.getElementById("statFireRes").value = r.fireRes;
+        document.getElementById("statColdRes").value = r.coldRes;
+        document.getElementById("statLightRes").value = r.lightRes;
+        document.getElementById("statChaosRes").value = r.chaosRes;
+        document.getElementById("statLife").value = r.life;
+        document.getElementById("statES").value = r.es;
+      }
+
+      function renderReadiness() {
+        const p = currentPhaseObj();
+        document.getElementById("readinessPhaseTag").textContent = `(Zielwerte für ${p.name})`;
+        const r = state.readiness;
+        const t = p.targets;
+        const totalSpirit = calcStats().totalSpirit;
+
+        const evaluate = (val, target) => {
+          if (val >= target) return { cls: "st-top", label: "Top ✓" };
+          if (val >= target * 0.7) return { cls: "st-ok", label: "Okay (ausbaufähig)" };
+          return { cls: "st-crit", label: "Kritisch — upgraden!" };
+        };
+
+        const cards = [
+          { name: "Fire Resistance", val: `${r.fireRes}%`, target: `${t.res}%`, st: evaluate(r.fireRes, t.res) },
+          { name: "Cold Resistance", val: `${r.coldRes}%`, target: `${t.res}%`, st: evaluate(r.coldRes, t.res) },
+          { name: "Lightning Resistance", val: `${r.lightRes}%`, target: `${t.res}%`, st: evaluate(r.lightRes, t.res) },
+          { name: "Chaos Resistance", val: `${r.chaosRes}%`, target: `${t.chaos}%`, st: evaluate(r.chaosRes + 50, t.chaos + 50) },
+          { name: "Max Life", val: r.life, target: t.life, st: evaluate(r.life, t.life) },
+          { name: "Energy Shield", val: r.es, target: t.es, st: evaluate(r.es, t.es) },
+          { name: "Total Spirit (aus Rechner)", val: totalSpirit, target: t.spirit, st: evaluate(totalSpirit, t.spirit) }
+        ];
+
+        document.getElementById("readinessOutput").innerHTML = cards.map(c => `
+          <div class="status-card">
+            <div class="muted">${c.name}</div>
+            <div style="font-size:18px; font-weight:800; font-family:var(--mono); margin:2px 0;">${c.val} <span class="muted">/ Ziel ${c.target}</span></div>
+            <span class="status-pill ${c.st.cls}">${c.st.label}</span>
+          </div>
+        `).join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Wire static listeners once
+      document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderTabs();
+          if (window.innerWidth <= 768) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+
+      document.querySelectorAll("#spectreFilters .btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.spectreFilter = btn.dataset.filter;
+          saveState();
+          renderSpectres();
+        });
+      });
+
+      // Calculator bindings
+      const bindPair = (rngId, numId, key) => {
+        const rng = document.getElementById(rngId);
+        const num = document.getElementById(numId);
+        rng.addEventListener("input", () => {
+          state.calc[key] = Number(rng.value) || 0;
+          num.value = state.calc[key];
+          saveState();
+          syncCalculatorInputs();
+          renderCalculator();
+          renderReadiness();
+        });
+        num.addEventListener("input", () => {
+          state.calc[key] = Math.max(0, Number(num.value) || 0);
+          saveState();
+          syncCalculatorInputs();
+          renderCalculator();
+          renderReadiness();
+        });
+      };
+
+      bindPair("rngBaseSpirit", "numBaseSpirit", "baseSpirit");
+      bindPair("rngMaxLife", "numMaxLife", "maxLife");
+      bindPair("rngExtraEff", "numExtraEff", "extraEff");
+
+      document.getElementById("chkBeidat").addEventListener("change", e => {
+        state.calc.beidat = e.target.checked;
+        saveState(); renderCalculator(); renderReadiness();
+      });
+      document.getElementById("chkLordHorrors").addEventListener("change", e => {
+        state.calc.lordHorrors = e.target.checked;
+        saveState(); renderCalculator();
+      });
+      document.getElementById("selSpectreType").addEventListener("change", e => {
+        state.calc.spectreCost = Number(e.target.value) || 55;
+        document.getElementById("numSpectreCost").value = state.calc.spectreCost;
+        saveState(); renderCalculator();
+      });
+      document.getElementById("numSpectreCost").addEventListener("input", e => {
+        state.calc.spectreCost = Math.max(10, Number(e.target.value) || 55);
+        saveState(); renderCalculator();
+      });
+
+      const wireStep = (decId, incId, key) => {
+        document.getElementById(decId).addEventListener("click", () => {
+          state.calc[key] = Math.max(0, state.calc[key] - 1);
+          saveState(); syncCalculatorInputs(); renderCalculator();
+        });
+        document.getElementById(incId).addEventListener("click", () => {
+          state.calc[key] = state.calc[key] + 1;
+          saveState(); syncCalculatorInputs(); renderCalculator();
+        });
+      };
+      wireStep("decSpectres", "incSpectres", "spectres");
+      wireStep("decClerics", "incClerics", "clerics");
+      wireStep("decLevelMinions", "incLevelMinions", "levelMinions");
+
+      document.getElementById("btnAutoFillSpectres").addEventListener("click", () => {
+        const s = calcStats();
+        state.calc.spectres = s.maxPossibleSpectres;
+        saveState(); syncCalculatorInputs(); renderCalculator();
+      });
+
+      [
+        ["chkRavenousSwarm", "ravenousSwarm"],
+        ["chkConvalescence", "convalescence"],
+        ["chkRagingSpirits", "ragingSpirits"],
+        ["chkBlasphemy", "blasphemy"]
+      ].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("change", e => {
+          state.calc[key] = e.target.checked;
+          saveState(); renderCalculator();
+        });
+      });
+
+      document.getElementById("presetAct2").addEventListener("click", () => {
+        Object.assign(state.calc, { baseSpirit: 130, maxLife: 850, beidat: false, lordHorrors: false, extraEff: 0, spectres: 1, clerics: 1, levelMinions: 1, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+      });
+      document.getElementById("presetAct3").addEventListener("click", () => {
+        Object.assign(state.calc, { baseSpirit: 190, maxLife: 1100, beidat: false, lordHorrors: true, extraEff: 0, spectres: 2, clerics: 1, levelMinions: 0, ravenousSwarm: true, convalescence: true, ragingSpirits: false, blasphemy: false });
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+      });
+      document.getElementById("presetMaps").addEventListener("click", () => {
+        Object.assign(state.calc, { baseSpirit: 420, maxLife: 3500, beidat: true, lordHorrors: true, extraEff: 12, spectreCost: 84, spectres: 4, clerics: 1, levelMinions: 2, ravenousSwarm: true, convalescence: true, ragingSpirits: false, blasphemy: false });
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+      });
+
+      // Readiness bindings
+      [
+        ["statFireRes", "fireRes"],
+        ["statColdRes", "coldRes"],
+        ["statLightRes", "lightRes"],
+        ["statChaosRes", "chaosRes"],
+        ["statLife", "life"],
+        ["statES", "es"]
+      ].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("input", e => {
+          state.readiness[key] = Number(e.target.value) || 0;
+          saveState(); renderReadiness();
+        });
+      });
+
+      // Notes
+      document.getElementById("userNotes").addEventListener("input", e => {
+        state.notes = e.target.value;
+        saveState();
+      });
+
+      // Export / Import / Reset
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "poe2-v1-infernalist-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup heruntergeladen");
+      });
+
+      document.getElementById("btnImport").addEventListener("click", () => {
+        document.getElementById("importFile").click();
+      });
+
+      document.getElementById("importFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object" || !parsed.calc) throw new Error("Ungültiges Format");
+            state = {
+              ...structuredClone(DEFAULT_STATE),
+              ...parsed,
+              calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
+              readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
+            };
+            saveState();
+            renderAll();
+            showToast("Import erfolgreich!");
+          } catch {
+            showToast("Fehler: Ungültige JSON-Datei");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        if (confirm("Wirklich alle Häkchen, Werte und Notizen auf Standard (v1.0 Ende Akt 2) zurücksetzen?")) {
+          state = structuredClone(DEFAULT_STATE);
+          saveState();
+          renderAll();
+          showToast("Zurückgesetzt");
+        }
+      });
+
+      initTreeEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
