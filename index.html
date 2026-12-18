@@ -3,47 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#0c0b0a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151c28' stroke='%23e8833a' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-size='22' font-weight='800' text-anchor='middle' fill='%23f59e0b'%3EPoE2%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171512' stroke='%23d4a359' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='serif' font-size='21' font-weight='700' text-anchor='middle' fill='%23e8c682'%3EPoE2%3C/text%3E%3C/svg%3E" />
   <title>PoE 2 v1.0 Build Cockpit — Witch Infernalist (Hands-Free Bind Spectre)</title>
   <style>
     :root {
-      --bg: #0a0c10;
-      --bg-elevated: #11141c;
-      --panel: #151924;
-      --panel-hover: #1c2230;
-      --panel-alt: #0f131b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-bright: rgba(255, 255, 255, 0.14);
-      --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
-      --text: #f3f5f8;
-      --text-dim: #9aa3b2;
-      --text-muted: #6e7787;
-      --amber: #f59e0b;
-      --amber-deep: #e8833a;
-      --amber-glow: rgba(245, 158, 11, 0.14);
-      --spirit: #38bdf8;
-      --spirit-glow: rgba(56, 189, 248, 0.14);
-      --es: #64d2ff;
-      --life: #ff453a;
-      --auto: #30d158;
-      --auto-glow: rgba(48, 209, 88, 0.13);
-      --boss: #f59e0b;
-      --unique: #af6025;
-      --rare: #facc15;
-      --magic: #60a5fa;
+      --bg: #0c0b0a;
+      --bg-elevated: #13110f;
+      --panel: #171512;
+      --panel-hover: #1f1c18;
+      --panel-alt: #12100e;
+      --border: rgba(235, 224, 204, 0.085);
+      --border-bright: rgba(235, 224, 204, 0.16);
+      --highlight: inset 0 1px 0 rgba(255, 245, 225, 0.045);
+      --text: #f2ede4;
+      --text-dim: #a89f91;
+      --text-muted: #766e63;
+      --amber: #d4a359;
+      --amber-deep: #b8843b;
+      --amber-glow: rgba(212, 163, 89, 0.13);
+      --spirit: #63b3d6;
+      --spirit-glow: rgba(99, 179, 214, 0.12);
+      --es: #7cc4e4;
+      --life: #dc5c54;
+      --auto: #5cb874;
+      --auto-glow: rgba(92, 184, 116, 0.11);
+      --boss: #d4a359;
+      --unique: #c87b41;
+      --rare: #e5c65a;
+      --magic: #6fa3e6;
       --gem-r: #e05252;
       --gem-g: #49b665;
       --gem-b: #5b93e6;
-      --gem-y: #38bdf8;
-      --radius: 10px;
-      --radius-lg: 14px;
+      --gem-y: #63b3d6;
+      --radius: 8px;
+      --radius-lg: 11px;
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +61,7 @@
 
     body {
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.045), transparent 70%),
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 163, 89, 0.055), transparent 70%),
         var(--bg);
       color: var(--text);
       font-family: var(--font);
@@ -80,16 +84,16 @@
 
     /* Header */
     .topbar {
-      background: rgba(12, 15, 22, 0.84);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(14, 12, 10, 0.88);
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 14px;
     }
 
     .brand {
@@ -99,26 +103,11 @@
       flex-wrap: wrap;
     }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.06));
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      box-shadow: var(--highlight);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: var(--amber);
-      font-size: 12px;
-      line-height: 1.1;
-      letter-spacing: 0.2px;
-    }
-
     .brand-title h1 {
-      font-size: 15.5px;
+      font-family: var(--font-display);
+      font-size: 16.5px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.015em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -221,9 +210,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(14, 17, 25, 0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(15, 13, 11, 0.86);
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 10px 20px;
     }
@@ -272,7 +261,7 @@
     }
 
     .phase-btn.active .phase-step { color: var(--amber); }
-    .phase-name { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .phase-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: 0.015em; }
     .phase-lvl { font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
     /* Container */
@@ -285,8 +274,8 @@
     /* Focus Action Banner */
     .focus-banner {
       background: var(--panel);
-      border: 1px solid var(--border-bright);
-      border-left: 3px solid var(--amber);
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(212, 163, 89, 0.42);
       box-shadow: var(--highlight);
       border-radius: var(--radius-lg);
       padding: 13px 16px;
@@ -315,9 +304,10 @@
     }
 
     .focus-title {
+      font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.015em;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -344,66 +334,62 @@
     .focus-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 0;
     }
 
     .focus-col {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 2px 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 4px;
     }
+    .focus-col:first-child { padding-left: 0; }
+    .focus-col:last-child { padding-right: 0; }
+    .focus-col + .focus-col { border-left: 1px solid var(--border); }
 
     .focus-col-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--text);
+      color: var(--text-dim);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      padding-bottom: 5px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid var(--border);
     }
-    .focus-col-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .col-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .col-dot.dot-gear { background: var(--life); }
-    .col-dot.dot-tree { background: var(--spirit); }
-    .col-dot.dot-gems { background: var(--auto); }
 
     @media (max-width: 920px) {
       .focus-grid { grid-template-columns: 1fr; }
+      .focus-col { padding: 10px 0; }
+      .focus-col:first-child { padding-top: 2px; }
+      .focus-col:last-child { padding-bottom: 0; }
+      .focus-col + .focus-col { border-left: none; border-top: 1px solid var(--border); }
     }
 
     .focus-item {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 6px;
       cursor: pointer;
-      transition: border-color 0.16s var(--ease-out), background 0.16s var(--ease-out), opacity 0.18s var(--ease-out);
+      transition: background 0.16s var(--ease-out), opacity 0.18s var(--ease-out);
     }
 
-    .focus-item:hover { border-color: var(--border-bright); background: rgba(255, 255, 255, 0.035); }
-    .focus-item.done { opacity: 0.56; border-color: rgba(48, 209, 88, 0.32); }
+    .focus-item:hover { background: rgba(235, 224, 204, 0.04); }
+    .focus-item.done { opacity: 0.52; }
     .focus-item.done .focus-text { text-decoration: line-through; color: var(--text-dim); }
     .focus-item input { margin-top: 2px; }
-    .focus-text { font-size: 12.5px; }
+    .focus-text { font-size: 12.5px; line-height: 1.42; }
 
     /* Apple Segmented Tabs */
     .tabs {
@@ -486,9 +472,10 @@
     }
 
     .card-title {
+      font-family: var(--font-display);
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.015em;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -1049,23 +1036,30 @@
 
     /* Gems / Socket Chains */
     .gem-group-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 10px 0 8px;
+      letter-spacing: 0.09em;
+      color: var(--text-dim);
+      padding-bottom: 6px;
+      margin: 14px 0 2px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
+    .gem-group-title.is-auto { color: var(--auto); }
+    .gem-group-title.is-boss { color: var(--boss); }
 
     .gem-card {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 8px;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      padding: 11px 0;
+      margin-bottom: 0;
     }
+    .gem-group-title + .gem-card { border-top: none; }
 
     .gem-card-head {
       display: flex;
@@ -1095,7 +1089,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--panel);
+      background: var(--panel-alt);
       border: 1px solid var(--border-bright);
       padding: 4px 10px;
       border-radius: 999px;
@@ -1110,14 +1104,14 @@
       transform: translateY(-1px);
     }
     .gem-chip:active { transform: scale(0.96); }
-    .gem-chip.gem-owned { border-color: rgba(48, 209, 88, 0.42); background: rgba(48, 209, 88, 0.07); }
+    .gem-chip.gem-owned { border-color: rgba(92, 184, 116, 0.42); background: rgba(92, 184, 116, 0.08); }
     .gem-chip.gem-todo { opacity: 0.86; }
     .gem-icon-wrap {
       width: 22px;
       height: 22px;
-      border-radius: 6px;
-      background: rgba(8, 10, 15, 0.85);
-      border: 1px solid var(--border-bright);
+      border-radius: 4px;
+      background: transparent;
+      border: none;
       overflow: hidden;
       min-width: 0;
       min-height: 0;
@@ -1127,22 +1121,21 @@
     }
     .gem-icon-wrap img {
       position: absolute;
-      inset: 2px;
+      inset: 1px;
       margin: auto;
       width: auto;
       height: auto;
-      max-width: calc(100% - 4px);
-      max-height: calc(100% - 4px);
+      max-width: calc(100% - 2px);
+      max-height: calc(100% - 2px);
       object-fit: contain;
       display: block;
     }
 
     .socket-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       display: inline-block;
-      box-shadow: 0 0 6px currentColor;
     }
 
     .sock-r { background: var(--gem-r); color: var(--gem-r); }
@@ -1840,6 +1833,19 @@
       display: none;
     }
 
+    #treeStageTitle { font-family: var(--font-display); letter-spacing: 0.015em; }
+    .backup-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .backup-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
     /* Responsive */
     @media (max-width: 1040px) {
       .dashboard-grid, .two-col, .calc-grid { grid-template-columns: 1fr; }
@@ -1861,8 +1867,11 @@
         gap: 8px;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
         padding-bottom: 2px;
       }
+      .phase-bar::-webkit-scrollbar { display: none; }
       .phase-btn {
         min-width: 195px;
         flex: 0 0 auto;
@@ -1950,9 +1959,9 @@
         right: 0;
         bottom: 0;
         z-index: 90;
-        background: rgba(14, 17, 24, 0.84);
-        backdrop-filter: saturate(180%) blur(20px);
-        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: rgba(14, 12, 10, 0.88);
+        backdrop-filter: saturate(160%) blur(20px);
+        -webkit-backdrop-filter: saturate(160%) blur(20px);
         border-top: 1px solid var(--border-bright);
         padding: 4px 6px calc(5px + env(safe-area-inset-bottom));
       }
@@ -2007,25 +2016,20 @@
   <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">PoE2<br>1.0</div>
       <div class="brand-title">
         <h1>Tenuun · Lvl 33 Infernalist <span class="pill v1">Bind Spectre · 1.0</span></h1>
         <div class="brand-sub">
-          <span class="brand-meta"><span class="brand-dot"></span>0-Button Map Clear · Pain Offering nur Boss · 520 Life + 472 ES · 189 Spirit · Demon Magus</span>
+          <span class="brand-meta">0-Button Map Clear · Pain Offering nur Boss · 520 Life · 472 ES · 189 Spirit</span>
         </div>
       </div>
     </div>
 
     <div class="top-actions">
-      <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">poe.ninja: Tenuun ↗</a>
+      <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">poe.ninja ↗</a>
       <button class="btn sync-pill is-offline" id="syncStatusPill" title="Cloud-Sync zwischen PC und Handy — Klick zum Aktualisieren">
         <span class="sync-dot" aria-hidden="true"></span>
         <span id="syncStatusText">Sync…</span>
       </button>
-      <button class="btn" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">Export</button>
-      <button class="btn" id="btnImport" title="Gesichertes JSON wiederherstellen">Import</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden />
-      <button class="btn danger" id="btnReset" title="Alle Häkchen und Eingaben zurücksetzen">Reset</button>
     </div>
   </header>
 
@@ -2093,10 +2097,10 @@
           </div>
 
           <div id="tenuunSkillCheck" class="callout info" style="margin-top:0; margin-bottom:10px;">
-            <strong>Tenuun Skill-Check (abgeglichen mit Lvl-97 Hands-Free Meta):</strong>
+            <strong>Tenuun Skill-Check (Lvl-97 Hands-Free Meta):</strong>
             <ul style="margin-left:18px; margin-top:4px; font-size:12px;">
-              <li><strong>Schon S-Tier:</strong> <code>Spectre: Plague Harvester</code> (Endgame-Wespe — unbedingt behalten!), <code>Pain Offering</code> (<code>Danse Macabre</code> + <code>Prolonged Duration I</code>), <code>Skeletal Warrior</code> &amp; <code>Ravenous Swarm</code>.</li>
-              <li><strong>Hands-Free Mega-Combo:</strong> <code>Detonate Dead</code> <strong>NICHT</strong> rauswerfen, sondern <strong>IN <code>Demon Magus</code> sockeln</strong> (<code>+ Rapid Casting II + Magnified Area II</code>) → er sprengt Leichen vollautomatisch! <em>(Wichtig: Gesockelte Magus-Gems manuell nachleveln!)</em></li>
+              <li><strong>Vorhanden (Endgame-tauglich):</strong> <code>Spectre: Plague Harvester</code>, <code>Pain Offering</code> (<code>Danse Macabre</code> + <code>Prolonged Duration I</code>), <code>Skeletal Warrior</code> &amp; <code>Ravenous Swarm</code>.</li>
+              <li><strong>Demon Magus Automation:</strong> <code>Detonate Dead</code> direkt in <code>Demon Magus</code> sockeln (<code>+ Rapid Casting II + Magnified Area II</code>) — sprengt Leichen vollautomatisch mit 0 Tasten. <em>(Gesockelte Magus-Gems manuell nachleveln.)</em></li>
               <li><strong>Nächste Gem-Upgrades:</strong> <code>Feeding Frenzy II</code> + <code>Rage</code> auf <code>Plague Harvester</code>; später den <code>Muster</code>-Zoo aufbauen (1× <code>Skeletal Storm Mage</code> für Auto-Shock, 1× <code>Skeletal Cleric</code>, 1× <code>Skeletal Brute</code> mit <code>Culling Strike II</code>).</li>
             </ul>
           </div>
@@ -2148,7 +2152,7 @@
           <div class="tree-legend">
             <span class="leg-item"><span class="leg-dot" style="background:#f59e0b;"></span> Tenuun (Lvl 33)</span>
             <span class="leg-item"><span class="leg-dot" style="background:#22c55e;"></span> Selbst abgehakt ✓</span>
-            <span class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span> JETZT skillen (Stufe)</span>
+            <span class="leg-item"><span class="leg-dot" style="background:#63b3d6;"></span> Nächster Schritt (Stufe)</span>
             <span class="leg-item"><span class="leg-dot" style="background:#2dd4bf; opacity:0.65;"></span> Endgame-Vorschau</span>
             <span class="leg-item"><span class="leg-dot" style="background:#ef4444;"></span> Optional Respec (1 Node)</span>
           </div>
@@ -2330,7 +2334,7 @@
             <label><span>Gewählter Spectre-Typ (v1.0 Spirit-Kosten, schwächere bis -35% günstiger)</span></label>
             <div style="display:flex; gap:8px;">
               <select class="select-input" id="selSpectreType">
-                <option value="84">Plague Harvester (Akt 2 Dreadnought — 84 Spirit • Dein S-Tier!)</option>
+                <option value="84">Plague Harvester (Akt 2 Dreadnought — 84 Spirit · Endgame-Spectre)</option>
                 <option value="55">Vaal Guard (Akt 3 Utzaal — ~55 Spirit • Günstigere Alternative)</option>
                 <option value="50">Gelid Zealot (Akt 3 Utzaal / Aggorat — ~50 Spirit)</option>
                 <option value="55">Powered Zealot (Akt 6 Etched Ravine / Maps — ~55 Spirit)</option>
@@ -2492,11 +2496,20 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Persönlicher Build-Notizblock</div>
-            <span class="muted">Speichert automatisch im Browser</span>
+            <span class="muted">Cloud Sync aktiv (PC ↔ Handy)</span>
           </div>
           <textarea class="notes-area" id="userNotes" placeholder="Hier kannst du Trade-Links, aktuelle Upgrades, gewünschte Spirit-Ziele oder Boss-Notizen festhalten..."></textarea>
           <div class="callout info">
-            <strong>Tipp für Handy &amp; 2. Monitor:</strong> Speichere diese Seite als Lesezeichen oder direkt auf dem Handy-Homescreen — alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
+            <strong>Hinweis für Handy &amp; PC:</strong> Alle Häkchen, Spirit-Werte und Notizen werden automatisch über <strong>Cloud Sync</strong> zwischen PC und Handy abgeglichen (mit lokalem Cache für Offline-Fälle).
+          </div>
+          <div class="backup-bar">
+            <span class="muted">Daten &amp; Backup (JSON)</span>
+            <div class="backup-actions">
+              <button class="btn sm" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">Export</button>
+              <button class="btn sm" id="btnImport" title="Gesichertes JSON wiederherstellen">Import</button>
+              <input type="file" id="importFile" accept=".json,application/json" hidden />
+              <button class="btn sm danger" id="btnReset" title="Alle Häkchen und Eingaben zurücksetzen">Reset</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2558,7 +2571,7 @@
             { id: "p2_f2", col: "gear", text: "'Vortex Trail' Boots (0% MS!) gegen 15–25% Movement Speed + Res tauschen & Topaz Charm in 2. Slot legen." },
             { id: "p2_f3", col: "tree", text: "Akt 2 Quest 'Sisters of Garukhan' (+10% Light Res) nachholen; im Tree zuerst 'Emboldening Lead' (1 Punkt!) → 'Profane Commander' → 'Relentless Fallen' → 'Lord of Horrors'." },
             { id: "p2_f4", col: "tree", text: "Akt 3 (Azak Bog): Ignagduk (+30 Spirit = 219 Spirit!) & 2. Ascendancy Trial → 'Altered Flesh'." },
-            { id: "p2_f5", col: "gems", text: "'Plague Harvester' BEHALTEN (S-Tier!) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
+            { id: "p2_f5", col: "gems", text: "'Plague Harvester' behalten (Endgame-tauglich) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
             { id: "p2_f6", col: "gems", text: "'Detonate Dead' IN den 'Demon Magus' sockeln (+ Rapid Casting II + Magnified Area II) → sprengt Leichen vollautomatisch!" }
           ],
           targets: { res: 50, chaos: 0, life: 800, es: 450, spirit: 190 }
@@ -3075,7 +3088,7 @@
       ];
 
       const TENUUN_OWNED_GEMS = new Set([
-        "Spectre: Plague Harvester (BEHALTEN!)",
+        "Spectre: Plague Harvester",
         "Brutality II",
         "Demon Magus (Vassal of K'Tash)",
         "Detonate Dead",
@@ -3115,7 +3128,7 @@
           ],
           boss: [
             {
-              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "NUR BEI BOSSEN drücken! Opfert kurz ein Skelett und gibt deiner gesamten Armee einen riesigen Speed- & Schadens-Boost." },
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss-Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "Nur bei Bossen drücken: Opfert kurz ein Skelett und gibt deiner Armee einen großen Speed- & Schadens-Boost." },
               links: [
                 { name: "Prolonged Duration", color: "b", desc: "Verlängert die Buff-Dauer beim Boss." },
                 { name: "Magnified Area", color: "b", desc: "Vergrößert die Aura auf alle deine Fernkampf-Minions." }
@@ -3126,7 +3139,7 @@
         p2: {
           auto: [
             {
-              main: { name: "Spectre: Plague Harvester (BEHALTEN!)", color: "b", spirit: "84 Base Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchBindSpectreSkillGem.webp", desc: "Dein aktueller Spectre aus Akt 2 Dreadnought ist bereits S-Tier Endgame! Hat Gap-Closer-Dash, eigenen Physical Leech & extrem schnelle Angriffe. (Günstigere Alternative bei wenig Spirit: Vaal Guard ~55 Spirit)." },
+              main: { name: "Spectre: Plague Harvester", color: "b", spirit: "84 Base Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchBindSpectreSkillGem.webp", desc: "Aktueller Spectre aus Akt 2 Dreadnought — bis Endgame T15 spielbar dank Gap-Closer-Dash, eigenem Physical Leech und schneller Schlagfrequenz. (Günstigere Alternative bei wenig Spirit: Vaal Guard ~55 Spirit)." },
               links: [
                 { name: "Brutality II", color: "r", desc: "Hast du schon! Starker physischer Multiplikator für die Wespe." },
                 { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-More-Damage & Aggressivität." },
@@ -3134,7 +3147,7 @@
               ]
             },
             {
-              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (1.0 Ascendancy!)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDemonMagusSkillGem.webp", desc: "Der Hands-Free-Trick: Sockle Detonate Dead DIREKT in deinen Demon Magus — er sprengt Leichen vollautomatisch mit 0 Tasten für dich! (Gesockelte Spells manuell nachleveln!)" },
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (1.0 Ascendancy)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDemonMagusSkillGem.webp", desc: "Der Hands-Free-Trick: Sockle Detonate Dead direkt in deinen Demon Magus — er sprengt Leichen vollautomatisch mit 0 Tasten. (Gesockelte Spells manuell nachleveln.)" },
               links: [
                 { name: "Detonate Dead", color: "b", desc: "Magus sprengt getötete Mobs automatisch — riesiger Map-Clear!" },
                 { name: "Rapid Casting II", color: "b", desc: "Magus castet deutlich schneller." },
@@ -3376,7 +3389,7 @@
           life: 520,
           es: 472
         },
-        notes: "Tenuun (Lvl 33 • 189 Spirit • 520 Life / 472 ES • Res: 48% / -25% / -60% / 12%):\n1. DRINGEND Resis & Speed fixen: iLvl-5 Belt, Gale Nail Ring & Vortex Trail (0% MS) tauschen + Sisters of Garukhan (+10% Light Res) nachholen!\n2. Tree: Nächster Punkt = Emboldening Lead (1 Punkt!), dann Profane Commander -> Relentless Fallen -> Lord of Horrors.\n3. Gems (Hands-Free!): Plague Harvester BEHALTEN (S-Tier!) + Detonate Dead IN Demon Magus sockeln (+ Rapid Casting II + Magnified Area II)!\n4. Akt 3: Ignagduk (+30 Spirit = 219!) & 2. Trial Altered Flesh."
+        notes: "Tenuun (Lvl 33 · 189 Spirit · 520 Life / 472 ES · Res: 48% / -25% / -60% / 12%):\n1. Resis & Speed fixen: iLvl-5 Belt, Gale Nail Ring & Vortex Trail (0% MS) tauschen + Sisters of Garukhan (+10% Light Res) nachholen.\n2. Tree: Nächster Punkt = Emboldening Lead (1 Punkt), dann Profane Commander -> Relentless Fallen -> Lord of Horrors.\n3. Gems (Hands-Free): Plague Harvester behalten + Detonate Dead in Demon Magus sockeln (+ Rapid Casting II + Magnified Area II).\n4. Akt 3: Ignagduk (+30 Spirit = 219) & 2. Trial Altered Flesh."
       };
 
       let localUpdatedAt = (() => {
@@ -3655,15 +3668,15 @@
         const collapsed = !!state.focusCollapsed;
         banner.classList.toggle("is-collapsed", collapsed);
         const cols = [
-          { key: "gear", dot: "dot-gear", title: "1. Gear & Resis" },
-          { key: "tree", dot: "dot-tree", title: "2. Tree & Quests" },
-          { key: "gems", dot: "dot-gems", title: "3. Gems & Hands-Free" }
+          { key: "gear", title: "1. Gear & Resis" },
+          { key: "tree", title: "2. Tree & Quests" },
+          { key: "gems", title: "3. Gems & Hands-Free" }
         ];
         banner.innerHTML = `
           <div class="focus-header" id="focusHeaderToggle">
             <div class="focus-title">
               <span class="focus-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
-              <span>Auf einen Blick: Was du jetzt tun musst — ${p.name} (${p.lvl})</span>
+              <span>Nächste Schritte · ${p.name} (${p.lvl})</span>
             </div>
             <span class="pill auto" id="focusDonePill">${doneCount} / ${p.focus.length} erledigt</span>
           </div>
@@ -3676,7 +3689,7 @@
                   return `
                     <div class="focus-col">
                       <div class="focus-col-title">
-                        <span class="focus-col-label"><span class="col-dot ${c.dot}"></span>${c.title}</span>
+                        <span>${c.title}</span>
                         <span class="muted" style="font-variant-numeric:tabular-nums;" data-col-counter="${c.key}">${colDone}/${items.length}</span>
                       </div>
                       ${items.map(f => {
@@ -4143,8 +4156,8 @@
         const container = document.getElementById("gemListContainer");
 
         const showOwnedHint = state.phase === "p2";
-        const renderGroup = (title, badgeClass, items) => `
-          <div class="gem-group-title"><span class="pill ${badgeClass}">${title}</span></div>
+        const renderGroup = (title, cls, items) => `
+          <div class="gem-group-title ${cls}">${title}</div>
           ${items.map(g => {
             const mainDot = `<span class="socket-dot sock-${g.main.color}"></span>`;
             const mainIcon = g.main.img
@@ -4181,8 +4194,8 @@
         `;
 
         container.innerHTML =
-          renderGroup('<span class="status-dot auto"></span>100% Auto / Hands-Free Armee', "auto", data.auto) +
-          renderGroup('<span class="status-dot boss"></span>Nur bei Bossen (1-Button)', "boss", data.boss);
+          renderGroup("Hands-Free · Automatisch", "is-auto", data.auto) +
+          renderGroup("Nur bei Bossen · 1-Button", "is-boss", data.boss);
 
         container.querySelectorAll(".gem-chip").forEach(chip => {
           chip.addEventListener("click", () => {
@@ -4750,7 +4763,7 @@
           if (respecSet.has(id)) { statusLbl = "Optional Respec"; statusCls = "boss"; }
           else if (userSet.has(id)) { statusLbl = "✓ Selbst abgehakt"; statusCls = "auto"; }
           else if (tenuunSet.has(id)) { statusLbl = "✓ Tenuun Lvl 33"; statusCls = "boss"; }
-          else if (stageSet.has(id)) { statusLbl = "JETZT skillen (Stufe)"; statusCls = "spirit"; }
+          else if (stageSet.has(id)) { statusLbl = "Nächster Schritt (Stufe)"; statusCls = "spirit"; }
           else if (endgameSet.has(id)) { statusLbl = "Späteres Endgame"; statusCls = "hybrid"; }
 
           const canToggle = nd[2] !== "C" && nd[2] !== "A" && (endgameSet.has(id) || tenuunSet.has(id));
