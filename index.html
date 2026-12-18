@@ -50,7 +50,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-tap-highlight-color: transparent;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
@@ -416,8 +416,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: color 0.16s var(--ease-out), background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
     }
+    .tab-btn > *, .mobile-nav-btn > * { pointer-events: none; }
     .tab-btn svg { opacity: 0.72; flex-shrink: 0; transition: opacity 0.16s var(--ease-out); }
 
     .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
@@ -1956,7 +1960,9 @@
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 90;
+        z-index: 120;
+        transform: translate3d(0, 0, 0);
+        touch-action: manipulation;
         background: rgba(14, 12, 10, 0.88);
         backdrop-filter: saturate(160%) blur(20px);
         -webkit-backdrop-filter: saturate(160%) blur(20px);
@@ -1979,6 +1985,9 @@
         font-weight: 600;
         border-radius: 10px;
         cursor: pointer;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-user-select: none;
         transition: color 0.16s var(--ease-out), background 0.16s var(--ease-out), transform 0.12s var(--ease-out);
       }
       .mobile-nav-btn:active { transform: scale(0.93); }
@@ -2037,9 +2046,6 @@
   </div>
 
   <main class="container">
-    <!-- Dynamic "What do I do NOW?" Banner -->
-    <section class="focus-banner" id="focusBanner"></section>
-
     <!-- Navigation Tabs -->
     <nav class="tabs" id="tabBar" aria-label="Build Bereiche">
       <button class="tab-btn active" data-tab="overview">
@@ -2066,6 +2072,9 @@
 
     <!-- TAB 1: Overview -->
     <section class="tab-panel active" id="tab-overview">
+      <!-- Dynamic "What do I do NOW?" Banner -->
+      <section class="focus-banner" id="focusBanner"></section>
+
       <div class="dashboard-grid">
         <!-- Left: Gear Paperdoll -->
         <div class="card">
@@ -5282,7 +5291,7 @@
           saveState();
           renderTabs();
           if (window.innerWidth <= 768) {
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            window.scrollTo(0, 0);
           }
         });
       });
