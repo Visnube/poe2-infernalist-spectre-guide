@@ -1,0 +1,11 @@
+{
+  "name": "poe2-infernalist-spectre-guide",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}

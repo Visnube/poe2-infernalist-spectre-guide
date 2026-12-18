@@ -201,6 +201,21 @@
     .btn.danger:hover { border-color: var(--life); color: #fca5a5; }
     .btn.sm { padding: 4px 9px; font-size: 11px; border-radius: 7px; }
 
+    .sync-pill { gap: 6px; font-variant-numeric: tabular-nums; }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--text-dim);
+      transition: background 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out);
+    }
+    .sync-pill.is-synced { border-color: rgba(48, 209, 88, 0.38); color: #bbf7d0; }
+    .sync-pill.is-synced .sync-dot { background: var(--auto); box-shadow: 0 0 6px rgba(48, 209, 88, 0.65); }
+    .sync-pill.is-syncing { border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .sync-pill.is-syncing .sync-dot { background: var(--amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); }
+    .sync-pill.is-offline .sync-dot { background: var(--text-dim); }
+
     /* Sticky Phase Timeline */
     .phase-sticky {
       position: sticky;
@@ -1823,7 +1838,7 @@
 
       .topbar { padding: 10px 12px; gap: 10px; }
       .brand-title h1 { font-size: 14.5px; }
-      .top-actions { width: 100%; }
+      .top-actions { width: 100%; gap: 6px; }
 
       .phase-sticky { position: static; padding: 8px 12px; }
       .phase-bar {
@@ -1989,6 +2004,10 @@
 
     <div class="top-actions">
       <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">poe.ninja: Tenuun ↗</a>
+      <button class="btn sync-pill is-offline" id="syncStatusPill" title="Cloud-Sync zwischen PC und Handy — Klick zum Aktualisieren">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="syncStatusText">Sync…</span>
+      </button>
       <button class="btn" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">Export</button>
       <button class="btn" id="btnImport" title="Gesichertes JSON wiederherstellen">Import</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden />
@@ -2485,6 +2504,9 @@
     (function () {
       const STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_1";
       const LEGACY_STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_0";
+      const STORAGE_SYNC_TS_KEY = "poe2_infernalist_guide_tenuun_v1_1_sync_ts";
+      const SYNC_ENDPOINT = "/api/progress";
+      const CLOUD_SYNC_ENABLED = typeof window !== "undefined" && typeof fetch === "function" && window.location && (window.location.protocol === "http:" || window.location.protocol === "https:");
 
       const TENUUN_PROFILE = {
         name: "Tenuun",
@@ -3342,20 +3364,38 @@
         notes: "Tenuun (Lvl 33 • 189 Spirit • 520 Life / 472 ES • Res: 48% / -25% / -60% / 12%):\n1. DRINGEND Resis & Speed fixen: iLvl-5 Belt, Gale Nail Ring & Vortex Trail (0% MS) tauschen + Sisters of Garukhan (+10% Light Res) nachholen!\n2. Tree: Nächster Punkt = Emboldening Lead (1 Punkt!), dann Profane Commander -> Relentless Fallen -> Lord of Horrors.\n3. Gems (Hands-Free!): Plague Harvester BEHALTEN (S-Tier!) + Detonate Dead IN Demon Magus sockeln (+ Rapid Casting II + Magnified Area II)!\n4. Akt 3: Ignagduk (+30 Spirit = 219!) & 2. Trial Altered Flesh."
       };
 
+      let localUpdatedAt = (() => {
+        try { return Number(localStorage.getItem(STORAGE_SYNC_TS_KEY) || "0") || 0; } catch { return 0; }
+      })();
+      let cloudPushTimer = null;
+      let cloudSyncInFlight = false;
+      let lastCloudPullAt = 0;
+      let pendingCloudForce = false;
+
+      function normalizeState(parsed) {
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          return structuredClone(DEFAULT_STATE);
+        }
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          treeUserAllocated: { ...(parsed.treeUserAllocated || {}) },
+          checkedFocus: { ...(parsed.checkedFocus || {}) },
+          equippedSlots: { ...(parsed.equippedSlots || {}) },
+          checkedAscendancy: { ...DEFAULT_STATE.checkedAscendancy, ...(parsed.checkedAscendancy || {}) },
+          checkedQuests: { ...DEFAULT_STATE.checkedQuests, ...(parsed.checkedQuests || {}) },
+          calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
+          readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
+        };
+      }
+
       let state = loadState();
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
-            const parsed = JSON.parse(raw);
-            return {
-              ...structuredClone(DEFAULT_STATE),
-              ...parsed,
-              treeUserAllocated: { ...(parsed.treeUserAllocated || {}) },
-              calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
-              readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
-            };
+            return normalizeState(JSON.parse(raw));
           }
           // Preserve user notes if migrating from pre-1.0 key
           const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
@@ -3373,11 +3413,146 @@
         }
       }
 
-      function saveState(silent = true) {
+      function writeLocalOnly(ts) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (!silent) showToast("Fortschritt gespeichert");
+          if (ts > 0) localStorage.setItem(STORAGE_SYNC_TS_KEY, String(ts));
         } catch { /* ignore storage quota errors */ }
+      }
+
+      function formatSyncTime(ts) {
+        if (!ts) return "";
+        try {
+          return new Date(ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        } catch {
+          return "";
+        }
+      }
+
+      function setSyncStatus(mode, text, title) {
+        const pill = document.getElementById("syncStatusPill");
+        const label = document.getElementById("syncStatusText");
+        if (!pill || !label) return;
+        pill.classList.remove("is-synced", "is-syncing", "is-offline");
+        pill.classList.add(mode === "synced" ? "is-synced" : mode === "syncing" ? "is-syncing" : "is-offline");
+        label.textContent = text;
+        if (title) pill.title = title;
+      }
+
+      function scheduleCloudPush(immediate = false, force = false) {
+        if (!CLOUD_SYNC_ENABLED) return;
+        pendingCloudForce = pendingCloudForce || force;
+        setSyncStatus("syncing", "Speichert…", "Änderungen werden in die Cloud gespeichert");
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => {
+          cloudPushTimer = null;
+          pushCloudState();
+        }, immediate ? 0 : 600);
+      }
+
+      async function pushCloudState() {
+        if (!CLOUD_SYNC_ENABLED || cloudSyncInFlight) return;
+        const sentAt = localUpdatedAt || Date.now();
+        localUpdatedAt = sentAt;
+        const useForce = pendingCloudForce;
+        pendingCloudForce = false;
+        cloudSyncInFlight = true;
+        setSyncStatus("syncing", "Speichert…", "Synchronisiere mit Vercel Cloud…");
+        try {
+          const res = await fetch(SYNC_ENDPOINT, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            cache: "no-store",
+            body: JSON.stringify({ state, updatedAt: sentAt, force: useForce })
+          });
+          if (res.status === 409) {
+            const conflictData = await res.json();
+            if (conflictData && conflictData.state && localUpdatedAt <= sentAt) {
+              state = normalizeState(conflictData.state);
+              localUpdatedAt = Number(conflictData.updatedAt) || Date.now();
+              writeLocalOnly(localUpdatedAt);
+              renderAll();
+              const hhmm = formatSyncTime(localUpdatedAt);
+              setSyncStatus("synced", "Cloud Sync", `Stand vom anderen Gerät übernommen${hhmm ? ` (${hhmm})` : ""}`);
+              showToast("Stand von anderem Gerät übernommen");
+            }
+            return;
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const savedAt = Number(data.updatedAt) || sentAt;
+          if (savedAt > localUpdatedAt) localUpdatedAt = savedAt;
+          writeLocalOnly(localUpdatedAt);
+          const hhmm = formatSyncTime(localUpdatedAt);
+          setSyncStatus("synced", "Cloud Sync", `PC ↔ Handy synchron${hhmm ? ` (Stand ${hhmm})` : ""} — Klick zum Aktualisieren`);
+        } catch {
+          pendingCloudForce = pendingCloudForce || useForce;
+          setSyncStatus("offline", "Nur lokal", "Cloud-Sync gerade offline — lokal gespeichert");
+        } finally {
+          cloudSyncInFlight = false;
+          if (localUpdatedAt > sentAt && !cloudPushTimer) {
+            scheduleCloudPush(false, false);
+          }
+        }
+      }
+
+      async function pullCloudState(manual = false) {
+        if (!CLOUD_SYNC_ENABLED) {
+          setSyncStatus("offline", "Nur lokal", "Cloud-Sync nur auf der Vercel-URL aktiv");
+          return;
+        }
+        const now = Date.now();
+        if (!manual && (now - lastCloudPullAt < 8000 || cloudSyncInFlight || cloudPushTimer)) return;
+        lastCloudPullAt = now;
+        if (manual) setSyncStatus("syncing", "Prüfe…", "Prüfe Cloud-Stand…");
+        try {
+          const res = await fetch(SYNC_ENDPOINT, { method: "GET", cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const remoteTs = Number(data.updatedAt) || 0;
+          if (data.state && remoteTs > localUpdatedAt) {
+            state = normalizeState(data.state);
+            localUpdatedAt = remoteTs;
+            writeLocalOnly(localUpdatedAt);
+            renderAll();
+            const hhmm = formatSyncTime(localUpdatedAt);
+            setSyncStatus("synced", "Cloud Sync", `Synchronisiert${hhmm ? ` (Stand ${hhmm})` : ""} — Klick zum Aktualisieren`);
+            if (manual) showToast("Cloud-Stand synchronisiert");
+            return;
+          }
+          if (!data.state) {
+            let hasSavedLocal = false;
+            try {
+              hasSavedLocal = localStorage.getItem(STORAGE_KEY) !== null && JSON.stringify(state) !== JSON.stringify(DEFAULT_STATE);
+            } catch { hasSavedLocal = false; }
+            if (hasSavedLocal) {
+              localUpdatedAt = localUpdatedAt || Date.now();
+              writeLocalOnly(localUpdatedAt);
+              await pushCloudState();
+              return;
+            }
+            setSyncStatus("synced", "Cloud Sync", "Cloud-Sync bereit (PC ↔ Handy) — Klick zum Aktualisieren");
+            if (manual) showToast("Cloud-Sync bereit");
+            return;
+          }
+          if (localUpdatedAt > remoteTs) {
+            await pushCloudState();
+            return;
+          }
+          const hhmm = formatSyncTime(remoteTs || localUpdatedAt);
+          setSyncStatus("synced", "Cloud Sync", `PC ↔ Handy synchron${hhmm ? ` (Stand ${hhmm})` : ""} — Klick zum Aktualisieren`);
+          if (manual) showToast("Bereits aktuell");
+        } catch {
+          setSyncStatus("offline", "Nur lokal", "Cloud-Sync gerade offline — lokal gespeichert");
+          if (manual) showToast("Cloud-Sync offline (nutze lokalen Stand)");
+        }
+      }
+
+      function saveState(silent = true, opts = {}) {
+        localUpdatedAt = Date.now();
+        writeLocalOnly(localUpdatedAt);
+        if (!silent) showToast("Fortschritt gespeichert");
+        scheduleCloudPush(!!opts.immediate, !!opts.force);
       }
 
       function showToast(msg) {
@@ -5191,18 +5366,8 @@
           try {
             const parsed = JSON.parse(String(reader.result));
             if (!parsed || typeof parsed !== "object" || !parsed.calc) throw new Error("Ungültiges Format");
-            state = {
-              ...structuredClone(DEFAULT_STATE),
-              ...parsed,
-              treeUserAllocated: { ...(parsed.treeUserAllocated || {}) },
-              checkedFocus: { ...(parsed.checkedFocus || {}) },
-              equippedSlots: { ...(parsed.equippedSlots || {}) },
-              checkedAscendancy: { ...DEFAULT_STATE.checkedAscendancy, ...(parsed.checkedAscendancy || {}) },
-              checkedQuests: { ...DEFAULT_STATE.checkedQuests, ...(parsed.checkedQuests || {}) },
-              calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
-              readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
-            };
-            saveState();
+            state = normalizeState(parsed);
+            saveState(true, { immediate: true, force: true });
             renderAll();
             showToast("Import erfolgreich!");
           } catch {
@@ -5222,14 +5387,44 @@
           if (sEl) sEl.value = "";
           const cEl = document.getElementById("treeSearchCount");
           if (cEl) cEl.textContent = "";
-          saveState();
+          saveState(true, { immediate: true, force: true });
           renderAll();
           showToast("Zurückgesetzt");
         }
       });
 
+      document.getElementById("syncStatusPill").addEventListener("click", () => {
+        pullCloudState(true);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") pullCloudState(false);
+      });
+      window.addEventListener("focus", () => pullCloudState(false));
+      window.addEventListener("online", () => {
+        if (cloudPushTimer) {
+          clearTimeout(cloudPushTimer);
+          cloudPushTimer = null;
+          pushCloudState();
+        } else {
+          pullCloudState(false);
+        }
+      });
+      window.addEventListener("pagehide", () => {
+        if (cloudPushTimer && CLOUD_SYNC_ENABLED) {
+          clearTimeout(cloudPushTimer);
+          cloudPushTimer = null;
+          fetch(SYNC_ENDPOINT, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ state, updatedAt: localUpdatedAt, force: pendingCloudForce }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      });
+
       initTreeEvents();
       renderAll();
+      pullCloudState(false);
     })();
   </script>
 </body>
