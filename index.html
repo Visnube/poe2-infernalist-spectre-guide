@@ -10,25 +10,26 @@
   <title>PoE 2 v1.0 Build Cockpit — Witch Infernalist (Hands-Free Bind Spectre)</title>
   <style>
     :root {
-      --bg: #0b0e14;
-      --bg-elevated: #111620;
-      --panel: #151c28;
-      --panel-hover: #1b2434;
-      --panel-alt: #0f141d;
-      --border: #263145;
-      --border-bright: #364663;
-      --text: #e6ecf5;
-      --text-dim: #9aa7bd;
-      --text-muted: #68768f;
+      --bg: #0a0c10;
+      --bg-elevated: #11141c;
+      --panel: #151924;
+      --panel-hover: #1c2230;
+      --panel-alt: #0f131b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-bright: rgba(255, 255, 255, 0.14);
+      --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      --text: #f3f5f8;
+      --text-dim: #9aa3b2;
+      --text-muted: #6e7787;
       --amber: #f59e0b;
       --amber-deep: #e8833a;
-      --amber-glow: rgba(245, 158, 11, 0.16);
+      --amber-glow: rgba(245, 158, 11, 0.14);
       --spirit: #38bdf8;
-      --spirit-glow: rgba(56, 189, 248, 0.15);
-      --es: #60a5fa;
-      --life: #ef4444;
-      --auto: #22c55e;
-      --auto-glow: rgba(34, 197, 94, 0.14);
+      --spirit-glow: rgba(56, 189, 248, 0.14);
+      --es: #64d2ff;
+      --life: #ff453a;
+      --auto: #30d158;
+      --auto-glow: rgba(48, 209, 88, 0.13);
       --boss: #f59e0b;
       --unique: #af6025;
       --rare: #facc15;
@@ -37,10 +38,12 @@
       --gem-g: #49b665;
       --gem-b: #5b93e6;
       --gem-y: #38bdf8;
-      --radius: 8px;
-      --radius-lg: 12px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,15 +51,21 @@
     html, body {
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
 
     body {
-      background: radial-gradient(circle at top center, #141a26 0%, var(--bg) 55%);
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(245, 158, 11, 0.045), transparent 70%),
+        var(--bg);
       color: var(--text);
       font-family: var(--font);
       font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     button, input, select, textarea {
@@ -64,9 +73,16 @@
       color: inherit;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
     /* Header */
     .topbar {
-      background: rgba(11, 14, 20, 0.92);
+      background: rgba(12, 15, 22, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
       display: flex;
@@ -84,24 +100,25 @@
     }
 
     .brand-icon {
-      width: 44px;
+      width: 40px;
       height: 40px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, rgba(232, 131, 58, 0.25), rgba(56, 189, 248, 0.18));
-      border: 1px solid var(--amber-deep);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18), rgba(245, 158, 11, 0.06));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: var(--highlight);
       display: grid;
       place-items: center;
       font-weight: 800;
       color: var(--amber);
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 0 18px rgba(232, 131, 58, 0.18);
+      font-size: 12px;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
     }
 
     .brand-title h1 {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.2px;
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -115,7 +132,23 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 3px;
+      margin-top: 2px;
+    }
+
+    .brand-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--auto);
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .pill {
@@ -126,16 +159,17 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       border: 1px solid var(--border-bright);
-      background: var(--panel);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-dim);
     }
 
-    .pill.auto { border-color: rgba(34, 197, 94, 0.45); background: var(--auto-glow); color: #86efac; }
-    .pill.boss { border-color: rgba(245, 158, 11, 0.45); background: var(--amber-glow); color: #fcd34d; }
-    .pill.hybrid { border-color: rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.12); color: #93c5fd; }
-    .pill.spirit { border-color: rgba(56, 189, 248, 0.45); background: var(--spirit-glow); color: #7dd3fc; }
-    .pill.v1 { border-color: rgba(232, 131, 58, 0.6); background: rgba(232, 131, 58, 0.18); color: #fed7aa; }
+    .pill.auto { border-color: rgba(48, 209, 88, 0.35); background: var(--auto-glow); color: #7be396; }
+    .pill.boss { border-color: rgba(245, 158, 11, 0.35); background: var(--amber-glow); color: #fcd34d; }
+    .pill.hybrid { border-color: rgba(100, 210, 255, 0.35); background: rgba(100, 210, 255, 0.1); color: #93d9ff; }
+    .pill.spirit { border-color: rgba(56, 189, 248, 0.35); background: var(--spirit-glow); color: #7dd3fc; }
+    .pill.v1 { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
 
     .top-actions {
       display: flex;
@@ -147,31 +181,34 @@
     .btn {
       background: var(--panel);
       border: 1px solid var(--border-bright);
+      box-shadow: var(--highlight);
       color: var(--text);
       padding: 6px 11px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .btn:hover { background: var(--panel-hover); border-color: var(--amber); }
-    .btn.primary { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fde68a; }
-    .btn.primary:hover { background: rgba(245, 158, 11, 0.28); }
+    .btn:hover { background: var(--panel-hover); border-color: rgba(245, 158, 11, 0.55); }
+    .btn:active:not(:disabled) { transform: scale(0.975); }
+    .btn.primary { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+    .btn.primary:hover { background: rgba(245, 158, 11, 0.24); }
     .btn.danger:hover { border-color: var(--life); color: #fca5a5; }
-    .btn.sm { padding: 4px 8px; font-size: 11px; }
+    .btn.sm { padding: 4px 9px; font-size: 11px; border-radius: 7px; }
 
     /* Sticky Phase Timeline */
     .phase-sticky {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(13, 17, 25, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(14, 17, 25, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 10px 20px;
     }
@@ -187,11 +224,12 @@
     .phase-btn {
       background: var(--panel);
       border: 1px solid var(--border);
+      box-shadow: var(--highlight);
       border-radius: var(--radius);
       padding: 8px 12px;
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -202,11 +240,12 @@
       border-color: var(--border-bright);
       background: var(--panel-hover);
     }
+    .phase-btn:active { transform: scale(0.985); }
 
     .phase-btn.active {
-      border-color: var(--amber);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(21, 28, 40, 0.95));
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28);
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), rgba(21, 25, 36, 0.96));
+      box-shadow: var(--highlight), 0 0 0 1px rgba(245, 158, 11, 0.2);
     }
 
     .phase-step {
@@ -218,8 +257,8 @@
     }
 
     .phase-btn.active .phase-step { color: var(--amber); }
-    .phase-name { font-size: 13px; font-weight: 700; color: var(--text); }
-    .phase-lvl { font-size: 11px; color: var(--text-dim); }
+    .phase-name { font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .phase-lvl { font-size: 11px; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
     /* Container */
     .container {
@@ -230,11 +269,12 @@
 
     /* Focus Action Banner */
     .focus-banner {
-      background: linear-gradient(90deg, rgba(232, 131, 58, 0.13), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-left: 4px solid var(--amber);
+      background: var(--panel);
+      border: 1px solid var(--border-bright);
+      border-left: 3px solid var(--amber);
+      box-shadow: var(--highlight);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
+      padding: 13px 16px;
       margin-bottom: 16px;
     }
 
@@ -244,16 +284,46 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .focus-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      transition: transform 0.24s var(--ease-out);
+    }
+    .focus-banner.is-collapsed .focus-chevron {
+      transform: rotate(-90deg);
     }
 
     .focus-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      color: #fde68a;
+      letter-spacing: -0.01em;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .focus-collapse-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+      transition: grid-template-rows 0.28s var(--ease-out), opacity 0.2s var(--ease-out), margin-top 0.28s var(--ease-out);
+    }
+    .focus-collapse-wrap.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .focus-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
     }
 
     .focus-grid {
@@ -263,22 +333,19 @@
     }
 
     .focus-col {
-      background: rgba(11, 14, 20, 0.72);
+      background: var(--panel-alt);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
-    .focus-col.col-gear { border-top: 3px solid var(--life); }
-    .focus-col.col-tree { border-top: 3px solid var(--spirit); }
-    .focus-col.col-gems { border-top: 3px solid var(--auto); }
 
     .focus-col-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: var(--text);
       display: flex;
@@ -286,6 +353,20 @@
       justify-content: space-between;
       gap: 6px;
     }
+    .focus-col-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .col-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .col-dot.dot-gear { background: var(--life); }
+    .col-dot.dot-tree { background: var(--spirit); }
+    .col-dot.dot-gems { background: var(--auto); }
 
     @media (max-width: 920px) {
       .focus-grid { grid-template-columns: 1fr; }
@@ -294,55 +375,73 @@
     .focus-item {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      background: rgba(11, 14, 20, 0.65);
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 8px 10px;
       cursor: pointer;
-      transition: border-color 0.15s;
+      transition: border-color 0.16s var(--ease-out), background 0.16s var(--ease-out), opacity 0.18s var(--ease-out);
     }
 
-    .focus-item:hover { border-color: var(--amber); }
-    .focus-item.done { opacity: 0.62; border-color: rgba(34, 197, 94, 0.45); }
+    .focus-item:hover { border-color: var(--border-bright); background: rgba(255, 255, 255, 0.035); }
+    .focus-item.done { opacity: 0.56; border-color: rgba(48, 209, 88, 0.32); }
     .focus-item.done .focus-text { text-decoration: line-through; color: var(--text-dim); }
-    .focus-item input { margin-top: 3px; accent-color: var(--auto); cursor: pointer; }
+    .focus-item input { margin-top: 2px; }
     .focus-text { font-size: 12.5px; }
 
-    /* Tabs */
+    /* Apple Segmented Tabs */
     .tabs {
-      display: flex;
-      gap: 6px;
-      border-bottom: 1px solid var(--border);
+      display: inline-flex;
+      max-width: 100%;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
       margin-bottom: 16px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      scrollbar-width: none;
     }
+    .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
-      border-bottom: 2px solid transparent;
       color: var(--text-dim);
-      padding: 9px 14px;
-      font-size: 13px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      border-radius: 6px 6px 0 0;
-      transition: all 0.15s;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.16s var(--ease-out), background 0.18s var(--ease-out), border-color 0.18s var(--ease-out), transform 0.12s var(--ease-out);
     }
+    .tab-btn svg { opacity: 0.72; flex-shrink: 0; transition: opacity 0.16s var(--ease-out); }
 
-    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .tab-btn:hover svg { opacity: 0.95; }
+    .tab-btn:active { transform: scale(0.975); }
     .tab-btn.active {
-      color: var(--amber);
-      background: var(--panel);
-      border-color: var(--border);
-      border-bottom-color: var(--amber);
+      color: var(--text);
+      background: var(--panel-hover);
+      border-color: var(--border-bright);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), var(--highlight);
     }
+    .tab-btn.active svg { color: var(--amber); opacity: 1; }
 
     .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn 0.22s var(--ease-out);
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Cards & Layout */
     .dashboard-grid {
@@ -355,6 +454,7 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
+      box-shadow: var(--highlight);
       border-radius: var(--radius-lg);
       padding: 16px;
     }
@@ -365,7 +465,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
-      padding-bottom: 8px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -373,6 +473,7 @@
     .card-title {
       font-size: 14px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -395,7 +496,7 @@
       border-radius: var(--radius);
       padding: 9px 10px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out), box-shadow 0.16s var(--ease-out);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -404,11 +505,12 @@
     }
 
     .gear-slot:hover { background: var(--panel-hover); border-color: var(--border-bright); }
-    .gear-slot.selected { box-shadow: 0 0 0 2px var(--amber); border-color: var(--amber); }
+    .gear-slot:active { transform: scale(0.98); }
+    .gear-slot.selected { box-shadow: 0 0 0 1.5px var(--amber), 0 4px 14px rgba(245, 158, 11, 0.12); border-color: var(--amber); background: var(--panel-hover); }
     .gear-slot.rarity-unique { border-left: 3px solid var(--unique); }
     .gear-slot.rarity-rare { border-left: 3px solid var(--rare); }
     .gear-slot.rarity-magic { border-left: 3px solid var(--magic); }
-    .gear-slot.equipped { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.55); }
+    .gear-slot.equipped { background: rgba(48, 209, 88, 0.07); border-color: rgba(48, 209, 88, 0.42); }
 
     .slot-top {
       display: flex;
@@ -474,8 +576,12 @@
     .inspector {
       background: var(--panel-alt);
       border: 1px solid var(--border-bright);
+      box-shadow: var(--highlight);
       border-radius: var(--radius);
       padding: 14px;
+    }
+    .inspector.animate-in {
+      animation: panelIn 0.18s var(--ease-out);
     }
 
     .inspector-head {
@@ -591,11 +697,11 @@
       gap: 6px;
       background: var(--panel);
       border: 1px solid var(--border-bright);
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: background 0.15s var(--ease-out), border-color 0.15s var(--ease-out), transform 0.12s var(--ease-out);
     }
 
     .gem-chip:hover, .gem-chip.active-gem {
@@ -603,6 +709,7 @@
       background: var(--panel-hover);
       transform: translateY(-1px);
     }
+    .gem-chip:active { transform: scale(0.96); }
 
     .socket-dot {
       width: 10px;
@@ -651,26 +758,47 @@
       border-radius: var(--radius);
       padding: 10px 12px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
     }
 
-    .check-row:hover { border-color: var(--border-bright); }
+    .check-row:hover { border-color: var(--border-bright); background: rgba(255, 255, 255, 0.025); }
     .check-row.checked {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: rgba(34, 197, 94, 0.06);
+      border-color: rgba(48, 209, 88, 0.38);
+      background: rgba(48, 209, 88, 0.06);
     }
     .check-row.selected-node {
-      box-shadow: 0 0 0 2px var(--amber);
+      box-shadow: 0 0 0 1.5px var(--amber);
       border-color: var(--amber);
     }
 
+    .focus-item input[type="checkbox"],
     .check-row input[type="checkbox"] {
-      margin-top: 3px;
-      width: 16px;
-      height: 16px;
-      accent-color: var(--auto);
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.03);
       cursor: pointer;
       flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    }
+    .check-row input[type="checkbox"] { margin-top: 2px; }
+    .focus-item input[type="checkbox"]:checked,
+    .check-row input[type="checkbox"]:checked {
+      background: var(--auto);
+      border-color: var(--auto);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2307120a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+      background-size: 13px 13px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .focus-item input[type="checkbox"]:active,
+    .check-row input[type="checkbox"]:active {
+      transform: scale(0.92);
     }
 
     .step-badge {
@@ -679,8 +807,9 @@
       color: var(--amber);
       font-weight: 700;
       font-size: 11px;
+      font-variant-numeric: tabular-nums;
       padding: 2px 7px;
-      border-radius: 5px;
+      border-radius: 6px;
       white-space: nowrap;
     }
 
@@ -792,8 +921,9 @@
     .kpi-box {
       background: var(--panel-alt);
       border: 1px solid var(--border);
+      box-shadow: var(--highlight);
       border-radius: var(--radius);
-      padding: 9px 10px;
+      padding: 10px 10px;
       text-align: center;
     }
 
@@ -801,6 +931,8 @@
       font-size: 19px;
       font-weight: 800;
       font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
     }
 
     .kpi-lbl { font-size: 11px; color: var(--text-dim); }
@@ -825,15 +957,17 @@
     }
 
     .stepper button {
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       border: 1px solid var(--border-bright);
       background: var(--panel);
       cursor: pointer;
       font-weight: 700;
+      transition: border-color 0.14s var(--ease-out), background 0.14s var(--ease-out), transform 0.1s var(--ease-out);
     }
-    .stepper button:hover { border-color: var(--amber); }
+    .stepper button:hover { border-color: var(--amber); background: var(--panel-hover); }
+    .stepper button:active { transform: scale(0.92); }
 
     /* Tab 4: Spectre DB */
     .filter-bar {
@@ -1052,14 +1186,21 @@
       position: absolute;
       z-index: 30;
       max-width: 310px;
-      background: rgba(11, 14, 22, 0.96);
-      border: 1px solid var(--amber);
-      border-radius: 8px;
-      padding: 9px 11px;
+      background: rgba(16, 20, 29, 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 12px;
       pointer-events: none;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), var(--highlight);
       display: none;
+      animation: tipIn 0.16s var(--ease-out);
+    }
+    @keyframes tipIn {
+      from { opacity: 0; transform: scale(0.96) translateY(3px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .tree-tooltip.interactive {
       pointer-events: auto;
@@ -1146,21 +1287,23 @@
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #141d2b;
-      border: 1px solid var(--amber);
-      color: #fde68a;
-      padding: 9px 14px;
-      border-radius: 8px;
+      background: rgba(24, 29, 41, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), var(--highlight);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px) scale(0.96);
       pointer-events: none;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s var(--ease-out), transform 0.24s var(--ease-out);
       z-index: 100;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
 
     /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
@@ -1225,10 +1368,11 @@
         right: 0;
         bottom: 0;
         z-index: 90;
-        background: rgba(11, 14, 20, 0.97);
-        backdrop-filter: blur(10px);
+        background: rgba(14, 17, 24, 0.84);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
         border-top: 1px solid var(--border-bright);
-        padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+        padding: 4px 6px calc(5px + env(safe-area-inset-bottom));
       }
 
       .mobile-nav-btn {
@@ -1239,25 +1383,39 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 2px;
+        gap: 3px;
         padding: 6px 2px;
         min-height: 50px;
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
-        border-radius: 8px;
+        border-radius: 10px;
         cursor: pointer;
+        transition: color 0.16s var(--ease-out), background 0.16s var(--ease-out), transform 0.12s var(--ease-out);
       }
-      .mobile-nav-btn .mnav-ico { font-size: 16px; line-height: 1; }
+      .mobile-nav-btn:active { transform: scale(0.93); }
+      .mobile-nav-btn .mnav-ico {
+        display: grid;
+        place-items: center;
+        line-height: 1;
+      }
       .mobile-nav-btn.active {
         color: var(--amber);
-        background: rgba(245, 158, 11, 0.14);
+        background: rgba(245, 158, 11, 0.12);
       }
 
       .toast {
-        right: 12px;
-        left: 12px;
+        right: 16px;
+        left: 16px;
         bottom: calc(68px + env(safe-area-inset-bottom));
         text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -1267,24 +1425,21 @@
   <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">PoE2<br>v1.0</div>
+      <div class="brand-icon">PoE2<br>1.0</div>
       <div class="brand-title">
-        <h1>Tenuun (Lvl 33) • Witch Infernalist — Bind Spectre Cockpit <span class="pill v1">Conquerors of Wraeclast (1.0)</span></h1>
+        <h1>Tenuun · Lvl 33 Infernalist <span class="pill v1">Bind Spectre · 1.0</span></h1>
         <div class="brand-sub">
-          <span class="pill auto">🟢 0-Button Map Clear</span>
-          <span class="pill boss">🟡 Pain Offering (Boss Only)</span>
-          <span class="pill hybrid">🔵 520 Life + 472 ES • 189 Spirit</span>
-          <span class="pill spirit">💠 Vassal of K'Tash (Demon Magus)</span>
+          <span class="brand-meta"><span class="brand-dot"></span>0-Button Map Clear · Pain Offering nur Boss · 520 Life + 472 ES · 189 Spirit · Demon Magus</span>
         </div>
       </div>
     </div>
 
     <div class="top-actions">
-      <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🔗 poe.ninja: Tenuun (Lvl 33)</a>
-      <button class="btn" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">⬇ Export JSON</button>
-      <button class="btn" id="btnImport" title="Gesichertes JSON wiederherstellen">⬆ Import JSON</button>
+      <a class="btn primary" href="https://poe.ninja/poe2/profile/Visnube-7072/conquerorsofwraeclast/character/Tenuun" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">poe.ninja: Tenuun ↗</a>
+      <button class="btn" id="btnExport" title="Fortschritt &amp; Notizen als JSON sichern">Export</button>
+      <button class="btn" id="btnImport" title="Gesichertes JSON wiederherstellen">Import</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden />
-      <button class="btn danger" id="btnReset" title="Alle Häkchen und Eingaben zurücksetzen">↺ Reset</button>
+      <button class="btn danger" id="btnReset" title="Alle Häkchen und Eingaben zurücksetzen">Reset</button>
     </div>
   </header>
 
@@ -1298,12 +1453,27 @@
     <section class="focus-banner" id="focusBanner"></section>
 
     <!-- Navigation Tabs -->
-    <nav class="tabs" id="tabBar">
-      <button class="tab-btn active" data-tab="overview">1. Build Übersicht (Gear &amp; Gems)</button>
-      <button class="tab-btn" data-tab="skillorder">2. Passive Tree 1:1 (wie poe.ninja)</button>
-      <button class="tab-btn" data-tab="calculator">3. Spirit- &amp; Armee-Rechner</button>
-      <button class="tab-btn" data-tab="spectres">4. Spectre-Datenbank &amp; Fang-Guide</button>
-      <button class="tab-btn" data-tab="readiness">5. Readiness-Check &amp; Notizen</button>
+    <nav class="tabs" id="tabBar" aria-label="Build Bereiche">
+      <button class="tab-btn active" data-tab="overview">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>1. Build Übersicht</span>
+      </button>
+      <button class="tab-btn" data-tab="skillorder">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4.5M12 12l-5 4M12 12l5 4"/></svg>
+        <span>2. Passive Tree 1:1</span>
+      </button>
+      <button class="tab-btn" data-tab="calculator">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 9 12 22 5 9 12 2"/><path d="M5 9h14"/></svg>
+        <span>3. Spirit &amp; Armee</span>
+      </button>
+      <button class="tab-btn" data-tab="spectres">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>
+        <span>4. Spectre-Guide</span>
+      </button>
+      <button class="tab-btn" data-tab="readiness">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>5. Check &amp; Notizen</span>
+      </button>
     </nav>
 
     <!-- TAB 1: Overview -->
@@ -1722,11 +1892,11 @@
   </main>
 
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
-    <button type="button" class="mobile-nav-btn active" data-tab="overview"><span class="mnav-ico">🛡️</span><span>Build</span></button>
-    <button type="button" class="mobile-nav-btn" data-tab="skillorder"><span class="mnav-ico">🌳</span><span>Tree</span></button>
-    <button type="button" class="mobile-nav-btn" data-tab="calculator"><span class="mnav-ico">💠</span><span>Spirit</span></button>
-    <button type="button" class="mobile-nav-btn" data-tab="spectres"><span class="mnav-ico">👻</span><span>Spectre</span></button>
-    <button type="button" class="mobile-nav-btn" data-tab="readiness"><span class="mnav-ico">✅</span><span>Check</span></button>
+    <button type="button" class="mobile-nav-btn active" data-tab="overview"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Build</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="skillorder"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4.5M12 12l-5 4M12 12l5 4"/></svg></span><span>Tree</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="calculator"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 9 12 22 5 9 12 2"/><path d="M5 9h14"/></svg></span><span>Spirit</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="spectres"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg></span><span>Spectre</span></button>
+    <button type="button" class="mobile-nav-btn" data-tab="readiness"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Check</span></button>
   </nav>
 
   <div class="toast" id="toast">Gespeichert</div>
@@ -2442,51 +2612,68 @@
         const banner = document.getElementById("focusBanner");
         const doneCount = p.focus.filter(f => state.checkedFocus[f.id]).length;
         const collapsed = !!state.focusCollapsed;
+        banner.classList.toggle("is-collapsed", collapsed);
         const cols = [
-          { key: "gear", cls: "col-gear", title: "🚨 1. Gear & Resis" },
-          { key: "tree", cls: "col-tree", title: "🌳 2. Tree & Quests" },
-          { key: "gems", cls: "col-gems", title: "💎 3. Gems & Hands-Free" }
+          { key: "gear", dot: "dot-gear", title: "1. Gear & Resis" },
+          { key: "tree", dot: "dot-tree", title: "2. Tree & Quests" },
+          { key: "gems", dot: "dot-gems", title: "3. Gems & Hands-Free" }
         ];
         banner.innerHTML = `
-          <div class="focus-header" id="focusHeaderToggle" style="cursor:pointer; ${collapsed ? "margin-bottom:0;" : ""}">
-            <div class="focus-title">${collapsed ? "▸" : "▾"} ⚡ Auf einen Blick: Was du JETZT tun musst — ${p.name} (${p.lvl})</div>
-            <span class="pill auto">${doneCount} / ${p.focus.length} erledigt</span>
+          <div class="focus-header" id="focusHeaderToggle">
+            <div class="focus-title">
+              <span class="focus-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+              <span>Auf einen Blick: Was du jetzt tun musst — ${p.name} (${p.lvl})</span>
+            </div>
+            <span class="pill auto" id="focusDonePill">${doneCount} / ${p.focus.length} erledigt</span>
           </div>
-          ${collapsed ? "" : `
-          <div class="focus-grid">
-            ${cols.map(c => {
-              const items = p.focus.filter(f => f.col === c.key);
-              const colDone = items.filter(f => state.checkedFocus[f.id]).length;
-              return `
-                <div class="focus-col ${c.cls}">
-                  <div class="focus-col-title">
-                    <span>${c.title}</span>
-                    <span class="muted">${colDone}/${items.length}</span>
-                  </div>
-                  ${items.map(f => {
-                    const checked = !!state.checkedFocus[f.id];
-                    return `
-                      <label class="focus-item ${checked ? "done" : ""}">
-                        <input type="checkbox" data-focus="${f.id}" ${checked ? "checked" : ""} />
-                        <span class="focus-text">${f.text}</span>
-                      </label>
-                    `;
-                  }).join("")}
-                </div>
-              `;
-            }).join("")}
-          </div>`}
+          <div class="focus-collapse-wrap ${collapsed ? "collapsed" : ""}" id="focusCollapseWrap">
+            <div class="focus-collapse-inner">
+              <div class="focus-grid">
+                ${cols.map(c => {
+                  const items = p.focus.filter(f => f.col === c.key);
+                  const colDone = items.filter(f => state.checkedFocus[f.id]).length;
+                  return `
+                    <div class="focus-col">
+                      <div class="focus-col-title">
+                        <span class="focus-col-label"><span class="col-dot ${c.dot}"></span>${c.title}</span>
+                        <span class="muted" style="font-variant-numeric:tabular-nums;" data-col-counter="${c.key}">${colDone}/${items.length}</span>
+                      </div>
+                      ${items.map(f => {
+                        const checked = !!state.checkedFocus[f.id];
+                        return `
+                          <label class="focus-item ${checked ? "done" : ""}">
+                            <input type="checkbox" data-focus="${f.id}" ${checked ? "checked" : ""} />
+                            <span class="focus-text">${f.text}</span>
+                          </label>
+                        `;
+                      }).join("")}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
         `;
         document.getElementById("focusHeaderToggle").addEventListener("click", () => {
           state.focusCollapsed = !state.focusCollapsed;
           saveState();
-          renderFocusBanner();
+          banner.classList.toggle("is-collapsed", state.focusCollapsed);
+          document.getElementById("focusCollapseWrap")?.classList.toggle("collapsed", state.focusCollapsed);
         });
         banner.querySelectorAll("input[data-focus]").forEach(chk => {
           chk.addEventListener("change", () => {
             state.checkedFocus[chk.dataset.focus] = chk.checked;
             saveState();
-            renderFocusBanner();
+            chk.closest(".focus-item")?.classList.toggle("done", chk.checked);
+            const newDone = p.focus.filter(f => state.checkedFocus[f.id]).length;
+            const pill = document.getElementById("focusDonePill");
+            if (pill) pill.textContent = `${newDone} / ${p.focus.length} erledigt`;
+            cols.forEach(c => {
+              const items = p.focus.filter(f => f.col === c.key);
+              const colDone = items.filter(f => state.checkedFocus[f.id]).length;
+              const cntEl = banner.querySelector(`[data-col-counter="${c.key}"]`);
+              if (cntEl) cntEl.textContent = `${colDone}/${items.length}`;
+            });
           });
         });
       }
@@ -2543,6 +2730,9 @@
         const eqKey = `${state.phase}_${slot.id}`;
         const isEq = !!state.equippedSlots[eqKey];
         const el = document.getElementById("slotInspector");
+        el.classList.remove("animate-in");
+        void el.offsetWidth;
+        el.classList.add("animate-in");
 
         el.innerHTML = `
           <div class="inspector-head">
