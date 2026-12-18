@@ -1571,6 +1571,20 @@
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78);
     }
 
+    .tree-fullscreen-exit {
+      display: none;
+      position: absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 30;
+      background: rgba(11, 14, 20, 0.92);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .tree-canvas-wrap.is-fullscreen .tree-fullscreen-exit { display: inline-flex; }
+
     #poeTreeCanvas {
       width: 100%;
       height: 100%;
@@ -2129,6 +2143,7 @@
       <div class="tree-workspace">
         <div class="tree-canvas-wrap" id="treeCanvasWrap">
           <canvas id="poeTreeCanvas"></canvas>
+          <button type="button" class="btn sm tree-fullscreen-exit" id="btnTreeFullscreenExit" aria-label="Vollbild schließen">✕ Schließen</button>
           <div class="tree-tooltip" id="treeTooltip"></div>
           <div class="tree-legend">
             <span class="leg-item"><span class="leg-dot" style="background:#f59e0b;"></span> Tenuun (Lvl 33)</span>
@@ -3367,10 +3382,13 @@
       let localUpdatedAt = (() => {
         try { return Number(localStorage.getItem(STORAGE_SYNC_TS_KEY) || "0") || 0; } catch { return 0; }
       })();
+      let lastKnownCloudAt = localUpdatedAt;
       let editSeq = 0;
       let cloudPushTimer = null;
       let cloudSyncInFlight = false;
+      let cloudPullInFlight = false;
       let lastCloudPullAt = 0;
+      let lastManualPullAt = 0;
       let pendingCloudForce = false;
 
       function normalizeState(parsed) {
@@ -3454,8 +3472,9 @@
       async function pushCloudState() {
         if (!CLOUD_SYNC_ENABLED || cloudSyncInFlight) return;
         const sentSeq = editSeq;
-        const sentAt = localUpdatedAt || Date.now();
+        const sentAt = Math.max(localUpdatedAt || Date.now(), lastKnownCloudAt + 1);
         localUpdatedAt = sentAt;
+        const baseAt = lastKnownCloudAt;
         const useForce = pendingCloudForce;
         pendingCloudForce = false;
         cloudSyncInFlight = true;
@@ -3465,13 +3484,17 @@
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             cache: "no-store",
-            body: JSON.stringify({ state, updatedAt: sentAt, force: useForce })
+            body: JSON.stringify({ state, updatedAt: sentAt, baseUpdatedAt: baseAt, force: useForce })
           });
           if (res.status === 409) {
             const conflictData = await res.json();
             if (conflictData && conflictData.state && editSeq === sentSeq) {
+              const keepTab = state.activeTab;
               state = normalizeState(conflictData.state);
-              localUpdatedAt = Number(conflictData.updatedAt) || Date.now();
+              state.activeTab = keepTab;
+              const remoteTs = Number(conflictData.updatedAt) || Date.now();
+              lastKnownCloudAt = remoteTs;
+              localUpdatedAt = remoteTs;
               writeLocalOnly(localUpdatedAt);
               renderAll();
               const hhmm = formatSyncTime(localUpdatedAt);
@@ -3483,9 +3506,12 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const savedAt = Number(data.updatedAt) || sentAt;
+          lastKnownCloudAt = Math.max(lastKnownCloudAt, savedAt);
           if (editSeq === sentSeq) {
             localUpdatedAt = savedAt;
             writeLocalOnly(localUpdatedAt);
+          } else {
+            localUpdatedAt = Math.max(localUpdatedAt, lastKnownCloudAt + 1);
           }
           const hhmm = formatSyncTime(savedAt);
           setSyncStatus("synced", "Cloud Sync", `PC ↔ Handy synchron${hhmm ? ` (Stand ${hhmm})` : ""} — Klick zum Aktualisieren`);
@@ -3495,6 +3521,7 @@
         } finally {
           cloudSyncInFlight = false;
           if (editSeq > sentSeq && !cloudPushTimer) {
+            localUpdatedAt = Math.max(localUpdatedAt, lastKnownCloudAt + 1);
             scheduleCloudPush(false, false);
           }
         }
@@ -3505,15 +3532,23 @@
           setSyncStatus("offline", "Nur lokal", "Cloud-Sync nur auf der Vercel-URL aktiv");
           return;
         }
+        if (cloudPullInFlight) return;
         const now = Date.now();
-        if (!manual && (now - lastCloudPullAt < 8000 || cloudSyncInFlight || cloudPushTimer)) return;
+        if (manual) {
+          if (now - lastManualPullAt < 1200) return;
+          lastManualPullAt = now;
+        } else if (now - lastCloudPullAt < 8000 || cloudSyncInFlight || cloudPushTimer) {
+          return;
+        }
         lastCloudPullAt = now;
+        cloudPullInFlight = true;
         if (manual) setSyncStatus("syncing", "Prüfe…", "Prüfe Cloud-Stand…");
         try {
           const res = await fetch(SYNC_ENDPOINT, { method: "GET", cache: "no-store" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const remoteTs = Number(data.updatedAt) || 0;
+          if (remoteTs > lastKnownCloudAt) lastKnownCloudAt = remoteTs;
           if (data.state && remoteTs > localUpdatedAt) {
             state = normalizeState(data.state);
             localUpdatedAt = remoteTs;
@@ -3530,7 +3565,7 @@
               hasSavedLocal = localStorage.getItem(STORAGE_KEY) !== null && JSON.stringify(state) !== JSON.stringify(DEFAULT_STATE);
             } catch { hasSavedLocal = false; }
             if (hasSavedLocal) {
-              localUpdatedAt = localUpdatedAt || Date.now();
+              localUpdatedAt = Math.max(localUpdatedAt || Date.now(), 1);
               writeLocalOnly(localUpdatedAt);
               await pushCloudState();
               return;
@@ -3549,12 +3584,14 @@
         } catch {
           setSyncStatus("offline", "Nur lokal", "Cloud-Sync gerade offline — lokal gespeichert");
           if (manual) showToast("Cloud-Sync offline (nutze lokalen Stand)");
+        } finally {
+          cloudPullInFlight = false;
         }
       }
 
       function saveState(silent = true, opts = {}) {
         editSeq += 1;
-        localUpdatedAt = Date.now();
+        localUpdatedAt = Math.max(Date.now(), lastKnownCloudAt + 1, localUpdatedAt + 1);
         writeLocalOnly(localUpdatedAt);
         if (!silent) showToast("Fortschritt gespeichert");
         scheduleCloudPush(!!opts.immediate, !!opts.force);
@@ -4931,13 +4968,23 @@
         document.getElementById("btnTreeZoomOut").addEventListener("click", () => {
           animateCamera(treeCam.cx, treeCam.cy, Math.max(0.012, treeCam.scale / 1.45), 180);
         });
-        document.getElementById("btnTreeFullscreen").addEventListener("click", () => {
-          wrap.classList.toggle("is-fullscreen");
-          const isFs = wrap.classList.contains("is-fullscreen");
+        function setTreeFullscreen(isFs) {
+          wrap.classList.toggle("is-fullscreen", isFs);
           document.getElementById("btnTreeFullscreen").innerHTML = isFs
             ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Schließen'
             : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Vollbild';
           requestAnimationFrame(() => resizeAndRenderTree(false));
+        }
+        document.getElementById("btnTreeFullscreen").addEventListener("click", () => {
+          setTreeFullscreen(!wrap.classList.contains("is-fullscreen"));
+        });
+        document.getElementById("btnTreeFullscreenExit").addEventListener("click", () => {
+          setTreeFullscreen(false);
+        });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape" && wrap.classList.contains("is-fullscreen")) {
+            setTreeFullscreen(false);
+          }
         });
 
         const searchEl = document.getElementById("treeSearch");
@@ -5123,12 +5170,13 @@
         }
 
         const denom = Math.max(s.totalSpirit, s.used, 1);
-        const pct = v => ((v / denom) * 100).toFixed(1);
+        const pctNum = v => (v / denom) * 100;
+        const pct = v => pctNum(v).toFixed(1);
         document.getElementById("spiritBar").innerHTML = `
-          <div class="spirit-seg" style="width:${pct(s.costSpectres)}%; background:#f59e0b;" title="Spectres: ${s.costSpectres}">${s.costSpectres > 20 ? "Spectres" : ""}</div>
-          <div class="spirit-seg" style="width:${pct(s.costClerics)}%; background:#22c55e;" title="Clerics: ${s.costClerics}">${s.costClerics > 18 ? "Cleric" : ""}</div>
+          <div class="spirit-seg" style="width:${pct(s.costSpectres)}%; background:#f59e0b;" title="Spectres: ${s.costSpectres}">${pctNum(s.costSpectres) >= 18 ? "Spectres" : ""}</div>
+          <div class="spirit-seg" style="width:${pct(s.costClerics)}%; background:#22c55e;" title="Clerics: ${s.costClerics}">${pctNum(s.costClerics) >= 15 ? "Cleric" : ""}</div>
           <div class="spirit-seg" style="width:${pct(s.costLevel)}%; background:#a855f7;" title="Übergangs-Minions: ${s.costLevel}"></div>
-          <div class="spirit-seg" style="width:${pct(s.costAuras)}%; background:#38bdf8;" title="Swarm / Buffs: ${s.costAuras}">${s.costAuras > 18 ? "Buffs" : ""}</div>
+          <div class="spirit-seg" style="width:${pct(s.costAuras)}%; background:#38bdf8;" title="Swarm / Buffs: ${s.costAuras}">${pctNum(s.costAuras) >= 15 ? "Buffs" : ""}</div>
         `;
       }
 

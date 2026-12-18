@@ -78,7 +78,7 @@ export async function PUT(request) {
       );
     }
 
-    const { state, updatedAt, force } = body || {};
+    const { state, updatedAt, baseUpdatedAt, force } = body || {};
     if (
       !state ||
       typeof state !== "object" ||
@@ -94,8 +94,14 @@ export async function PUT(request) {
 
     const existing = await readCloudProgress();
     const incomingTs = Number(updatedAt) || 0;
+    const baseTs = Number(baseUpdatedAt) || 0;
 
-    if (!force && existing && Number(existing.updatedAt) > incomingTs) {
+    if (
+      !force &&
+      existing &&
+      Number(existing.updatedAt) > incomingTs &&
+      Number(existing.updatedAt) !== baseTs
+    ) {
       return Response.json(
         {
           conflict: true,
