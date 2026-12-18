@@ -489,49 +489,156 @@
 
     .muted { color: var(--text-dim); font-size: 12px; }
 
-    /* Paperdoll (poe.ninja style) */
+    /* Paperdoll (1:1 poe.ninja Silhouette) */
+    .gear-mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gear-mode-switch {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .gear-mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    }
+    .gear-mode-btn:hover { color: var(--text); }
+    .gear-mode-btn:active { transform: scale(0.96); }
+    .gear-mode-btn.active {
+      color: var(--text);
+      background: var(--panel-hover);
+      border-color: var(--border-bright);
+      box-shadow: var(--highlight);
+    }
+
     .paperdoll-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-auto-rows: 46px;
+      gap: 7px;
       margin-bottom: 14px;
+      padding: 12px;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 45%, rgba(245, 158, 11, 0.045), transparent 72%),
+        rgba(8, 10, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
     .gear-slot {
       background: var(--panel-alt);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 9px 10px;
+      box-shadow: var(--highlight);
+      border-radius: 9px;
+      padding: 7px 8px;
       cursor: pointer;
       transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out), box-shadow 0.16s var(--ease-out);
       position: relative;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 3px;
-      min-height: 76px;
+      overflow: hidden;
     }
 
+    .slot-sceptre { grid-column: 1 / 3; grid-row: 1 / 4; }
+    .slot-helmet  { grid-column: 4 / 6; grid-row: 1 / 3; }
+    .slot-offhand { grid-column: 7 / 9; grid-row: 1 / 4; }
+    .slot-amulet  { grid-column: 6 / 7; grid-row: 3 / 4; }
+    .slot-body    { grid-column: 4 / 6; grid-row: 3 / 6; }
+    .slot-ring1   { grid-column: 3 / 4; grid-row: 4 / 5; }
+    .slot-ring2   { grid-column: 6 / 7; grid-row: 4 / 5; }
+    .slot-gloves  { grid-column: 2 / 4; grid-row: 5 / 7; }
+    .slot-belt    { grid-column: 4 / 6; grid-row: 6 / 7; }
+    .slot-boots   { grid-column: 6 / 8; grid-row: 5 / 7; }
+    .slot-flasks  { grid-column: 2 / 8; grid-row: 7 / 8; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .gear-slot.is-compact {
+      padding: 5px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .gear-slot.is-compact .slot-top {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      left: 4px;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .gear-slot.is-compact .slot-label { font-size: 8.5px; letter-spacing: 0.3px; }
+    .gear-slot.is-compact .slot-item-name { display: none; }
+    .gear-slot.is-compact .slot-top-stat { display: none; }
+
+    .slot-sil {
+      display: grid;
+      place-items: center;
+      margin: auto 0;
+      color: var(--text-dim);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);
+    }
+    .gear-slot:hover .slot-sil { opacity: 0.96; transform: scale(1.04); }
+    .slot-flasks .slot-sil { margin: 0; }
+    .slot-flasks-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .slot-mini-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .slot-mini-dot.crit { background: var(--life); box-shadow: 0 0 6px rgba(255, 69, 58, 0.7); }
+    .slot-mini-dot.warn { background: var(--amber); }
+    .slot-mini-dot.ok { background: var(--auto); }
+
     .gear-slot:hover { background: var(--panel-hover); border-color: var(--border-bright); }
-    .gear-slot:active { transform: scale(0.98); }
-    .gear-slot.selected { box-shadow: 0 0 0 1.5px var(--amber), 0 4px 14px rgba(245, 158, 11, 0.12); border-color: var(--amber); background: var(--panel-hover); }
+    .gear-slot:active { transform: scale(0.975); }
+    .gear-slot.selected { box-shadow: 0 0 0 1.5px var(--amber), 0 6px 18px rgba(245, 158, 11, 0.14); border-color: var(--amber); background: var(--panel-hover); }
     .gear-slot.rarity-unique { border-left: 3px solid var(--unique); }
     .gear-slot.rarity-rare { border-left: 3px solid var(--rare); }
     .gear-slot.rarity-magic { border-left: 3px solid var(--magic); }
-    .gear-slot.equipped { background: rgba(48, 209, 88, 0.07); border-color: rgba(48, 209, 88, 0.42); }
+    .gear-slot.equipped { background: rgba(48, 209, 88, 0.08); border-color: rgba(48, 209, 88, 0.45); }
 
     .slot-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
+      min-width: 0;
     }
 
     .slot-label {
-      font-size: 10px;
+      font-size: 9.5px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.55px;
       color: var(--text-muted);
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .slot-check-badge {
@@ -1364,6 +1471,72 @@
       .tree-sidebar { height: auto; max-height: 460px; }
     }
 
+    /* Floating PoE 2 Gear Hover Tooltip */
+    .gear-tooltip {
+      position: fixed;
+      z-index: 160;
+      width: 330px;
+      max-width: calc(100vw - 24px);
+      background: rgba(14, 17, 25, 0.94);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border: 1px solid var(--border-bright);
+      border-radius: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), var(--highlight);
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+      font-size: 12px;
+      animation: tipIn 0.14s var(--ease-out);
+    }
+    .gear-tooltip.rarity-unique { border-color: rgba(224, 141, 79, 0.65); }
+    .gear-tooltip.rarity-rare { border-color: rgba(250, 204, 21, 0.55); }
+    .gear-tooltip.rarity-magic { border-color: rgba(96, 165, 250, 0.55); }
+    .gt-head {
+      padding: 9px 12px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .gear-tooltip.rarity-unique .gt-head { background: linear-gradient(180deg, rgba(175, 96, 37, 0.25), rgba(175, 96, 37, 0.08)); }
+    .gear-tooltip.rarity-rare .gt-head { background: linear-gradient(180deg, rgba(250, 204, 21, 0.16), rgba(250, 204, 21, 0.04)); }
+    .gear-tooltip.rarity-magic .gt-head { background: linear-gradient(180deg, rgba(96, 165, 250, 0.18), rgba(96, 165, 250, 0.04)); }
+    .gt-name { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .gear-tooltip.rarity-unique .gt-name { color: #e08d4f; }
+    .gear-tooltip.rarity-rare .gt-name { color: #fde047; }
+    .gear-tooltip.rarity-magic .gt-name { color: #93c5fd; }
+    .gt-base { font-size: 11.5px; color: var(--text-dim); }
+    .gt-body { padding: 9px 12px; display: flex; flex-direction: column; gap: 7px; }
+    .gt-props { color: var(--text-dim); font-size: 11.5px; text-align: center; font-variant-numeric: tabular-nums; }
+    .gt-divider { height: 1px; background: var(--border); }
+    .gt-implicits { color: #c4b5fd; text-align: center; font-size: 12px; }
+    .gt-mods { color: #93c5fd; text-align: center; font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+    .gt-advice {
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+    .gt-advice.crit { border-color: rgba(255, 69, 58, 0.45); background: rgba(255, 69, 58, 0.08); }
+    .gt-advice.warn { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+    .gt-advice.ok { border-color: rgba(48, 209, 88, 0.4); background: rgba(48, 209, 88, 0.07); }
+
+    .mod-chip-list {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .mod-chip {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      color: #bfdbfe;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1424,7 +1597,33 @@
       .container { padding: 12px 12px 92px; }
       .tabs { display: none; }
 
-      .paperdoll-grid { grid-template-columns: repeat(2, 1fr); }
+      .paperdoll-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: auto;
+        padding: 8px;
+      }
+      .gear-slot {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-height: 76px;
+      }
+      .slot-flasks {
+        grid-column: 1 / -1 !important;
+      }
+      .gear-slot.is-compact {
+        padding: 8px 9px;
+        align-items: flex-start;
+        justify-content: space-between;
+        text-align: left;
+      }
+      .gear-slot.is-compact .slot-top {
+        position: static;
+        width: 100%;
+      }
+      .gear-slot.is-compact .slot-item-name,
+      .gear-slot.is-compact .slot-top-stat {
+        display: block;
+      }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .compare-box { grid-template-columns: 1fr; }
 
@@ -1564,8 +1763,14 @@
         <!-- Left: Gear Paperdoll -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Gear Paperdoll <span class="muted" id="gearPhaseTag"></span></div>
-            <span class="muted">Klicke einen Slot für Stats &amp; Trade-Suche</span>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Equipment (poe.ninja) <span class="muted" id="gearPhaseTag"></span></div>
+            <div class="gear-mode-bar">
+              <div class="gear-mode-switch" id="gearModeSwitch">
+                <button type="button" class="gear-mode-btn active" data-gear-mode="current">Mein Gear (Tenuun)</button>
+                <button type="button" class="gear-mode-btn" data-gear-mode="target">Ziel-Gear (Phase)</button>
+              </div>
+              <span class="pill" id="tenuunSyncBadge">Sync: Lvl 33</span>
+            </div>
           </div>
 
           <div class="paperdoll-grid" id="paperdollGrid"></div>
@@ -1990,6 +2195,7 @@
     <button type="button" class="mobile-nav-btn" data-tab="readiness"><span class="mnav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Check</span></button>
   </nav>
 
+  <div class="gear-tooltip" id="gearHoverTooltip" role="tooltip" aria-hidden="true"></div>
   <div class="toast" id="toast">Gespeichert</div>
 
   <script src="tree-data-1.0.js"></script>
@@ -1997,6 +2203,18 @@
     (function () {
       const STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_1";
       const LEGACY_STORAGE_KEY = "poe2_infernalist_guide_tenuun_v1_0";
+
+      const TENUUN_PROFILE = {
+        name: "Tenuun",
+        level: 33,
+        league: "Conquerors of Wraeclast (1.0)",
+        life: 520,
+        es: 472,
+        mana: 404,
+        spirit: 189,
+        moveSpeed: "96%",
+        lastSynced: "18.12.2026"
+      };
 
       const PHASES = [
         {
@@ -2055,7 +2273,20 @@
       const GEAR_SLOTS = [
         {
           id: "sceptre", label: "Weapon (Mainhand)",
-          current: { item: "Corruption Spell (Rattling Sceptre, 127 Spirit)", status: "warn", badge: "UPGRADE", note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!" },
+          current: {
+            item: "Corruption Spell (Rattling Sceptre, 127 Spirit)",
+            name: "Corruption Spell", base: "Rattling Sceptre", rarity: "rare", ilvl: 27,
+            props: ["Spirit: 127", "Requires: Level 20", "Grants Skill: Level 8 Skeletal Warrior Minion"],
+            implicits: [],
+            mods: [
+              "27% increased Spirit",
+              "Allies in your Presence deal 39% increased Damage",
+              "Allies in your Presence have +6% to all Elemental Resistances",
+              "20% increased Mana Regeneration Rate"
+            ],
+            status: "warn", badge: "UPGRADE",
+            note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!"
+          },
           bis: { item: "Rattling Sceptre (Omen / Rattling Base)", kind: "Rare Base", base: "Rattling Sceptre", url: "https://poe2db.tw/us/Rattling_Sceptre", keyStat: "+5 Minion Skills, 50–65% Spirit, Allies Damage & Attack/Cast Speed", why: "Gratis Skeletal Warriors für Muster & Pain Offering + maximaler Spirit- und Minion-Level-Skalierer." },
           phases: {
             p1: { name: "Rattling Sceptre", rarity: "rare", topStat: "+1–2 Minion Skills / Spirit", budget: "Rattling Sceptre (Shop/Drop) mit +1 Minion Skills", endgame: "Rattling Sceptre mit +2 Minion Skills & Spirit%", trade: "+Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
@@ -2086,7 +2317,20 @@
         },
         {
           id: "offhand", label: "Offhand (Focus / Shield)",
-          current: { item: "Sol Chant (Engraved Focus, 43 ES)", status: "ok", badge: "SOLIDE", note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res." },
+          current: {
+            item: "Sol Chant (Engraved Focus, 43 ES)",
+            name: "Sol Chant", base: "Engraved Focus", rarity: "rare", ilvl: 27,
+            props: ["Energy Shield: 43", "Requires: Level 16, 25 Int"],
+            implicits: [],
+            mods: [
+              "+21 to maximum Energy Shield",
+              "32% increased Critical Hit Chance for Spells",
+              "+13% to Fire Resistance",
+              "+8% to Cold Resistance"
+            ],
+            status: "ok", badge: "SOLIDE",
+            note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res."
+          },
           bis: { item: "Prism Guardian", kind: "Unique", base: "Intricate Crest Shield", url: "https://poe2db.tw/us/Prism_Guardian", keyStat: "+50 Spirit, +1% Buff Res Eff. pro 100 Max Life, +10–20% All Ele Res", why: "Schlüsselschild für T15+: drückt deinen Spirit massiv nach oben für 4+ Plague Harvesters + vollen Zoo." },
           phases: {
             p1: { name: "Energy Shield Focus", rarity: "rare", topStat: "+ES & Elemental Res", budget: "Beliebiger Focus mit Energy Shield & Resistenzen", endgame: "Oaksworn (Unique) oder Rare High-ES Focus", trade: "+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
@@ -2112,7 +2356,21 @@
         },
         {
           id: "helmet", label: "Helmet",
-          current: { item: "Brood Glance (Chain Tiara, 73 ES)", status: "warn", badge: "UPGRADE", note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res." },
+          current: {
+            item: "Brood Glance (Chain Tiara, 73 ES)",
+            name: "Brood Glance", base: "Chain Tiara", rarity: "rare", ilvl: 30,
+            props: ["Energy Shield: 73", "Requires: Level 26, 38 Int"],
+            implicits: [],
+            mods: [
+              "55% increased Energy Shield",
+              "+12 to maximum Life",
+              "+10 to Accuracy Rating",
+              "5% increased Light Radius",
+              "14% increased Rarity of Items found"
+            ],
+            status: "warn", badge: "UPGRADE",
+            note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res."
+          },
           bis: { item: "Kamasan Tiara", kind: "Rare Base", base: "Lvl 75 ES-Helm (103 Base ES)", url: "https://poe2db.tw/us/Kamasan_Tiara", keyStat: "+2 Minion Skills, 350–450+ ES, Max Life, Chaos/Ele Res", why: "Stärkste reine Energy-Shield-Basis im Endgame; Kampagne davor perfekt mit Ash Crown (+1 Minion Skills)." },
           phases: {
             p1: { name: "ES / Life Helmet", rarity: "rare", topStat: "Life + Resistances", budget: "Drop-Helm mit Leben & Resi", endgame: "Ash Crown (Unique) oder +1 Minion Helmet", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
@@ -2139,7 +2397,20 @@
         },
         {
           id: "body", label: "Body Armour",
-          current: { item: "Vortex Suit (Mail Vestments, +32 Spirit)", status: "ok", badge: "SOLIDE", note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest." },
+          current: {
+            item: "Vortex Suit (Mail Vestments, +32 Spirit)",
+            name: "Vortex Suit", base: "Mail Vestments", rarity: "rare", ilvl: 22,
+            props: ["Armour: 83 · Energy Shield: 30", "Requires: Level 16, 17 Str, 17 Int"],
+            implicits: [],
+            mods: [
+              "+32 to Spirit",
+              "+9 to Intelligence",
+              "+8% to Fire Resistance",
+              "+6% to Cold Resistance"
+            ],
+            status: "ok", badge: "SOLIDE",
+            note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest."
+          },
           bis: { item: "Vile Robe", kind: "Rare Base", base: "Lvl 65 ES-Rüstung (171 Base ES)", url: "https://poe2db.tw/us/Vile_Robe", keyStat: "+55–61 Spirit, 700–900+ ES, Max Life, Chaos/Ele Res", why: "Beste Pure-ES-Basis für hohe T15-Pools (ersetzt später das Kampagnen-Unique Enfolding Dawn)." },
           phases: {
             p1: { name: "Enfolding Dawn / ES Chest", rarity: "unique", topStat: "+100 Spirit (Enfolding Dawn)", budget: "Rare Chest mit Life + ES + Res", endgame: "Enfolding Dawn (Unique) für riesigen frühen Spirit-Boost", trade: "Enfolding Dawn\n(oder Rare Body Armour: Life + Energy Shield + Resistances)", stats: [
@@ -2165,7 +2436,22 @@
         },
         {
           id: "amulet", label: "Amulet",
-          current: { item: "Blood Collar (Jade Amulet)", status: "warn", badge: "UPGRADE", note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!" },
+          current: {
+            item: "Blood Collar (Jade Amulet)",
+            name: "Blood Collar", base: "Jade Amulet", rarity: "rare", ilvl: 25,
+            props: ["Requires: Level 11"],
+            implicits: ["+11 to Dexterity"],
+            mods: [
+              "+58 to Accuracy Rating",
+              "+11 to maximum Energy Shield",
+              "+15 to maximum Mana",
+              "+7 to Dexterity",
+              "+15% to Fire Resistance",
+              "+11% to Cold Resistance"
+            ],
+            status: "warn", badge: "UPGRADE",
+            note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!"
+          },
           bis: { item: "Solar Amulet", kind: "Rare Base", base: "Implicit +(10–15) Spirit", url: "https://poe2db.tw/us/Solar_Amulet", keyStat: "+3 Minion Skills, +50–56 Explicit Spirit, %ES, Max Life + Anoint", why: "Unersetzlich durch das feste Spirit-Implicit und bis zu +3 Minion Skill Levels." },
           phases: {
             p1: { name: "Solar Amulet", rarity: "magic", topStat: "+Spirit Implicit & Life", budget: "Solar Amulet (gibt von Natur aus Spirit!)", endgame: "Solar Amulet mit +Spirit & +Minion Skills", trade: "Solar Amulet\n+# to Spirit\n+# to Maximum Life", stats: [
@@ -2191,7 +2477,20 @@
         },
         {
           id: "gloves", label: "Gloves",
-          current: { item: "Rift Clutches (Jewelled Gloves, 35 ES)", status: "warn", badge: "UPGRADE", note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!" },
+          current: {
+            item: "Rift Clutches (Jewelled Gloves, 35 ES)",
+            name: "Rift Clutches", base: "Jewelled Gloves", rarity: "rare", ilvl: 26,
+            props: ["Energy Shield: 35", "Requires: Level 26, 34 Int"],
+            implicits: [],
+            mods: [
+              "+12 to maximum Energy Shield",
+              "+1 to Level of all Melee Skills",
+              "13% increased Critical Hit Chance",
+              "+7% to Fire Resistance"
+            ],
+            status: "warn", badge: "UPGRADE",
+            note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!"
+          },
           bis: { item: "Sirenscale Gloves", kind: "Rare Base", base: "Lvl 80 ES-Handschuhe (54 Base ES)", url: "https://poe2db.tw/us/Sirenscale_Gloves", keyStat: "200+ ES, Max Life, Chaos + Ele Res, fehlende Str/Dex", why: "Höchste reine ES-Handschuh-Basis in PoE 2 (Midgame davor: Embellished Gloves)." },
           phases: {
             p1: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + 2x Res", budget: "Handschuhe mit Leben & Resistenzen", endgame: "ES Gloves mit Life + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
@@ -2215,7 +2514,20 @@
         },
         {
           id: "ring1", label: "Ring 1",
-          current: { item: "Gale Nail (Amethyst Ring)", status: "crit", badge: "TAUSCHEN", note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!" },
+          current: {
+            item: "Gale Nail (Amethyst Ring)",
+            name: "Gale Nail", base: "Amethyst Ring", rarity: "rare", ilvl: 30,
+            props: ["Requires: Level 23"],
+            implicits: ["+12% to Chaos Resistance"],
+            mods: [
+              "8% increased Fire Damage",
+              "14% increased Cold Damage",
+              "13% increased Rarity of Items found",
+              "10% increased Mana Regeneration Rate"
+            ],
+            status: "crit", badge: "TAUSCHEN",
+            note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!"
+          },
           bis: { item: "Ventor's Gamble", kind: "Unique", base: "Gold Ring", url: "https://poe2db.tw/us/Ventors_Gamble", keyStat: "Bis +20 Spirit auf einem Ring + Max Life + Ele Res", why: "Einziger Endgame-Ring mit +Spirit (Alternative ohne Budget: Rare Amethyst Ring)." },
           phases: {
             p1: { name: "Resi / Life Ring", rarity: "rare", topStat: "Lightning/Fire Res + Life", budget: "Topaz / Ruby Ring mit Life", endgame: "Amethyst / Prismatic Ring mit Life & Dual Res", trade: "+# to Maximum Life\n#% to Lightning Resistance", stats: [
@@ -2239,7 +2551,20 @@
         },
         {
           id: "ring2", label: "Ring 2",
-          current: { item: "Dusk Spiral (Ruby Ring)", status: "ok", badge: "SOLIDE", note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!" },
+          current: {
+            item: "Dusk Spiral (Ruby Ring)",
+            name: "Dusk Spiral", base: "Ruby Ring", rarity: "rare", ilvl: 25,
+            props: ["Requires: Level 17"],
+            implicits: ["+29% to Fire Resistance"],
+            mods: [
+              "Adds 3 to 6 Physical Damage to Attacks",
+              "+24 to maximum Life",
+              "11% increased Cast Speed",
+              "+9 to all Attributes"
+            ],
+            status: "ok", badge: "SOLIDE",
+            note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!"
+          },
           bis: { item: "Amethyst Ring", kind: "Rare Base", base: "Implicit Chaos Resistance", url: "https://poe2db.tw/us/Amethyst_Ring", keyStat: "Max Life, High ES, Chaos Res + Dual Ele Res", why: "Sichert 50–75% Chaos-Res für Beidat-Setups in T15+ (Alternative: 2. Ventor's Gamble)." },
           phases: {
             p1: { name: "Resi / Mana Ring", rarity: "rare", topStat: "Fire/Cold Res + Life", budget: "Ring mit Resistenzen + Life", endgame: "Dual Res + Life", trade: "+# to Maximum Life\n#% to Fire Resistance", stats: [
@@ -2262,7 +2587,18 @@
         },
         {
           id: "belt", label: "Belt",
-          current: { item: "Beryl Linen Belt of the Newt (iLvl 5!!)", status: "crit", badge: "TAUSCHEN", note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!" },
+          current: {
+            item: "Beryl Linen Belt of the Newt (iLvl 5!!)",
+            name: "Beryl Linen Belt of the Newt", base: "Linen Belt", rarity: "magic", ilvl: 5,
+            props: ["Has 1 Charm Slot"],
+            implicits: ["36% increased Mana Recovery from Flasks"],
+            mods: [
+              "+13 to maximum Mana",
+              "1.2 Life Regeneration per second"
+            ],
+            status: "crit", badge: "TAUSCHEN",
+            note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!"
+          },
           bis: { item: "Darkness Enthroned", kind: "Unique", base: "Fine Belt", url: "https://poe2db.tw/us/Darkness_Enthroned", keyStat: "Verstärkt 2 gesockelte Minion/ES-Juwelen massiv", why: "Beste Endgame-Skalierung für Minion Damage, Spirit Efficiency & ES (Alternative: Ingenuity)." },
           phases: {
             p1: { name: "Life / Charm Belt", rarity: "rare", topStat: "Max Life + 2 Res", budget: "Belt mit Maximum Life + Resistenzen", endgame: "2-Charm-Slot Belt mit Life & Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
@@ -2286,7 +2622,20 @@
         },
         {
           id: "boots", label: "Boots",
-          current: { item: "Vortex Trail (Threaded Shoes, 0% MS!)", status: "crit", badge: "TAUSCHEN", note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen." },
+          current: {
+            item: "Vortex Trail (Threaded Shoes, 0% MS!)",
+            name: "Vortex Trail", base: "Threaded Shoes", rarity: "rare", ilvl: 26,
+            props: ["Evasion: 35 · Energy Shield: 15", "Requires: Level 20, 11 Dex, 11 Int"],
+            implicits: [],
+            mods: [
+              "+48 to maximum Mana",
+              "13% increased Rarity of Items found",
+              "15% reduced Attribute Requirements",
+              "+11% to Fire Resistance"
+            ],
+            status: "crit", badge: "TAUSCHEN",
+            note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen."
+          },
           bis: { item: "Bones of Ullr", kind: "Unique", base: "Lattice Sandals", url: "https://poe2db.tw/us/Bones_of_Ullr", keyStat: "20–30% Undead Minion Reservation Efficiency", why: "Bringt oft einen extra Spectre — später ab genug Spirit auch tauschebar gegen Sandsworn Sandals (35% MS + High ES)." },
           phases: {
             p1: { name: "Movement Speed Boots", rarity: "magic", topStat: "15–20% Move Speed + Res", budget: "Hauptsache Movement Speed! (Hands-Free = Laufen)", endgame: "20% Movement Speed + Life + Res", trade: "#% increased Movement Speed\n+# to Maximum Life", stats: [
@@ -2309,7 +2658,23 @@
         },
         {
           id: "flasks", label: "Flasks & Charms",
-          current: { item: "Grand Life/Mana Flask + Ruby Charm", status: "warn", badge: "UPGRADE", note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!" },
+          current: {
+            item: "Grand Life/Mana Flask + Ruby Charm",
+            name: "Grand Life/Mana Flask + Ruby Charm", base: "2× Grand Flask + 1 Charm", rarity: "magic", ilvl: 31,
+            props: [
+              "Simmering Grand Life Flask (260 Life / 5s · iLvl 19)",
+              "Effervescent Grand Mana Flask (110 Mana / 2.5s · iLvl 31)",
+              "Ruby Charm (+25% Fire Res · iLvl 11) · 2. Charm-Slot LEER"
+            ],
+            implicits: ["23–25% of Recovery applied Instantly"],
+            mods: [
+              "34–36% increased Charges gained",
+              "Ruby Charm: Used when you take Fire damage from a Hit",
+              "Tipp: Topaz Charm in freien 2. Charm-Slot legen"
+            ],
+            status: "warn", badge: "UPGRADE",
+            note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!"
+          },
           bis: { item: "Ultimate Life Flask + Thawing & Stone Charm", kind: "Rare Base", base: "Flask + 2 Charms", url: "https://poe2db.tw/us/Thawing_Charm", keyStat: "Instant Life Recovery, Freeze-Immun (Thawing Charm) + Stun-Immun (Stone Charm)", why: "Verhindert Steckenbleiben in T15+ durch Freeze/Stun (kombiniert Thawing Charm, Stone Charm & Ultimate Life Flask)." },
           phases: {
             p1: { name: "Life Flask + Thawing Charm", rarity: "magic", topStat: "Instant/Recovery + Freeze Schutz", budget: "Aktuelle Life Flask + Freeze Charm", endgame: "Instant Recovery Life Flask + Thawing Charm", trade: "Thawing Charm\nLife Flask", stats: [
@@ -2607,6 +2972,7 @@
       const DEFAULT_STATE = {
         phase: "p2",
         activeTab: "overview",
+        gearViewMode: "current",
         selectedSlot: "belt",
         treeStage: 1,
         treeShowPreview: true,
@@ -2814,29 +3180,158 @@
         }
       }
 
+      const SLOT_SVGS = {
+        sceptre: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-2 2-5-5 2-2z"/><path d="M12.5 6.5l5 5"/><path d="M14 10L4 20"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>',
+        offhand: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10z"/><path d="M12 7v9"/><path d="M8.5 10.5h7"/></svg>',
+        helmet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14a7 7 0 0 1 14 0v4H5v-4z"/><path d="M12 7V4"/><path d="M9 14v4M15 14v4"/></svg>',
+        body: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-4 2-4-2z"/></svg>',
+        amulet: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4a6 6 0 0 0 10 0"/><polygon points="12 10 16 15 12 21 8 15 12 10"/></svg>',
+        ring1: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><polygon points="12 4 15 7 12 9 9 7 12 4"/></svg>',
+        ring2: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><polygon points="12 4 15 7 12 9 9 7 12 4"/></svg>',
+        gloves: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 5a1.5 1.5 0 0 1 3 0v6M14 6.5a1.5 1.5 0 0 1 3 0V14a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4v-4a1.5 1.5 0 0 1 3 0v1"/></svg>',
+        belt: '<svg width="22" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="8" rx="2"/><rect x="9" y="7" width="6" height="10" rx="1"/><line x1="12" y1="10" x2="12" y2="14"/></svg>',
+        boots: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h6v9l5 2v4H6V4z"/><line x1="6" y1="16" x2="18" y2="16"/></svg>',
+        flasks: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-4.5 7.5A3 3 0 0 0 8 20h8a3 3 0 0 0 2.5-4.5L14 8V3"/></svg>'
+      };
+
+      const canHoverFine = () => window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      function hideGearTooltip() {
+        const tt = document.getElementById("gearHoverTooltip");
+        if (!tt) return;
+        tt.style.display = "none";
+        tt.setAttribute("aria-hidden", "true");
+      }
+
+      function positionGearTooltip(tt, cx, cy) {
+        const pad = 12;
+        const w = tt.offsetWidth || 330;
+        const h = tt.offsetHeight || 220;
+        let left = cx + 18;
+        if (left + w > window.innerWidth - pad) {
+          left = cx - w - 18;
+        }
+        left = Math.max(pad, Math.min(window.innerWidth - w - pad, left));
+        const top = Math.max(pad, Math.min(window.innerHeight - h - pad, cy - 28));
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+      }
+
+      function showGearTooltip(slotId, cx, cy) {
+        if (!canHoverFine()) return;
+        const slot = GEAR_SLOTS.find(s => s.id === slotId);
+        const tt = document.getElementById("gearHoverTooltip");
+        if (!slot || !tt) return;
+        const cur = slot.current;
+        const tgt = slot.phases[state.phase];
+        const useCurrent = state.gearViewMode === "current" && cur;
+        const rarity = useCurrent ? cur.rarity : tgt.rarity;
+
+        tt.className = `gear-tooltip rarity-${rarity}`;
+        if (useCurrent) {
+          tt.innerHTML = `
+            <div class="gt-head">
+              <div class="gt-name">${escapeHtml(cur.name)}</div>
+              <div class="gt-base">${escapeHtml(cur.base)} · iLvl ${cur.ilvl} · ${escapeHtml(slot.label)}</div>
+            </div>
+            <div class="gt-body">
+              ${cur.props && cur.props.length ? `<div class="gt-props">${cur.props.map(p => `<div>${escapeHtml(p)}</div>`).join("")}</div><div class="gt-divider"></div>` : ""}
+              ${cur.implicits && cur.implicits.length ? `<div class="gt-implicits">${cur.implicits.map(im => `<div>${escapeHtml(im)}</div>`).join("")}</div><div class="gt-divider"></div>` : ""}
+              ${cur.mods && cur.mods.length ? `<div class="gt-mods">${cur.mods.map(m => `<div>${escapeHtml(m)}</div>`).join("")}</div><div class="gt-divider"></div>` : ""}
+              <div class="gt-advice ${cur.status}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">
+                  <strong>Empfehlung (${TENUUN_PROFILE.name} Lvl ${TENUUN_PROFILE.level})</strong>
+                  <span class="slot-status-badge slot-status-${cur.status}">${escapeHtml(cur.badge)}</span>
+                </div>
+                <div class="muted" style="font-size:11.5px;">${escapeHtml(cur.note)}</div>
+              </div>
+              ${slot.bis ? `<div class="muted" style="font-size:11px; text-align:center;">BiS T15+: <strong style="color:${slot.bis.kind === "Unique" ? "#e08d4f" : "#fde047"};">${escapeHtml(slot.bis.item)}</strong></div>` : ""}
+            </div>
+          `;
+        } else {
+          tt.innerHTML = `
+            <div class="gt-head">
+              <div class="gt-name">${escapeHtml(tgt.name)}</div>
+              <div class="gt-base">${escapeHtml(slot.label)} · Phasen-Ziel</div>
+            </div>
+            <div class="gt-body">
+              <div class="gt-props">${escapeHtml(tgt.topStat)}</div>
+              <div class="gt-divider"></div>
+              <div class="muted" style="font-size:11.5px;"><strong>Budget:</strong> ${escapeHtml(tgt.budget)}</div>
+              <div class="muted" style="font-size:11.5px;"><strong>Optimum:</strong> ${escapeHtml(tgt.endgame)}</div>
+              <div class="gt-divider"></div>
+              <div class="gt-mods">${tgt.stats.slice(0, 3).map(st => `<div>• ${escapeHtml(st[0])}</div>`).join("")}</div>
+              ${slot.bis ? `<div class="gt-divider"></div><div class="muted" style="font-size:11px; text-align:center;">BiS T15+: <strong style="color:${slot.bis.kind === "Unique" ? "#e08d4f" : "#fde047"};">${escapeHtml(slot.bis.item)}</strong></div>` : ""}
+            </div>
+          `;
+        }
+        tt.style.display = "block";
+        tt.setAttribute("aria-hidden", "false");
+        positionGearTooltip(tt, cx, cy);
+      }
+
       function renderPaperdoll() {
         const p = currentPhaseObj();
-        document.getElementById("gearPhaseTag").textContent = `(${p.name})`;
+        const isCurrentMode = state.gearViewMode !== "target";
+        document.getElementById("gearPhaseTag").textContent = isCurrentMode ? `(${TENUUN_PROFILE.name} Lvl ${TENUUN_PROFILE.level})` : `(${p.name})`;
+        const syncEl = document.getElementById("tenuunSyncBadge");
+        if (syncEl) syncEl.textContent = `Sync: Lvl ${TENUUN_PROFILE.level} · ${TENUUN_PROFILE.lastSynced}`;
+        document.querySelectorAll("#gearModeSwitch .gear-mode-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.gearMode === (isCurrentMode ? "current" : "target"));
+        });
+
         const grid = document.getElementById("paperdollGrid");
+        const compactIds = new Set(["amulet", "ring1", "ring2"]);
         grid.innerHTML = GEAR_SLOTS.map(slot => {
+          const cur = slot.current;
           const info = slot.phases[state.phase];
+          const useCur = isCurrentMode && cur;
+          const rarity = useCur ? cur.rarity : info.rarity;
+          const displayName = useCur ? cur.name : info.name;
+          const displaySub = useCur ? `${cur.base} · iLvl ${cur.ilvl}` : info.topStat;
           const isSel = state.selectedSlot === slot.id;
           const isEq = !!state.equippedSlots[`${state.phase}_${slot.id}`];
-          const showDiag = state.phase === "p2" && slot.current && !isEq;
+          const showDiag = (state.phase === "p2" || isCurrentMode) && cur && !isEq;
+          const isCompact = compactIds.has(slot.id);
+          const silSvg = SLOT_SVGS[slot.id] || "";
+
+          if (slot.id === "flasks") {
+            return `
+              <div class="gear-slot slot-flasks rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <span class="slot-sil" aria-hidden="true">${silSvg}</span>
+                <div class="slot-flasks-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
-            <div class="gear-slot rarity-${info.rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+            <div class="gear-slot slot-${slot.id} ${isCompact ? "is-compact" : ""} rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
               <div class="slot-top">
                 <span class="slot-label">${slot.label}</span>
-                ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${slot.current.status}">${slot.current.badge}</span>` : "")}
+                ${isCompact
+                  ? (isEq ? '<span class="slot-mini-dot ok"></span>' : (showDiag ? `<span class="slot-mini-dot ${cur.status}"></span>` : ""))
+                  : (isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : ""))}
               </div>
-              <div class="slot-item-name">${info.name}</div>
-              <div class="slot-top-stat">${info.topStat}</div>
+              <div class="slot-sil" aria-hidden="true">${silSvg}</div>
+              <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+              <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
             </div>
           `;
         }).join("");
 
         grid.querySelectorAll(".gear-slot").forEach(el => {
+          el.addEventListener("mouseenter", e => showGearTooltip(el.dataset.slot, e.clientX, e.clientY));
+          el.addEventListener("mousemove", e => showGearTooltip(el.dataset.slot, e.clientX, e.clientY));
+          el.addEventListener("mouseleave", hideGearTooltip);
           el.addEventListener("click", () => {
+            hideGearTooltip();
             state.selectedSlot = el.dataset.slot;
             saveState();
             renderPaperdoll();
@@ -2947,10 +3442,16 @@
           ${slot.current ? `
             <div class="current-gear-box ${slot.current.status}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                <strong>Dein aktuelles Item (Tenuun Lvl 33): ${slot.current.item}</strong>
+                <strong>Dein aktuelles Item (${TENUUN_PROFILE.name} Lvl ${TENUUN_PROFILE.level} · iLvl ${slot.current.ilvl}): ${slot.current.item}</strong>
                 <span class="slot-status-badge slot-status-${slot.current.status}">${slot.current.badge}</span>
               </div>
               <div class="muted">${slot.current.note}</div>
+              ${slot.current.mods && slot.current.mods.length ? `
+                <div class="mod-chip-list">
+                  ${(slot.current.implicits || []).map(im => `<span class="mod-chip" style="border-color:rgba(196,181,253,0.35); color:#ddd6fe;">${escapeHtml(im)}</span>`).join("")}
+                  ${slot.current.mods.map(m => `<span class="mod-chip">${escapeHtml(m)}</span>`).join("")}
+                </div>
+              ` : ""}
             </div>
           ` : ""}
 
@@ -4001,6 +4502,15 @@
       }
 
       // Wire static listeners once
+      document.querySelectorAll("#gearModeSwitch .gear-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gearViewMode = btn.dataset.gearMode;
+          saveState();
+          renderPaperdoll();
+        });
+      });
+      window.addEventListener("scroll", hideGearTooltip, { passive: true });
+
       document.querySelectorAll(".tab-btn, .mobile-nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeTab = btn.dataset.tab;
