@@ -779,7 +779,8 @@
     }
 
     .focus-item input[type="checkbox"],
-    .check-row input[type="checkbox"] {
+    .check-row input[type="checkbox"],
+    .army-row input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
       width: 18px;
@@ -795,7 +796,8 @@
     }
     .check-row input[type="checkbox"] { margin-top: 2px; }
     .focus-item input[type="checkbox"]:checked,
-    .check-row input[type="checkbox"]:checked {
+    .check-row input[type="checkbox"]:checked,
+    .army-row input[type="checkbox"]:checked {
       background: var(--auto);
       border-color: var(--auto);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2307120a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
@@ -804,7 +806,8 @@
       background-repeat: no-repeat;
     }
     .focus-item input[type="checkbox"]:active,
-    .check-row input[type="checkbox"]:active {
+    .check-row input[type="checkbox"]:active,
+    .army-row input[type="checkbox"]:active {
       transform: scale(0.92);
     }
 
@@ -1632,9 +1635,9 @@
           <div class="card-header">
             <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 19 9 12 22 5 9 12 2"/><path d="M5 9h14"/></svg>Dein Spirit &amp; Boni (v1.0)</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn sm" id="presetAct2">Akt 2 (~130 Spirit)</button>
-              <button class="btn sm" id="presetAct3">Akt 3 (~190 Spirit)</button>
-              <button class="btn sm" id="presetMaps">Endgame (~380+ Spirit)</button>
+              <button class="btn sm" id="presetAct2">Tenuun Akt 2 (189 Spirit)</button>
+              <button class="btn sm" id="presetAct3">Akt 3 + Ignagduk (219 Spirit)</button>
+              <button class="btn sm" id="presetMaps">Endgame (~560 Spirit)</button>
             </div>
           </div>
 
@@ -1764,7 +1767,7 @@
           <div class="army-row">
             <div>
               <strong>Skeletal Arsonist / Sniper (Übergang + Muster-Typ)</strong>
-              <div class="muted">Base ~36 Spirit / Stück (ab Akt 3 durch Spectres ersetzen — 1x optional für Muster behalten)</div>
+              <div class="muted" id="lblEffLevelCost">Effektive Kosten: ~36 Spirit / Stück (ab Akt 3 optional 1× für Muster)</div>
             </div>
             <div class="stepper">
               <button type="button" id="decLevelMinions">-</button>
@@ -1794,7 +1797,7 @@
               <strong>Ravenous Swarm (30 Spirit)</strong>
               <div class="muted">v1.0 Buff: 40% schneller &amp; läuft permanent! Ideal mit <code>Armor Demolisher</code></div>
             </div>
-            <input type="checkbox" id="chkRavenousSwarm" style="width:16px;height:16px;accent-color:var(--spirit);" />
+            <input type="checkbox" id="chkRavenousSwarm" />
           </label>
 
           <label class="army-row" style="cursor:pointer;">
@@ -1802,7 +1805,7 @@
               <strong>Convalescence (30 Spirit)</strong>
               <div class="muted">v1.0 ES-Recharge-Sustain (ersetzt altes Grim Feast für Energy Shield!)</div>
             </div>
-            <input type="checkbox" id="chkConvalescence" style="width:16px;height:16px;accent-color:var(--spirit);" />
+            <input type="checkbox" id="chkConvalescence" />
           </label>
 
           <label class="army-row" style="cursor:pointer;">
@@ -1810,7 +1813,7 @@
               <strong>Raging Spirits (30 Spirit)</strong>
               <div class="muted">Optionale Auto-Fire-Skulls (+1 Muster-Typ bei Fire-Hybrid)</div>
             </div>
-            <input type="checkbox" id="chkRagingSpirits" style="width:16px;height:16px;accent-color:var(--spirit);" />
+            <input type="checkbox" id="chkRagingSpirits" />
           </label>
 
           <label class="army-row" style="cursor:pointer;">
@@ -1818,7 +1821,7 @@
               <strong>Blasphemy + Curse (60 Spirit)</strong>
               <div class="muted">Optional — mit <code>Demon Magus</code> (0 Spirit) meist gar nicht mehr nötig!</div>
             </div>
-            <input type="checkbox" id="chkBlasphemy" style="width:16px;height:16px;accent-color:var(--spirit);" />
+            <input type="checkbox" id="chkBlasphemy" />
           </label>
         </div>
       </div>
@@ -1832,13 +1835,13 @@
           <li><strong>v1.0 Spirit-Reduktion:</strong> Monster mit weniger Leben/Basis-Schaden kosten jetzt bis zu <strong>35% weniger Spirit</strong>!</li>
           <li><strong>Leiche binden &amp; Gem-Lock:</strong> Töte das Wunsch-Monster (nicht sprengen/shattern) und wirke <code>Bind Spectre</code> — der Gem verwandelt sich dauerhaft in ein Reviving Minion dieses Monsters.</li>
           <li><strong>Gem zurücksetzen / tauschen:</strong> Willst du ein anderes Monster binden? Du kannst einen gebundenen Gem über die <strong>Reforge Bench / Vendor</strong> wieder zurücksetzen oder einfach einen frischen <code>Bind Spectre</code>-Gem nutzen.</li>
-          <li><strong>Muster-Tipp:</strong> Unterschiedliche Spectres zählen in v1.0 zusammen meist nur als <em>ein</em> Typ für <code>Muster</code> — echte Vielfalt holst du über <code>Demon Magus</code>, <code>Skeletal Cleric</code>, <code>Skeletal Warrior</code> (Zepter) &amp; <code>Infernal Hound</code>. Exakte Zonen-Spawns findest du bei Bedarf auch im <code>poe2spectrewiki.com</code>.</li>
+          <li><strong>Muster-Tipp:</strong> Unterschiedliche Spectres zählen in v1.0 zusammen meist nur als <em>ein</em> Typ für <code>Muster</code> — echte Vielfalt holst du über <code>Demon Magus</code>, <code>Skeletal Cleric</code>, <code>Skeletal Warrior</code> (Zepter) &amp; <code>Infernal Hound</code>. Exakte Zonen-Spawns findest du bei Bedarf auch auf <a href="https://poe2spectrewiki.com" target="_blank" rel="noopener noreferrer" style="color:var(--spirit); text-decoration:underline;">poe2spectrewiki.com ↗</a>.</li>
         </ul>
       </div>
 
       <div class="filter-bar" id="spectreFilters">
         <button class="btn primary" data-filter="all">Alle Spectres</button>
-        <button class="btn" data-filter="early">Akt 3 Einstieg (Nächster Schritt!)</button>
+        <button class="btn" data-filter="early">Akt 2–3 (Kampagne)</button>
         <button class="btn" data-filter="mid">Akt 4–6 / Midgame</button>
         <button class="btn" data-filter="endgame">Endgame T15+</button>
       </div>
@@ -1858,19 +1861,19 @@
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
             <div class="form-row">
               <label><span>Fire Res %</span></label>
-              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statFireRes" />
+              <input type="number" class="num-input" style="width:100%;" id="statFireRes" />
             </div>
             <div class="form-row">
               <label><span>Cold Res %</span></label>
-              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statColdRes" />
+              <input type="number" class="num-input" style="width:100%;" id="statColdRes" />
             </div>
             <div class="form-row">
               <label><span>Lightning Res %</span></label>
-              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statLightRes" />
+              <input type="number" class="num-input" style="width:100%;" id="statLightRes" />
             </div>
             <div class="form-row">
               <label><span>Chaos Res %</span></label>
-              <input type="number" inputmode="numeric" class="num-input" style="width:100%;" id="statChaosRes" />
+              <input type="number" class="num-input" style="width:100%;" id="statChaosRes" />
             </div>
             <div class="form-row">
               <label><span>Max Life</span></label>
@@ -1892,7 +1895,7 @@
           </div>
           <textarea class="notes-area" id="userNotes" placeholder="Hier kannst du Trade-Links, aktuelle Upgrades, gewünschte Spirit-Ziele oder Boss-Notizen festhalten..."></textarea>
           <div class="callout info">
-            <strong>Tipp für den 2. Monitor:</strong> Du kannst diese HTML-Datei jederzeit als Lesezeichen speichern. Alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
+            <strong>Tipp für Handy &amp; 2. Monitor:</strong> Speichere diese Seite als Lesezeichen oder direkt auf dem Handy-Homescreen — alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
           </div>
         </div>
       </div>
@@ -1941,7 +1944,7 @@
             { id: "p2_f5", col: "gems", text: "'Plague Harvester' BEHALTEN (S-Tier!) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
             { id: "p2_f6", col: "gems", text: "'Detonate Dead' IN den 'Demon Magus' sockeln (+ Rapid Casting II + Magnified Area II) → sprengt Leichen vollautomatisch!" }
           ],
-          targets: { res: 50, chaos: 0, life: 800, es: 450, spirit: 160 }
+          targets: { res: 50, chaos: 0, life: 800, es: 450, spirit: 190 }
         },
         {
           id: "p3",
@@ -1965,7 +1968,7 @@
             { id: "p4_f2", col: "tree", text: "4. Trial → 'Beidat's Hand' + restliche ES/Barrier-Cluster (131 Punkte nach Lvl-97-Vorbild)." },
             { id: "p4_f3", col: "gems", text: "4+× Plague Harvester (Muster + Rage III + Dialla's Desire + Uul-Netol's), Magus-DD (Romira's), Brute (Culling Strike II), Boss-Only Pain Offering." }
           ],
-          targets: { res: 75, chaos: 50, life: 1500, es: 5000, spirit: 380 }
+          targets: { res: 75, chaos: 50, life: 1500, es: 5000, spirit: 450 }
         }
       ];
 
@@ -1981,7 +1984,7 @@
               ["Allies in your Presence have #% increased Attack/Cast Speed", "Macht Clear & Boss-DPS spürbar schneller."]
             ]},
             p2: { name: "Rattling Sceptre", rarity: "rare", topStat: "+2 Minion Skills & Spirit", budget: "Rattling Sceptre (+2 Minion Skills, gratis Skeletal Warriors für Muster!)", endgame: "+3 Minion Skills + Spirit% + Allies Damage", trade: "+2 to Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
-              ["+2 to Level of all Minion Skills", "Massiver Schadenssprung für Vaal Guards / Gelid Zealots."],
+              ["+2 to Level of all Minion Skills", "Massiver Schadenssprung für Plague Harvester / Vaal Guards."],
               ["#% increased Spirit / +Max Spirit", "Jeder Punkt hilft auf dem Weg zum nächsten Spectre."],
               ["Allies in your Presence deal #% increased Damage", "Passive Aura direkt vom Zepter."],
               ["Gratis Skeletal Warriors", "Zählen in v1.0 als eigener Minion-Typ für 'Muster' und als Ziel für 'Pain Offering'!"]
@@ -2241,7 +2244,7 @@
         p1: {
           auto: [
             {
-              main: { name: "Skeletal Arsonist / Skeletal Sniper", color: "r", spirit: "~36 Spirit/ea", desc: "Dein bester Übergangs-Minion in Akt 1–2, bis du in Akt 3 'Bind Spectre' freischaltest." },
+              main: { name: "Skeletal Arsonist / Skeletal Sniper", color: "r", spirit: "~36 Spirit/ea", desc: "Dein bester Übergangs-Minion in Akt 1–2, bis du Ende Akt 2 'Bind Spectre' bekommst." },
               links: [
                 { name: "Minion Splash I", color: "r", desc: "Flächenschaden beim Durchlaufen der Kampagne." },
                 { name: "Rapid Attacks", color: "g", desc: "Schnellere Angriffe für alle Minions." },
@@ -2427,8 +2430,8 @@
       };
 
       const ASCENDANCY_STEPS = [
-        { id: "a1", order: "1. Trial (Ende Akt 2 — JETZT!)", name: "Vassal of K'Tash (oder Loyal Hellhound)", desc: "v1.0 Top-Empfehlung für Hands-Free: 'Vassal of K'Tash' gibt dir den 0-Spirit Demon Magus, der deine Flüche/Spells automatisch castet! Alternativ: 'Loyal Hellhound' als früher Tank (+2 Hounds später über 'Loyal Pack')." },
-        { id: "a2", order: "2. Trial (Akt 3 — Trial of Chaos)", name: "Altered Flesh (oder Vassal of K'Tash)", desc: "Wandelt Elementar-/Physischen Schaden um → deutlich stabiler beim entspannten Laufen. (Falls du im 1. Trial den Hound genommen hast, hol dir hier den Demon Magus!)." },
+        { id: "a1", order: "1. Trial (Akt 2 · erledigt)", name: "Vassal of K'Tash (oder Loyal Hellhound)", desc: "v1.0 Top-Empfehlung für Hands-Free: 'Vassal of K'Tash' gibt dir den 0-Spirit Demon Magus, der deine Flüche/Spells automatisch castet! Alternativ: 'Loyal Hellhound' als früher Tank (+2 Hounds später über 'Loyal Pack')." },
+        { id: "a2", order: "2. Trial (Akt 3 — Nächstes Ziel)", name: "Altered Flesh (oder Vassal of K'Tash)", desc: "Wandelt Elementar-/Physischen Schaden um → deutlich stabiler beim entspannten Laufen. (Falls du im 1. Trial den Hound genommen hast, hol dir hier den Demon Magus!)." },
         { id: "a3", order: "3. Trial (Akt 5–6 / Early Maps)", name: "Beidat's Will", desc: "Reserviert in v1.0 exakt 33% deines Max Life → +1 Max Spirit pro 25 Max Life. Erst skillen, wenn dein Energy Shield + Convalescence stabil stehen!" },
         { id: "a4", order: "4. Trial (Endgame)", name: "Beidat's Hand / Infernal Covenants / Loyal Pack", desc: "Beidat's Hand reserviert weitere 33% Life (=66% Life reserviert!) für massig Energy Shield — oder 'Infernal Covenants' (v1.0 Dämonenpakt) bzw. 'Loyal Pack' (+2 Hounds)." }
       ];
@@ -2483,7 +2486,7 @@
         },
         {
           id: "utility_spectre", name: "Utility / Curse / Aura Spectre", tier: "endgame", tag: "2. Bind-Spectre Slot",
-          zone: "Diverse Zonen (siehe poe2spectrewiki.com)", spirit: "~35–45 Spirit", dmg: "Buffs / Debuffs / Curses", stars: "★★★★☆",
+          zone: 'Diverse Zonen (siehe <a href="https://poe2spectrewiki.com" target="_blank" rel="noopener noreferrer" style="color:var(--spirit); text-decoration:underline;">poe2spectrewiki.com ↗</a>)', spirit: "~35–45 Spirit", dmg: "Buffs / Debuffs / Curses", stars: "★★★★☆",
           pros: "In einem zweiten Bind-Spectre-Gem gehalten als günstige v1.0-Unterstützung (Auren/Buffs), falls du keinen zweiten Fluch brauchst.",
           cons: "Macht selbst kaum Schaden — lohnt sich erst ab hohem Endgame-Spirit."
         }
@@ -3217,7 +3220,8 @@
         document.getElementById("chkTreePreview").checked = !!state.treeShowPreview;
         document.getElementById("treeStageTitle").textContent = stageObj.label;
         document.getElementById("treeStageDesc").textContent = stageObj.desc;
-        document.getElementById("treePointCount").textContent = `${stageSet.size} / ${T.endgame.length} Punkte (+${userSet.size} abgehakt)`;
+        document.getElementById("treePointCount").textContent =
+          `${stageSet.size} / ${T.endgame.length} Punkte` + (userSet.size ? ` · ${userSet.size} abgehakt` : "");
 
         // Next notables/jewels/ascendancy in active stage not yet on Tenuun
         const nextNodes = [...stageSet]
@@ -3241,9 +3245,9 @@
           `;
         }).join("") : '<div class="muted">Wähle Stufe 1–4 oben, um die nächsten Pflicht-Notables zu sehen.</div>';
 
-        // Owned notables/ascendancy on Tenuun
+        // Owned notables/ascendancy (plus optional respec nodes) on Tenuun
         const ownedNodes = [...tenuunSet]
-          .filter(id => T.n[id] && T.n[id][2] !== "S" && T.n[id][2] !== "C" && T.n[id][2] !== "A")
+          .filter(id => T.n[id] && T.n[id][2] !== "C" && T.n[id][2] !== "A" && (T.n[id][2] !== "S" || T.respec.includes(id)))
           .sort((a, b) => T.n[a][5] - T.n[b][5] || T.n[a][3].localeCompare(T.n[b][3]));
 
         document.getElementById("treeOwnedCount").textContent = ownedNodes.length;
@@ -3647,6 +3651,11 @@
         document.getElementById("numExtraEff").value = c.extraEff;
         document.getElementById("lblExtraEff").textContent = `${c.extraEff}%`;
 
+        const sel = document.getElementById("selSpectreType");
+        if (sel && sel.value !== String(c.spectreCost)) {
+          const match = [...sel.options].find(o => o.value === String(c.spectreCost));
+          if (match) sel.value = match.value;
+        }
         document.getElementById("numSpectreCost").value = c.spectreCost;
         document.getElementById("cntSpectres").textContent = c.spectres;
         document.getElementById("cntClerics").textContent = c.clerics;
@@ -3685,7 +3694,7 @@
         if (c.ravenousSwarm) musterTypes += 1;
         if (c.ragingSpirits) musterTypes += 1;
 
-        return { beidatBonus, totalSpirit, totalEff, effSpectre, effCleric, costSpectres, costClerics, costLevel, costAuras, used, free, maxPossibleSpectres, musterTypes };
+        return { beidatBonus, totalSpirit, totalEff, effSpectre, effCleric, effLevel, costSpectres, costClerics, costLevel, costAuras, used, free, maxPossibleSpectres, musterTypes };
       }
 
       function renderCalculator() {
@@ -3706,6 +3715,8 @@
           `Effektive Kosten: ${s.effSpectre} Spirit / Spectre (Rabatt: ${s.totalEff}%)`;
         document.getElementById("lblEffClericCost").textContent =
           `Effektive Kosten: ~${s.effCleric} Spirit / Cleric`;
+        document.getElementById("lblEffLevelCost").textContent =
+          `Effektive Kosten: ~${s.effLevel} Spirit / Stück (ab Akt 3 optional 1× für Muster)`;
 
         const hintEl = document.getElementById("nextSpectreHint");
         if (s.free < 0) {
@@ -3733,7 +3744,7 @@
         });
         const items = SPECTRES.filter(sp => state.spectreFilter === "all" || sp.tier === state.spectreFilter);
         document.getElementById("spectreGrid").innerHTML = items.map(sp => `
-          <article class="spectre-card ${sp.id === "vaal_guard" || sp.id === "powered_zealot" || sp.id === "maraketh_marksman" ? "recommended" : ""}">
+          <article class="spectre-card ${sp.id === "plague_harvester" || sp.id === "vaal_guard" || sp.id === "powered_zealot" || sp.id === "maraketh_marksman" ? "recommended" : ""}">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
               <div>
                 <span class="pill ${sp.tier === "early" ? "boss" : sp.tier === "endgame" ? "auto" : "spirit"}">${sp.tag}</span>
@@ -3898,11 +3909,11 @@
       });
 
       document.getElementById("presetAct2").addEventListener("click", () => {
-        Object.assign(state.calc, { baseSpirit: 130, maxLife: 850, beidat: false, lordHorrors: false, extraEff: 0, spectres: 1, clerics: 1, levelMinions: 1, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
+        Object.assign(state.calc, { baseSpirit: 189, maxLife: 520, beidat: false, lordHorrors: false, extraEff: 0, spectreCost: 84, spectres: 1, clerics: 0, levelMinions: 1, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
         saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
       });
       document.getElementById("presetAct3").addEventListener("click", () => {
-        Object.assign(state.calc, { baseSpirit: 190, maxLife: 1100, beidat: false, lordHorrors: true, extraEff: 0, spectres: 2, clerics: 1, levelMinions: 0, ravenousSwarm: true, convalescence: true, ragingSpirits: false, blasphemy: false });
+        Object.assign(state.calc, { baseSpirit: 219, maxLife: 900, beidat: false, lordHorrors: true, extraEff: 0, spectreCost: 84, spectres: 2, clerics: 1, levelMinions: 0, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
         saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
       });
       document.getElementById("presetMaps").addEventListener("click", () => {
@@ -3958,6 +3969,11 @@
             state = {
               ...structuredClone(DEFAULT_STATE),
               ...parsed,
+              treeUserAllocated: { ...(parsed.treeUserAllocated || {}) },
+              checkedFocus: { ...(parsed.checkedFocus || {}) },
+              equippedSlots: { ...(parsed.equippedSlots || {}) },
+              checkedAscendancy: { ...DEFAULT_STATE.checkedAscendancy, ...(parsed.checkedAscendancy || {}) },
+              checkedQuests: { ...DEFAULT_STATE.checkedQuests, ...(parsed.checkedQuests || {}) },
               calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) },
               readiness: { ...DEFAULT_STATE.readiness, ...(parsed.readiness || {}) }
             };
@@ -3975,6 +3991,12 @@
       document.getElementById("btnReset").addEventListener("click", () => {
         if (confirm("Wirklich alle Häkchen, Werte und Notizen auf Standard (v1.0 Ende Akt 2) zurücksetzen?")) {
           state = structuredClone(DEFAULT_STATE);
+          treeSearchQuery = "";
+          treeSearchMatches = new Set();
+          const sEl = document.getElementById("treeSearch");
+          if (sEl) sEl.value = "";
+          const cEl = document.getElementById("treeSearchCount");
+          if (cEl) cEl.textContent = "";
           saveState();
           renderAll();
           showToast("Zurückgesetzt");
