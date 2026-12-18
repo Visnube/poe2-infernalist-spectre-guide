@@ -563,6 +563,78 @@
     .current-gear-box.warn { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.08); }
     .current-gear-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.07); }
 
+    .bis-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      border: 1px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.025);
+      box-shadow: var(--highlight);
+    }
+    .bis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .bis-kind {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border-bright);
+    }
+    .bis-kind-unique { background: rgba(175, 96, 37, 0.22); border-color: rgba(224, 141, 79, 0.45); color: #e08d4f; }
+    .bis-kind-rare { background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.4); color: #fde047; }
+    .bis-link {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--spirit);
+      text-decoration: none;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+      white-space: nowrap;
+      transition: background 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+    }
+    .bis-link:hover { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.55); }
+
+    .bis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bis-row {
+      display: grid;
+      grid-template-columns: 155px minmax(200px, 1.15fr) 92px minmax(0, 1.6fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+    }
+    .bis-row:hover { background: var(--panel-hover); border-color: var(--border-bright); }
+    .bis-row:active { transform: scale(0.992); }
+    .bis-row.selected { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28); }
+    .bis-row.is-jewel { cursor: default; }
+    .bis-row.is-jewel:active { transform: none; }
+    @media (max-width: 960px) {
+      .bis-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        align-items: start;
+      }
+      .bis-row-stats { grid-column: 1 / -1; }
+    }
+
     .slot-item-name {
       font-size: 12.5px;
       font-weight: 700;
@@ -1524,6 +1596,14 @@
           </div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12"/></svg>Best-in-Slot Ingame-Gear (T15+ Ziel-Liste)</div>
+          <span class="muted">Klicke eine Zeile, um den Slot oben im Inspector zu öffnen</span>
+        </div>
+        <div class="bis-list" id="bisShoppingList"></div>
+      </div>
     </section>
 
     <!-- TAB 2: 1:1 poe.ninja Passive Tree + Ascendancy & Quests -->
@@ -1976,6 +2056,7 @@
         {
           id: "sceptre", label: "Weapon (Mainhand)",
           current: { item: "Corruption Spell (Rattling Sceptre, 127 Spirit)", status: "warn", badge: "UPGRADE", note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!" },
+          bis: { item: "Rattling Sceptre (Omen / Rattling Base)", kind: "Rare Base", base: "Rattling Sceptre", url: "https://poe2db.tw/us/Rattling_Sceptre", keyStat: "+5 Minion Skills, 50–65% Spirit, Allies Damage & Attack/Cast Speed", why: "Gratis Skeletal Warriors für Muster & Pain Offering + maximaler Spirit- und Minion-Level-Skalierer." },
           phases: {
             p1: { name: "Rattling Sceptre", rarity: "rare", topStat: "+1–2 Minion Skills / Spirit", budget: "Rattling Sceptre (Shop/Drop) mit +1 Minion Skills", endgame: "Rattling Sceptre mit +2 Minion Skills & Spirit%", trade: "+Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
               ["+Level of all Minion Skills", "Stärkster Damage-Stat im ganzen Spiel für Minions."],
@@ -2006,6 +2087,7 @@
         {
           id: "offhand", label: "Offhand (Focus / Shield)",
           current: { item: "Sol Chant (Engraved Focus, 43 ES)", status: "ok", badge: "SOLIDE", note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res." },
+          bis: { item: "Prism Guardian", kind: "Unique", base: "Intricate Crest Shield", url: "https://poe2db.tw/us/Prism_Guardian", keyStat: "+50 Spirit, +1% Buff Res Eff. pro 100 Max Life, +10–20% All Ele Res", why: "Schlüsselschild für T15+: drückt deinen Spirit massiv nach oben für 4+ Plague Harvesters + vollen Zoo." },
           phases: {
             p1: { name: "Energy Shield Focus", rarity: "rare", topStat: "+ES & Elemental Res", budget: "Beliebiger Focus mit Energy Shield & Resistenzen", endgame: "Oaksworn (Unique) oder Rare High-ES Focus", trade: "+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
               ["Maximum Energy Shield", "Erster Puffer über deinem Leben."],
@@ -2031,6 +2113,7 @@
         {
           id: "helmet", label: "Helmet",
           current: { item: "Brood Glance (Chain Tiara, 73 ES)", status: "warn", badge: "UPGRADE", note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res." },
+          bis: { item: "Kamasan Tiara", kind: "Rare Base", base: "Lvl 75 ES-Helm (103 Base ES)", url: "https://poe2db.tw/us/Kamasan_Tiara", keyStat: "+2 Minion Skills, 350–450+ ES, Max Life, Chaos/Ele Res", why: "Stärkste reine Energy-Shield-Basis im Endgame; Kampagne davor perfekt mit Ash Crown (+1 Minion Skills)." },
           phases: {
             p1: { name: "ES / Life Helmet", rarity: "rare", topStat: "Life + Resistances", budget: "Drop-Helm mit Leben & Resi", endgame: "Ash Crown (Unique) oder +1 Minion Helmet", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Basis-Überleben in Akt 1–2."],
@@ -2047,7 +2130,7 @@
               ["High Energy Shield + Max Life", "Synergiert mit Beidat's Will & Convalescence."],
               ["Elemental / Chaos Res", "Hält Resistenzen auf 75%."]
             ]},
-            p4: { name: "Endgame Crown / Tiara", rarity: "rare", topStat: "+2 Minion Skills & 400+ ES", budget: "+2 Minion Skills + 280 ES", endgame: "+2 Minion Skills, 400+ ES, Max Life, Chaos Res", trade: "+2 to Level of all Minion Skills\n+# to Maximum Energy Shield\n+# to Chaos Resistance", stats: [
+            p4: { name: "Kamasan Tiara", rarity: "rare", topStat: "+2 Minion Skills & 400+ ES", budget: "+2 Minion Skills + 280 ES", endgame: "+2 Minion Skills, 400+ ES, Max Life, Chaos Res", trade: "+2 to Level of all Minion Skills\n+# to Maximum Energy Shield\n+# to Chaos Resistance", stats: [
               ["+2 Minion Skills", "Unverzichtbar."],
               ["400+ Energy Shield", "Essentiell für den 1.0 High-ES Endgame-Pool."],
               ["Chaos Resistance & Life", "Keine Schwachstellen gegen Chaos-Schaden."]
@@ -2057,6 +2140,7 @@
         {
           id: "body", label: "Body Armour",
           current: { item: "Vortex Suit (Mail Vestments, +32 Spirit)", status: "ok", badge: "SOLIDE", note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest." },
+          bis: { item: "Vile Robe", kind: "Rare Base", base: "Lvl 65 ES-Rüstung (171 Base ES)", url: "https://poe2db.tw/us/Vile_Robe", keyStat: "+55–61 Spirit, 700–900+ ES, Max Life, Chaos/Ele Res", why: "Beste Pure-ES-Basis für hohe T15-Pools (ersetzt später das Kampagnen-Unique Enfolding Dawn)." },
           phases: {
             p1: { name: "Enfolding Dawn / ES Chest", rarity: "unique", topStat: "+100 Spirit (Enfolding Dawn)", budget: "Rare Chest mit Life + ES + Res", endgame: "Enfolding Dawn (Unique) für riesigen frühen Spirit-Boost", trade: "Enfolding Dawn\n(oder Rare Body Armour: Life + Energy Shield + Resistances)", stats: [
               ["+100 Spirit (Enfolding Dawn)", "Falls verfügbar, verdoppelt es fast deine Armee in der Kampagne!"],
@@ -2072,7 +2156,7 @@
               ["500+ Energy Shield", "Hauptquelle für dein EHP zusammen mit ES Recharge / Convalescence."],
               ["Max Life + Resistances", "Erhöht Life für Beidat's Will gleich mit!"]
             ]},
-            p4: { name: "Endgame Vaal/ES Vestment", rarity: "rare", topStat: "+60 Spirit & 800+ ES", budget: "+50 Spirit & 550 ES", endgame: "+60+ Spirit, 800+ ES, Max Life, Chaos & Ele Res", trade: "+# to Spirit\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+            p4: { name: "Vile Robe", rarity: "rare", topStat: "+60 Spirit & 800+ ES", budget: "+50 Spirit & 550 ES", endgame: "+60+ Spirit, 800+ ES, Max Life, Chaos & Ele Res", trade: "+# to Spirit\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
               ["60+ Spirit", "Maximale Spirit-Roll auf Body Armour."],
               ["800+ Energy Shield", "Bringt dich Richtung 8k–10k ES für Arbiter & T15+."],
               ["Max Life & Chaos Res", "Maximiert Beidat's Will und schützt vor Chaos-Schaden."]
@@ -2082,6 +2166,7 @@
         {
           id: "amulet", label: "Amulet",
           current: { item: "Blood Collar (Jade Amulet)", status: "warn", badge: "UPGRADE", note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!" },
+          bis: { item: "Solar Amulet", kind: "Rare Base", base: "Implicit +(10–15) Spirit", url: "https://poe2db.tw/us/Solar_Amulet", keyStat: "+3 Minion Skills, +50–56 Explicit Spirit, %ES, Max Life + Anoint", why: "Unersetzlich durch das feste Spirit-Implicit und bis zu +3 Minion Skill Levels." },
           phases: {
             p1: { name: "Solar Amulet", rarity: "magic", topStat: "+Spirit Implicit & Life", budget: "Solar Amulet (gibt von Natur aus Spirit!)", endgame: "Solar Amulet mit +Spirit & +Minion Skills", trade: "Solar Amulet\n+# to Spirit\n+# to Maximum Life", stats: [
               ["Solar Amulet Base", "Hat automatisch +10 bis +15 Spirit als Implicit!"],
@@ -2097,7 +2182,7 @@
               ["+2 to Level of all Minion Skills", "Enormer Schadensmultiplikator."],
               ["Instill / Anoint", "Spare dir Skillpunkte durch einen verzauberten Notable auf dem Amulett!"]
             ]},
-            p4: { name: "BiS Solar Amulet", rarity: "rare", topStat: "+60+ Spirit & +3 Minion Skills", budget: "+50 Spirit & +2 Minion Skills", endgame: "Solar Amulet mit +3 Minion Skills, +60 Spirit, %ES & Max Life", trade: "Solar Amulet\n+# to Spirit\n+3 to Level of all Minion Skills\n#% increased Maximum Energy Shield", stats: [
+            p4: { name: "Solar Amulet", rarity: "rare", topStat: "+60+ Spirit & +3 Minion Skills", budget: "+50 Spirit & +2 Minion Skills", endgame: "Solar Amulet mit +3 Minion Skills, +60 Spirit, %ES & Max Life", trade: "Solar Amulet\n+# to Spirit\n+3 to Level of all Minion Skills\n#% increased Maximum Energy Shield", stats: [
               ["+3 to Level of all Minion Skills", "Höchster möglicher Roll."],
               ["+60+ Total Spirit", "Schaltet extra Spectre frei."],
               ["% increased ES & Max Life", "Perfekt für 1.0 High-ES Infernalist."]
@@ -2107,6 +2192,7 @@
         {
           id: "gloves", label: "Gloves",
           current: { item: "Rift Clutches (Jewelled Gloves, 35 ES)", status: "warn", badge: "UPGRADE", note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!" },
+          bis: { item: "Sirenscale Gloves", kind: "Rare Base", base: "Lvl 80 ES-Handschuhe (54 Base ES)", url: "https://poe2db.tw/us/Sirenscale_Gloves", keyStat: "200+ ES, Max Life, Chaos + Ele Res, fehlende Str/Dex", why: "Höchste reine ES-Handschuh-Basis in PoE 2 (Midgame davor: Embellished Gloves)." },
           phases: {
             p1: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + 2x Res", budget: "Handschuhe mit Leben & Resistenzen", endgame: "ES Gloves mit Life + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Überleben."],
@@ -2121,7 +2207,7 @@
               ["Energy Shield & Life", "Beide Pools pushen."],
               ["Resistances & Attributes", "Löst Dex/Str-Anforderungen von Support-Gems."]
             ]},
-            p4: { name: "Endgame ES Gloves", rarity: "rare", topStat: "200+ ES, Life & Chaos Res", budget: "140+ ES + Res", endgame: "200+ ES, Max Life, Chaos Res + Dual Ele Res", trade: "+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+            p4: { name: "Sirenscale Gloves", rarity: "rare", topStat: "200+ ES, Life & Chaos Res", budget: "140+ ES + Res", endgame: "Sirenscale Gloves: 200+ ES, Max Life, Chaos Res + Dual Ele Res", trade: "+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
               ["Maximum Energy Shield", "Stark mit ES Recharge Scaling."],
               ["Chaos + Elemental Res", "Macht Gear-Balancing kinderleicht."]
             ]}
@@ -2130,6 +2216,7 @@
         {
           id: "ring1", label: "Ring 1",
           current: { item: "Gale Nail (Amethyst Ring)", status: "crit", badge: "TAUSCHEN", note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!" },
+          bis: { item: "Ventor's Gamble", kind: "Unique", base: "Gold Ring", url: "https://poe2db.tw/us/Ventors_Gamble", keyStat: "Bis +20 Spirit auf einem Ring + Max Life + Ele Res", why: "Einziger Endgame-Ring mit +Spirit (Alternative ohne Budget: Rare Amethyst Ring)." },
           phases: {
             p1: { name: "Resi / Life Ring", rarity: "rare", topStat: "Lightning/Fire Res + Life", budget: "Topaz / Ruby Ring mit Life", endgame: "Amethyst / Prismatic Ring mit Life & Dual Res", trade: "+# to Maximum Life\n#% to Lightning Resistance", stats: [
               ["Elemental Resistances", "In Akt 2 unbedingt Lightning Res stacken!"],
@@ -2153,6 +2240,7 @@
         {
           id: "ring2", label: "Ring 2",
           current: { item: "Dusk Spiral (Ruby Ring)", status: "ok", badge: "SOLIDE", note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!" },
+          bis: { item: "Amethyst Ring", kind: "Rare Base", base: "Implicit Chaos Resistance", url: "https://poe2db.tw/us/Amethyst_Ring", keyStat: "Max Life, High ES, Chaos Res + Dual Ele Res", why: "Sichert 50–75% Chaos-Res für Beidat-Setups in T15+ (Alternative: 2. Ventor's Gamble)." },
           phases: {
             p1: { name: "Resi / Mana Ring", rarity: "rare", topStat: "Fire/Cold Res + Life", budget: "Ring mit Resistenzen + Life", endgame: "Dual Res + Life", trade: "+# to Maximum Life\n#% to Fire Resistance", stats: [
               ["Resistances + Life", "Ausgleich zu Ring 1."],
@@ -2175,6 +2263,7 @@
         {
           id: "belt", label: "Belt",
           current: { item: "Beryl Linen Belt of the Newt (iLvl 5!!)", status: "crit", badge: "TAUSCHEN", note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!" },
+          bis: { item: "Darkness Enthroned", kind: "Unique", base: "Fine Belt", url: "https://poe2db.tw/us/Darkness_Enthroned", keyStat: "Verstärkt 2 gesockelte Minion/ES-Juwelen massiv", why: "Beste Endgame-Skalierung für Minion Damage, Spirit Efficiency & ES (Alternative: Ingenuity)." },
           phases: {
             p1: { name: "Life / Charm Belt", rarity: "rare", topStat: "Max Life + 2 Res", budget: "Belt mit Maximum Life + Resistenzen", endgame: "2-Charm-Slot Belt mit Life & Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Gürtel liefert viel flaches Leben."],
@@ -2198,6 +2287,7 @@
         {
           id: "boots", label: "Boots",
           current: { item: "Vortex Trail (Threaded Shoes, 0% MS!)", status: "crit", badge: "TAUSCHEN", note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen." },
+          bis: { item: "Bones of Ullr", kind: "Unique", base: "Lattice Sandals", url: "https://poe2db.tw/us/Bones_of_Ullr", keyStat: "20–30% Undead Minion Reservation Efficiency", why: "Bringt oft einen extra Spectre — später ab genug Spirit auch tauschebar gegen Sandsworn Sandals (35% MS + High ES)." },
           phases: {
             p1: { name: "Movement Speed Boots", rarity: "magic", topStat: "15–20% Move Speed + Res", budget: "Hauptsache Movement Speed! (Hands-Free = Laufen)", endgame: "20% Movement Speed + Life + Res", trade: "#% increased Movement Speed\n+# to Maximum Life", stats: [
               ["Movement Speed", "Dein einziger 'aktiver Skill' ist Laufen — je schneller, desto besser!"],
@@ -2211,7 +2301,7 @@
               ["Bones of Ullr", "Bringt dich in Akt 5–6 / Early Maps oft auf einen ganzen extra Spectre!"],
               ["30% Movement Speed ES-Boots", "Die Alternative für maximal flüssigen Walking-Simulator + viel ES."]
             ]},
-            p4: { name: "35% MS ES Boots / Bones of Ullr", rarity: "rare", topStat: "35% Move Speed & 220+ ES", budget: "Bones of Ullr oder 30% MS Boots", endgame: "35% Movement Speed, 220+ ES, Max Life, Chaos Res", trade: "35% increased Movement Speed\n+# to Maximum Energy Shield\n+# to Maximum Life\n#% to Chaos Resistance", stats: [
+            p4: { name: "Bones of Ullr / Sandsworn Sandals", rarity: "unique", topStat: "Minion Reservation oder 35% MS + ES", budget: "Bones of Ullr oder 30% MS Boots", endgame: "Bones of Ullr (extra Spectre) oder Sandsworn Sandals (35% MS, 220+ ES, Chaos Res)", trade: "Bones of Ullr\n(oder Sandsworn Sandals: 35% increased Movement Speed + Maximum Energy Shield + Chaos Resistance)", stats: [
               ["35% Movement Speed", "Mit Endgame-Spirit auf Zepter/Amulett/Chest kannst du ultraschnell laufen!"],
               ["220+ Energy Shield & Life", "Stark für den High-ES Pool in 1.0."]
             ]}
@@ -2220,6 +2310,7 @@
         {
           id: "flasks", label: "Flasks & Charms",
           current: { item: "Grand Life/Mana Flask + Ruby Charm", status: "warn", badge: "UPGRADE", note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!" },
+          bis: { item: "Ultimate Life Flask + Thawing & Stone Charm", kind: "Rare Base", base: "Flask + 2 Charms", url: "https://poe2db.tw/us/Thawing_Charm", keyStat: "Instant Life Recovery, Freeze-Immun (Thawing Charm) + Stun-Immun (Stone Charm)", why: "Verhindert Steckenbleiben in T15+ durch Freeze/Stun (kombiniert Thawing Charm, Stone Charm & Ultimate Life Flask)." },
           phases: {
             p1: { name: "Life Flask + Thawing Charm", rarity: "magic", topStat: "Instant/Recovery + Freeze Schutz", budget: "Aktuelle Life Flask + Freeze Charm", endgame: "Instant Recovery Life Flask + Thawing Charm", trade: "Thawing Charm\nLife Flask", stats: [
               ["Life Flask", "Mit 'Recover immediately' oder hoher Recovery."],
@@ -2237,6 +2328,27 @@
               ["100% CC-Immunität über Charms", "Essentiell für ein echtes Hands-Free-Gefühl in T15+."]
             ]}
           }
+        }
+      ];
+
+      const BIS_JEWELS = [
+        {
+          label: "Tree Jewel #1 (#28544)",
+          item: "Prism of Belief",
+          kind: "Unique",
+          base: "Diamond",
+          url: "https://poe2db.tw/us/Prism_of_Belief",
+          keyStat: "+1 bis +3 to Level of Bind Spectre / Minion Skill",
+          why: "Stärkstes Damage-Juwel im ganzen Build — direkt +Levels auf deine Spectres."
+        },
+        {
+          label: "Tree Jewel #2 (#7960)",
+          item: "Pale Sovereign's Demand / Rare Sapphire",
+          kind: "Rare Base",
+          base: "Jewel Socket #2",
+          url: "",
+          keyStat: "% Maximum ES + Minion Damage + Minion Attack/Cast Speed",
+          why: "Kombiniert den großen T15-Energy-Shield-Pool mit konstantem Minion-DPS."
         }
       ];
 
@@ -2587,6 +2699,7 @@
         renderTabs();
         renderPaperdoll();
         renderSlotInspector();
+        renderBisList();
         renderGems();
         renderPassiveTree();
         renderAscendancy();
@@ -2728,9 +2841,69 @@
             saveState();
             renderPaperdoll();
             renderSlotInspector();
+            renderBisList();
             if (window.innerWidth <= 900) {
               document.getElementById("slotInspector")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
             }
+          });
+        });
+      }
+
+      function renderBisList() {
+        const container = document.getElementById("bisShoppingList");
+        if (!container) return;
+        const rows = GEAR_SLOTS.map(slot => {
+          const b = slot.bis;
+          const isSel = state.selectedSlot === slot.id;
+          const isEqP4 = !!state.equippedSlots[`p4_${slot.id}`];
+          const kindCls = b.kind === "Unique" ? "bis-kind-unique" : "bis-kind-rare";
+          return `
+            <div class="bis-row ${isSel ? "selected" : ""}" data-bis-slot="${slot.id}">
+              <div>
+                <div class="slot-label">${slot.label}</div>
+                ${isEqP4 ? '<span class="slot-check-badge">✓ T15+ OK</span>' : ""}
+              </div>
+              <div>
+                <strong style="font-size:13px; color:${b.kind === "Unique" ? "#e08d4f" : "#fde047"};">${b.item}</strong>
+                <div class="muted" style="font-size:11px;">${b.base}</div>
+              </div>
+              <div><span class="bis-kind ${kindCls}">${b.kind}</span></div>
+              <div class="bis-row-stats" style="font-size:12px; color:var(--text-dim);">${b.keyStat}</div>
+              <div>
+                ${b.url ? `<a class="bis-link" href="${b.url}" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a>` : ""}
+              </div>
+            </div>
+          `;
+        });
+        const jewelRows = BIS_JEWELS.map(j => {
+          const kindCls = j.kind === "Unique" ? "bis-kind-unique" : "bis-kind-rare";
+          return `
+            <div class="bis-row is-jewel">
+              <div><div class="slot-label">${j.label}</div></div>
+              <div>
+                <strong style="font-size:13px; color:${j.kind === "Unique" ? "#e08d4f" : "#fde047"};">${j.item}</strong>
+                <div class="muted" style="font-size:11px;">${j.base}</div>
+              </div>
+              <div><span class="bis-kind ${kindCls}">${j.kind}</span></div>
+              <div class="bis-row-stats" style="font-size:12px; color:var(--text-dim);">${j.keyStat}</div>
+              <div>
+                ${j.url ? `<a class="bis-link" href="${j.url}" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a>` : ""}
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = rows.concat(jewelRows).join("");
+        container.querySelectorAll(".bis-link").forEach(a => {
+          a.addEventListener("click", ev => ev.stopPropagation());
+        });
+        container.querySelectorAll(".bis-row[data-bis-slot]").forEach(row => {
+          row.addEventListener("click", () => {
+            state.selectedSlot = row.dataset.bisSlot;
+            saveState();
+            renderPaperdoll();
+            renderSlotInspector();
+            renderBisList();
+            document.getElementById("slotInspector")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
           });
         });
       }
@@ -2781,6 +2954,19 @@
             </div>
           ` : ""}
 
+          ${slot.bis ? `
+            <div class="bis-box">
+              <div class="bis-head">
+                <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                  <strong>Best-in-Slot Ingame-Item (T15+): <span style="color:${slot.bis.kind === "Unique" ? "#e08d4f" : "#fde047"};">${slot.bis.item}</span></strong>
+                  <span class="bis-kind ${slot.bis.kind === "Unique" ? "bis-kind-unique" : "bis-kind-rare"}">${slot.bis.kind} · ${slot.bis.base}</span>
+                </div>
+                ${slot.bis.url ? `<a class="bis-link" href="${slot.bis.url}" target="_blank" rel="noopener noreferrer">PoE2DB ↗</a>` : ""}
+              </div>
+              <div class="muted">${slot.bis.why}</div>
+            </div>
+          ` : ""}
+
           <strong style="font-size:12px; color:var(--text-dim);">Must-Have Stat-Priorität:</strong>
           <ul class="stat-rank-list">
             ${info.stats.map((st, idx) => `
@@ -2804,6 +2990,7 @@
           state.equippedSlots[eqKey] = e.target.checked;
           saveState();
           renderPaperdoll();
+          renderBisList();
         });
       }
 
