@@ -480,6 +480,13 @@
       gap: 8px;
     }
 
+    .ico { width: 15px; height: 15px; flex-shrink: 0; opacity: 0.82; color: var(--text-dim); }
+    .card-title .ico { color: var(--amber); opacity: 0.9; }
+    .btn .ico { width: 13px; height: 13px; color: currentColor; opacity: 0.85; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .status-dot.auto { background: var(--auto); }
+    .status-dot.boss { background: var(--amber); }
+
     .muted { color: var(--text-dim); font-size: 12px; }
 
     /* Paperdoll (poe.ninja style) */
@@ -1482,7 +1489,7 @@
         <!-- Left: Gear Paperdoll -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🛡️ Gear Paperdoll <span class="muted" id="gearPhaseTag"></span></div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Gear Paperdoll <span class="muted" id="gearPhaseTag"></span></div>
             <span class="muted">Klicke einen Slot für Stats &amp; Trade-Suche</span>
           </div>
 
@@ -1494,12 +1501,12 @@
         <!-- Right: Skill & Support Gems -->
         <div class="card">
           <div class="card-header">
-            <div class="card-title">💎 Skills &amp; Support-Gems (v1.0) <span class="muted" id="gemPhaseTag"></span></div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><path d="M2 9h20"/></svg>Skills &amp; Support-Gems (v1.0) <span class="muted" id="gemPhaseTag"></span></div>
             <span class="muted">Klicke auf einen Gem für Details</span>
           </div>
 
           <div id="tenuunSkillCheck" class="callout info" style="margin-top:0; margin-bottom:10px;">
-            <strong>🔎 Tenuun Skill-Check (abgeglichen mit Lvl-97 Hands-Free Meta):</strong>
+            <strong>Tenuun Skill-Check (abgeglichen mit Lvl-97 Hands-Free Meta):</strong>
             <ul style="margin-left:18px; margin-top:4px; font-size:12px;">
               <li><strong>Schon S-Tier:</strong> <code>Spectre: Plague Harvester</code> (Endgame-Wespe — unbedingt behalten!), <code>Pain Offering</code> (<code>Danse Macabre</code> + <code>Prolonged Duration I</code>), <code>Skeletal Warrior</code> &amp; <code>Ravenous Swarm</code>.</li>
               <li><strong>Hands-Free Mega-Combo:</strong> <code>Detonate Dead</code> <strong>NICHT</strong> rauswerfen, sondern <strong>IN <code>Demon Magus</code> sockeln</strong> (<code>+ Rapid Casting II + Magnified Area II</code>) → er sprengt Leichen vollautomatisch! <em>(Wichtig: Gesockelte Magus-Gems manuell nachleveln!)</em></li>
@@ -1525,16 +1532,16 @@
             <input type="text" class="text-input" id="treeSearch" placeholder="Suche Node / Stat (z. B. Lord of Horrors, Spirit, ES)..." />
             <span class="tree-search-count" id="treeSearchCount"></span>
           </div>
-          <button class="btn sm primary" id="btnTreeFitBuild" title="Auf deinen aktuellen + nächsten Build-Pfad zoomen">🧙 Mein Build</button>
-          <button class="btn sm" id="btnTreeInfernalist" title="Zum Infernalist Ascendancy-Rad springen">🔥 Infernalist</button>
-          <button class="btn sm" id="btnTreeFitAll" title="Kompletten PoE 2 v1.0 Baum anzeigen">🌍 Ganzer Baum</button>
+          <button class="btn sm primary" id="btnTreeFitBuild" title="Auf deinen aktuellen + nächsten Build-Pfad zoomen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Mein Build</button>
+          <button class="btn sm" id="btnTreeInfernalist" title="Zum Infernalist Ascendancy-Rad springen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 3 2 5 6 5 10a9 9 0 1 1-18 0c0-4 3-7 5-9 0 3 1 5 4 7z"/></svg>Infernalist</button>
+          <button class="btn sm" id="btnTreeFitAll" title="Kompletten PoE 2 v1.0 Baum anzeigen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Ganzer Baum</button>
           <label class="btn sm" style="cursor:pointer;" title="Zukünftigen Level-97-Endgame-Pfad als Vorschau einblenden">
             <input type="checkbox" id="chkTreePreview" style="accent-color:#2dd4bf;" />
             Endgame-Vorschau
           </label>
           <button class="btn sm" id="btnTreeZoomIn" title="Hineinzoomen">+</button>
           <button class="btn sm" id="btnTreeZoomOut" title="Herauszoomen">-</button>
-          <button class="btn sm" id="btnTreeFullscreen" title="Vollbild umschalten">⛶ Vollbild</button>
+          <button class="btn sm" id="btnTreeFullscreen" title="Vollbild umschalten"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Vollbild</button>
         </div>
       </div>
 
@@ -1563,7 +1570,7 @@
 
           <div>
             <div class="sidebar-section-title">
-              <span>👉 Als Nächstes skillen (Klick = Hinzoomen)</span>
+              <span>Als Nächstes skillen (Klick = Hinzoomen)</span>
               <span class="muted" id="treeNextCount">0</span>
             </div>
             <div class="node-jump-list" id="treeNextList"></div>
@@ -1579,7 +1586,7 @@
 
           <div>
             <div class="sidebar-section-title">
-              <span>📊 Summierte Baum-Stats (Stufe)</span>
+              <span>Summierte Baum-Stats (Stufe)</span>
             </div>
             <div class="stat-sum-list" id="treeAggStats"></div>
           </div>
@@ -1587,14 +1594,14 @@
       </div>
 
       <div class="callout info" style="margin-top:0; margin-bottom:14px;">
-        <strong>🔎 Exakter PoB2-Abgleich (Tenuun Lvl 33 vs. Lvl-97-Endgame):</strong>
+        <strong>Exakter PoB2-Abgleich (Tenuun Lvl 33 vs. Lvl-97-Endgame):</strong>
         <strong>43 von Tenuun's 44 Nodes</strong> stimmen bereits <strong>1:1</strong> mit dem Level-97-Infernalist-Endgame-Baum (<code>EZMT_Ishaellis</code>) überein!
         Nur <strong>1 einziger Node</strong> (<code>Spell and Minion Damage</code> #41130, rot markiert) wird später optional umgeskillt — und dein nächster Notable <strong><code>Emboldening Lead</code></strong> ist buchstäblich nur <strong>1 Punkt</strong> entfernt!
         <br />• <strong>Endgame-Juwelen für die 2 Jewel Sockets (#28544 &amp; #7960):</strong> <code>Prism of Belief</code> (+Minion Skill Level) &amp; <code>Pale Sovereign's Demand</code>.
       </div>
 
       <div class="callout warn" style="margin-top:0; margin-bottom:16px;">
-        <strong>⚠️ Wichtig für <code>Lord of Horrors</code> (12% Minion Reservation Efficiency):</strong>
+        <strong>Wichtig für <code>Lord of Horrors</code> (12% Minion Reservation Efficiency):</strong>
         In PoE 2 aktualisiert das Skill-Menü die Spirit-Kosten oft erst nach einem Refresh!
         Nachdem du <strong>Lord of Horrors</strong> geskillt hast: Gehe ins Skills-Menü, stelle deine Minion-Anzahl kurz auf <strong>0</strong> und füge sie dann wieder <strong>+1</strong> hinzu — erst dann greift der Rabatt!
       </div>
@@ -1602,7 +1609,7 @@
       <div class="two-col">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔥 Infernalist Ascendancy v1.0 (1.–4. Trial)</div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 3 2 5 6 5 10a9 9 0 1 1-18 0c0-4 3-7 5-9 0 3 1 5 4 7z"/></svg>Infernalist Ascendancy v1.0 (1.–4. Trial)</div>
             <span class="muted" id="ascProgressLabel">0 / 4 erledigt</span>
           </div>
           <div class="checklist" id="ascChecklist"></div>
@@ -1610,7 +1617,7 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📜 6-Akte Kampagnen-Pflichtquests (100 Base Spirit)</div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>6-Akte Kampagnen-Pflichtquests (100 Base Spirit)</div>
             <span class="muted" id="questProgressLabel">0 / 8 erledigt</span>
           </div>
           <div class="checklist" id="questChecklist"></div>
@@ -1623,7 +1630,7 @@
       <div class="calc-grid">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">💠 Dein Spirit &amp; Boni (v1.0)</div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 19 9 12 22 5 9 12 2"/><path d="M5 9h14"/></svg>Dein Spirit &amp; Boni (v1.0)</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn sm" id="presetAct2">Akt 2 (~130 Spirit)</button>
               <button class="btn sm" id="presetAct3">Akt 3 (~190 Spirit)</button>
@@ -1686,10 +1693,11 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">
-              👻 Armee-Zusammenstellung
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Armee-Zusammenstellung
               <span class="pill auto" id="musterCountPill">Muster-Typen aktiv: 0</span>
             </div>
-            <button class="btn primary sm" id="btnAutoFillSpectres">✨ Max Spectres auffüllen</button>
+            <button class="btn primary sm" id="btnAutoFillSpectres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Max Spectres auffüllen</button>
           </div>
 
           <div class="kpi-grid">
@@ -1819,7 +1827,7 @@
     <!-- TAB 4: Spectre DB -->
     <section class="tab-panel" id="tab-spectres">
       <div class="callout info" style="margin-top:0; margin-bottom:14px;">
-        <strong>🎯 So funktioniert <code>Bind Spectre</code> in PoE 2 v1.0:</strong>
+        <strong>So funktioniert <code>Bind Spectre</code> in PoE 2 v1.0:</strong>
         <ul style="margin-left:18px; margin-top:4px;">
           <li><strong>v1.0 Spirit-Reduktion:</strong> Monster mit weniger Leben/Basis-Schaden kosten jetzt bis zu <strong>35% weniger Spirit</strong>!</li>
           <li><strong>Leiche binden &amp; Gem-Lock:</strong> Töte das Wunsch-Monster (nicht sprengen/shattern) und wirke <code>Bind Spectre</code> — der Gem verwandelt sich dauerhaft in ein Reviving Minion dieses Monsters.</li>
@@ -1843,7 +1851,7 @@
       <div class="two-col">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🛡️ Defensive &amp; Resistenzen-Check <span class="muted" id="readinessPhaseTag"></span></div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Defensive &amp; Resistenzen-Check <span class="muted" id="readinessPhaseTag"></span></div>
             <span class="muted">Vergleicht deine Werte mit dem aktuellen v1.0 Phasen-Ziel</span>
           </div>
 
@@ -1879,12 +1887,12 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📝 Persönlicher Build-Notizblock</div>
+            <div class="card-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Persönlicher Build-Notizblock</div>
             <span class="muted">Speichert automatisch im Browser</span>
           </div>
           <textarea class="notes-area" id="userNotes" placeholder="Hier kannst du Trade-Links, aktuelle Upgrades, gewünschte Spirit-Ziele oder Boss-Notizen festhalten..."></textarea>
           <div class="callout info">
-            <strong>💡 Tipp für den 2. Monitor:</strong> Du kannst diese HTML-Datei jederzeit als Lesezeichen speichern. Alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
+            <strong>Tipp für den 2. Monitor:</strong> Du kannst diese HTML-Datei jederzeit als Lesezeichen speichern. Alle Häkchen, Spirit-Werte und Notizen bleiben lokal in deinem Browser erhalten.
           </div>
         </div>
       </div>
@@ -1922,16 +1930,16 @@
         },
         {
           id: "p2",
-          step: "Phase 2 • Dein Stand ⭐",
+          step: "Phase 2 · Dein Stand",
           name: "Ende Akt 2 → Akt 3",
           lvl: "Level 28–45",
           focus: [
-            { id: "p2_f1", col: "gear", text: "🚨 Belt (iLvl 5!) & Gale Nail Ring sofort tauschen gegen Max Life + Lightning/Cold Res (-60% / -25% fixen!)." },
-            { id: "p2_f2", col: "gear", text: "👟 'Vortex Trail' Boots (0% MS!) gegen 15–25% Movement Speed + Res tauschen & Topaz Charm in 2. Slot legen." },
+            { id: "p2_f1", col: "gear", text: "Belt (iLvl 5!) & Gale Nail Ring sofort tauschen gegen Max Life + Lightning/Cold Res (-60% / -25% fixen!)." },
+            { id: "p2_f2", col: "gear", text: "'Vortex Trail' Boots (0% MS!) gegen 15–25% Movement Speed + Res tauschen & Topaz Charm in 2. Slot legen." },
             { id: "p2_f3", col: "tree", text: "Akt 2 Quest 'Sisters of Garukhan' (+10% Light Res) nachholen; im Tree zuerst 'Emboldening Lead' (1 Punkt!) → 'Profane Commander' → 'Relentless Fallen' → 'Lord of Horrors'." },
             { id: "p2_f4", col: "tree", text: "Akt 3 (Azak Bog): Ignagduk (+30 Spirit = 219 Spirit!) & 2. Ascendancy Trial → 'Altered Flesh'." },
-            { id: "p2_f5", col: "gems", text: "👻 'Plague Harvester' BEHALTEN (S-Tier!) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
-            { id: "p2_f6", col: "gems", text: "🔥 'Detonate Dead' IN den 'Demon Magus' sockeln (+ Rapid Casting II + Magnified Area II) → sprengt Leichen vollautomatisch!" }
+            { id: "p2_f5", col: "gems", text: "'Plague Harvester' BEHALTEN (S-Tier!) + 'Feeding Frenzy II' & 'Rage' verlinken (oder für mehr Masse kurz 55-Spirit Vaal Guard testen)." },
+            { id: "p2_f6", col: "gems", text: "'Detonate Dead' IN den 'Demon Magus' sockeln (+ Rapid Casting II + Magnified Area II) → sprengt Leichen vollautomatisch!" }
           ],
           targets: { res: 50, chaos: 0, life: 800, es: 450, spirit: 160 }
         },
@@ -1964,7 +1972,7 @@
       const GEAR_SLOTS = [
         {
           id: "sceptre", label: "Weapon (Mainhand)",
-          current: { item: "Corruption Spell (Rattling Sceptre, 127 Spirit)", status: "warn", badge: "⚠️ UPGRADE", note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!" },
+          current: { item: "Corruption Spell (Rattling Sceptre, 127 Spirit)", status: "warn", badge: "UPGRADE", note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!" },
           phases: {
             p1: { name: "Rattling Sceptre", rarity: "rare", topStat: "+1–2 Minion Skills / Spirit", budget: "Rattling Sceptre (Shop/Drop) mit +1 Minion Skills", endgame: "Rattling Sceptre mit +2 Minion Skills & Spirit%", trade: "+Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
               ["+Level of all Minion Skills", "Stärkster Damage-Stat im ganzen Spiel für Minions."],
@@ -1994,7 +2002,7 @@
         },
         {
           id: "offhand", label: "Offhand (Focus / Shield)",
-          current: { item: "Sol Chant (Engraved Focus, 43 ES)", status: "ok", badge: "✓ SOLIDE", note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res." },
+          current: { item: "Sol Chant (Engraved Focus, 43 ES)", status: "ok", badge: "SOLIDE", note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res." },
           phases: {
             p1: { name: "Energy Shield Focus", rarity: "rare", topStat: "+ES & Elemental Res", budget: "Beliebiger Focus mit Energy Shield & Resistenzen", endgame: "Oaksworn (Unique) oder Rare High-ES Focus", trade: "+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
               ["Maximum Energy Shield", "Erster Puffer über deinem Leben."],
@@ -2019,7 +2027,7 @@
         },
         {
           id: "helmet", label: "Helmet",
-          current: { item: "Brood Glance (Chain Tiara, 73 ES)", status: "warn", badge: "⚠️ UPGRADE", note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res." },
+          current: { item: "Brood Glance (Chain Tiara, 73 ES)", status: "warn", badge: "UPGRADE", note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res." },
           phases: {
             p1: { name: "ES / Life Helmet", rarity: "rare", topStat: "Life + Resistances", budget: "Drop-Helm mit Leben & Resi", endgame: "Ash Crown (Unique) oder +1 Minion Helmet", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Basis-Überleben in Akt 1–2."],
@@ -2045,7 +2053,7 @@
         },
         {
           id: "body", label: "Body Armour",
-          current: { item: "Vortex Suit (Mail Vestments, +32 Spirit)", status: "ok", badge: "✓ SOLIDE", note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest." },
+          current: { item: "Vortex Suit (Mail Vestments, +32 Spirit)", status: "ok", badge: "SOLIDE", note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest." },
           phases: {
             p1: { name: "Enfolding Dawn / ES Chest", rarity: "unique", topStat: "+100 Spirit (Enfolding Dawn)", budget: "Rare Chest mit Life + ES + Res", endgame: "Enfolding Dawn (Unique) für riesigen frühen Spirit-Boost", trade: "Enfolding Dawn\n(oder Rare Body Armour: Life + Energy Shield + Resistances)", stats: [
               ["+100 Spirit (Enfolding Dawn)", "Falls verfügbar, verdoppelt es fast deine Armee in der Kampagne!"],
@@ -2070,7 +2078,7 @@
         },
         {
           id: "amulet", label: "Amulet",
-          current: { item: "Blood Collar (Jade Amulet)", status: "warn", badge: "⚠️ UPGRADE", note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!" },
+          current: { item: "Blood Collar (Jade Amulet)", status: "warn", badge: "UPGRADE", note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!" },
           phases: {
             p1: { name: "Solar Amulet", rarity: "magic", topStat: "+Spirit Implicit & Life", budget: "Solar Amulet (gibt von Natur aus Spirit!)", endgame: "Solar Amulet mit +Spirit & +Minion Skills", trade: "Solar Amulet\n+# to Spirit\n+# to Maximum Life", stats: [
               ["Solar Amulet Base", "Hat automatisch +10 bis +15 Spirit als Implicit!"],
@@ -2095,7 +2103,7 @@
         },
         {
           id: "gloves", label: "Gloves",
-          current: { item: "Rift Clutches (Jewelled Gloves, 35 ES)", status: "warn", badge: "⚠️ UPGRADE", note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!" },
+          current: { item: "Rift Clutches (Jewelled Gloves, 35 ES)", status: "warn", badge: "UPGRADE", note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!" },
           phases: {
             p1: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + 2x Res", budget: "Handschuhe mit Leben & Resistenzen", endgame: "ES Gloves mit Life + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Überleben."],
@@ -2118,7 +2126,7 @@
         },
         {
           id: "ring1", label: "Ring 1",
-          current: { item: "Gale Nail (Amethyst Ring)", status: "crit", badge: "🚨 TAUSCHEN", note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!" },
+          current: { item: "Gale Nail (Amethyst Ring)", status: "crit", badge: "TAUSCHEN", note: "8% Fire Damage & 14% Cold Damage zählen nur für DICH, nicht für Minions! Sofort gegen einen Topaz Ring (Lightning Res + Max Life) tauschen!" },
           phases: {
             p1: { name: "Resi / Life Ring", rarity: "rare", topStat: "Lightning/Fire Res + Life", budget: "Topaz / Ruby Ring mit Life", endgame: "Amethyst / Prismatic Ring mit Life & Dual Res", trade: "+# to Maximum Life\n#% to Lightning Resistance", stats: [
               ["Elemental Resistances", "In Akt 2 unbedingt Lightning Res stacken!"],
@@ -2141,7 +2149,7 @@
         },
         {
           id: "ring2", label: "Ring 2",
-          current: { item: "Dusk Spiral (Ruby Ring)", status: "ok", badge: "✓ SOLIDE", note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!" },
+          current: { item: "Dusk Spiral (Ruby Ring)", status: "ok", badge: "SOLIDE", note: "+29% Fire Res, +24 Life & +9 All Attributes sind aktuell richtig gut — erstmal behalten!" },
           phases: {
             p1: { name: "Resi / Mana Ring", rarity: "rare", topStat: "Fire/Cold Res + Life", budget: "Ring mit Resistenzen + Life", endgame: "Dual Res + Life", trade: "+# to Maximum Life\n#% to Fire Resistance", stats: [
               ["Resistances + Life", "Ausgleich zu Ring 1."],
@@ -2163,7 +2171,7 @@
         },
         {
           id: "belt", label: "Belt",
-          current: { item: "Beryl Linen Belt of the Newt (iLvl 5!!)", status: "crit", badge: "🚨 TAUSCHEN", note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!" },
+          current: { item: "Beryl Linen Belt of the Newt (iLvl 5!!)", status: "crit", badge: "TAUSCHEN", note: "Größte Baustelle! iLvl 5 mit nur +13 Mana & 1.2 Life Regen. Sofort einen iLvl 25–33 Belt mit Max Life + Lightning/Cold Res beim Händler/Trade holen!" },
           phases: {
             p1: { name: "Life / Charm Belt", rarity: "rare", topStat: "Max Life + 2 Res", budget: "Belt mit Maximum Life + Resistenzen", endgame: "2-Charm-Slot Belt mit Life & Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Gürtel liefert viel flaches Leben."],
@@ -2186,7 +2194,7 @@
         },
         {
           id: "boots", label: "Boots",
-          current: { item: "Vortex Trail (Threaded Shoes, 0% MS!)", status: "crit", badge: "🚨 TAUSCHEN", note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen." },
+          current: { item: "Vortex Trail (Threaded Shoes, 0% MS!)", status: "crit", badge: "TAUSCHEN", note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen." },
           phases: {
             p1: { name: "Movement Speed Boots", rarity: "magic", topStat: "15–20% Move Speed + Res", budget: "Hauptsache Movement Speed! (Hands-Free = Laufen)", endgame: "20% Movement Speed + Life + Res", trade: "#% increased Movement Speed\n+# to Maximum Life", stats: [
               ["Movement Speed", "Dein einziger 'aktiver Skill' ist Laufen — je schneller, desto besser!"],
@@ -2208,7 +2216,7 @@
         },
         {
           id: "flasks", label: "Flasks & Charms",
-          current: { item: "Grand Life/Mana Flask + Ruby Charm", status: "warn", badge: "⚠️ UPGRADE", note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!" },
+          current: { item: "Grand Life/Mana Flask + Ruby Charm", status: "warn", badge: "UPGRADE", note: "Flasks sind gut, aber durch Sun Clan Relic hast du Platz für einen 2. Charm — pack dir bei -60% Lightning Res sofort einen Topaz Charm dazu!" },
           phases: {
             p1: { name: "Life Flask + Thawing Charm", rarity: "magic", topStat: "Instant/Recovery + Freeze Schutz", budget: "Aktuelle Life Flask + Freeze Charm", endgame: "Instant Recovery Life Flask + Thawing Charm", trade: "Thawing Charm\nLife Flask", stats: [
               ["Life Flask", "Mit 'Recover immediately' oder hoher Recovery."],
@@ -2429,7 +2437,7 @@
         { id: "q1", act: "Akt 1", name: "The King in the Mists (Freythorn)", reward: "+30 Permanent Spirit (Gembloom Skull)", tip: "Überprüfen, ob du den Schädel im Inventar wirklich rechtsgeklickt hast!" },
         { id: "q2", act: "Akt 2", name: "Trial of the Sekhemas", reward: "1. Ascendancy (2 Punkte)", tip: "Dein aktueller Meilenstein Ende Akt 2 → Infernalist!" },
         { id: "q3", act: "Akt 2", name: "Kabala, Constrictor Queen (Keth)", reward: "+2 Passive Skill Points", tip: "Falls noch nicht gemacht, kurz mitnehmen." },
-        { id: "q4", act: "Akt 2", name: "Sisters of Garukhan (The Spires of Deshar)", reward: "+10% Lightning Resistance", tip: "🚨 FEHLT DIR LAUT POE.NINJA NOCH! Jetzt noch schnell abholen — gibt gratis +10% Lightning Res gegen deine -60%!" },
+        { id: "q4", act: "Akt 2", name: "Sisters of Garukhan (The Spires of Deshar)", reward: "+10% Lightning Resistance", tip: "FEHLT DIR LAUT POE.NINJA NOCH! Jetzt noch schnell abholen — gibt gratis +10% Lightning Res gegen deine -60%!" },
         { id: "q5", act: "Akt 3 (NÄCHSTES!)", name: "Ignagduk, the Bog Witch (The Azak Bog)", reward: "+30 Permanent Spirit (Gemrot Skull)", tip: "Zugang über The Matlan Waterways — UNBEDINGT machen & Schädel konsumieren (Total: 60 Spirit)!" },
         { id: "q6", act: "Akt 3", name: "Trial of Chaos (Temple of Chaos)", reward: "2. Ascendancy (Punkte 3 & 4)", tip: "Für Altered Flesh / Vassal of K'Tash." },
         { id: "q7", act: "Akt 4", name: "Karui Islands — Permanente Tattoos", reward: "Permanente Charakter-Boni (0 Spirit)", tip: "In Akt 4 gibt es keinen Spirit, aber starke permanente Tattoo-Upgrades." },
@@ -2438,7 +2446,7 @@
 
       const SPECTRES = [
         {
-          id: "plague_harvester", name: "Plague Harvester", tier: "early", tag: "Dein Spectre • S-Tier bis Endgame ⭐",
+          id: "plague_harvester", name: "Plague Harvester", tier: "early", tag: "Dein Spectre · S-Tier bis Endgame",
           zone: "Akt 2 — The Dreadnought (Wespe mit langen Flügeln)", spirit: "84 Base Spirit", dmg: "Physical Melee + Dash & Leech", stars: "★★★★★",
           pros: "Auch in v1.0 einer der besten Hands-Free-Spectres im ganzen Endgame! Eingebauter Gap-Closer-Dash, eigener Physical Leech & extrem schnelle Angriffe (ideal mit Rage III & Muster).",
           cons: "Teuer mit 84 Spirit pro Stück — unter ~250 Spirit laufen 1–2 Stück; 4+ Stück erst mit Endgame-Spirit."
@@ -2741,7 +2749,7 @@
               <h3 style="font-size:15px; color:${info.rarity === "unique" ? "#e08d4f" : info.rarity === "rare" ? "#fde047" : "#93c5fd"};">${info.name}</h3>
             </div>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <button class="btn primary sm" id="btnCopyTrade">📋 Trade-Stats kopieren</button>
+              <button class="btn primary sm" id="btnCopyTrade"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Trade-Stats kopieren</button>
               <label class="btn sm" style="cursor:pointer;">
                 <input type="checkbox" id="chkSlotEquipped" ${isEq ? "checked" : ""} style="accent-color:var(--auto);" />
                 Ausgerüstet
@@ -2763,7 +2771,7 @@
           ${slot.current ? `
             <div class="current-gear-box ${slot.current.status}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
-                <strong>🔎 Dein aktuelles Item (Tenuun Lvl 33): ${slot.current.item}</strong>
+                <strong>Dein aktuelles Item (Tenuun Lvl 33): ${slot.current.item}</strong>
                 <span class="slot-status-badge slot-status-${slot.current.status}">${slot.current.badge}</span>
               </div>
               <div class="muted">${slot.current.note}</div>
@@ -2829,8 +2837,8 @@
         `;
 
         container.innerHTML =
-          renderGroup("🟢 100% Auto / Hands-Free Armee", "auto", data.auto) +
-          renderGroup("🟡 Nur bei Bossen (1-Button)", "boss", data.boss);
+          renderGroup('<span class="status-dot auto"></span>100% Auto / Hands-Free Armee', "auto", data.auto) +
+          renderGroup('<span class="status-dot boss"></span>Nur bei Bossen (1-Button)', "boss", data.boss);
 
         container.querySelectorAll(".gem-chip").forEach(chip => {
           chip.addEventListener("click", () => {
@@ -3304,11 +3312,11 @@
           const { tenuunSet, endgameSet, respecSet, stageSet, userSet } = getTreeSets();
           const typeLbl = nd[5] ? "Infernalist Ascendancy" : nd[2] === "K" ? "Keystone" : nd[2] === "N" ? "Notable" : nd[2] === "J" ? "Jewel Socket" : nd[2] === "C" ? "Class Start" : nd[2] === "A" ? "Ascendancy Start" : "Passive";
           let statusLbl = "Nicht im Build", statusCls = "";
-          if (respecSet.has(id)) { statusLbl = "↩️ Optional Respec"; statusCls = "boss"; }
+          if (respecSet.has(id)) { statusLbl = "Optional Respec"; statusCls = "boss"; }
           else if (userSet.has(id)) { statusLbl = "✓ Selbst abgehakt"; statusCls = "auto"; }
           else if (tenuunSet.has(id)) { statusLbl = "✓ Tenuun Lvl 33"; statusCls = "boss"; }
-          else if (stageSet.has(id)) { statusLbl = "👉 JETZT skillen (Stufe)"; statusCls = "spirit"; }
-          else if (endgameSet.has(id)) { statusLbl = "🗺️ Späteres Endgame"; statusCls = "hybrid"; }
+          else if (stageSet.has(id)) { statusLbl = "JETZT skillen (Stufe)"; statusCls = "spirit"; }
+          else if (endgameSet.has(id)) { statusLbl = "Späteres Endgame"; statusCls = "hybrid"; }
 
           const canToggle = nd[2] !== "C" && nd[2] !== "A" && (endgameSet.has(id) || tenuunSet.has(id));
           const isChecked = !!state.treeUserAllocated[id];
@@ -3527,7 +3535,10 @@
         });
         document.getElementById("btnTreeFullscreen").addEventListener("click", () => {
           wrap.classList.toggle("is-fullscreen");
-          document.getElementById("btnTreeFullscreen").textContent = wrap.classList.contains("is-fullscreen") ? "✕ Schließen" : "⛶ Vollbild";
+          const isFs = wrap.classList.contains("is-fullscreen");
+          document.getElementById("btnTreeFullscreen").innerHTML = isFs
+            ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Schließen'
+            : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>Vollbild';
           requestAnimationFrame(() => resizeAndRenderTree(false));
         });
 
@@ -3698,11 +3709,11 @@
 
         const hintEl = document.getElementById("nextSpectreHint");
         if (s.free < 0) {
-          hintEl.innerHTML = `<span style="color:#fca5a5;">⚠️ Dir fehlen <strong>${Math.abs(s.free)} Spirit</strong> für diese Armee!</span>`;
+          hintEl.innerHTML = `<span style="color:#fca5a5;">Dir fehlen <strong>${Math.abs(s.free)} Spirit</strong> für diese Armee!</span>`;
         } else {
           const needed = Math.max(0, s.effSpectre - s.free);
           hintEl.innerHTML = needed === 0
-            ? `<span style="color:#86efac;">✅ Du hast genug freien Spirit für noch einen Spectre!</span>`
+            ? `<span style="color:#86efac;">Du hast genug freien Spirit für noch einen Spectre!</span>`
             : `Noch <strong>${needed} Spirit</strong> bis zum nächsten zusätzlichen Spectre.`;
         }
 
