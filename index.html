@@ -529,9 +529,9 @@
     .paperdoll-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      grid-auto-rows: 52px;
+      grid-auto-rows: 58px;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 14px;
       background:
         radial-gradient(ellipse 64% 58% at 50% 42%, rgba(245, 158, 11, 0.055), transparent 72%),
@@ -555,7 +555,10 @@
       justify-content: space-between;
       gap: 2px;
       overflow: hidden;
+      min-width: 0;
+      min-height: 0;
     }
+    .gear-slot .slot-top-stat { display: none; }
     .gear-slot::before {
       content: "";
       position: absolute;
@@ -582,9 +585,44 @@
     .slot-ring1   { grid-column: 3 / 4; grid-row: 4 / 5; }
     .slot-ring2   { grid-column: 6 / 7; grid-row: 4 / 5; }
     .slot-gloves  { grid-column: 2 / 4; grid-row: 5 / 7; }
-    .slot-belt    { grid-column: 4 / 6; grid-row: 6 / 7; }
+    .slot-belt    { grid-column: 4 / 6; grid-row: 6 / 7; flex-direction: row; align-items: center; gap: 8px; padding: 5px 8px; }
     .slot-boots   { grid-column: 6 / 8; grid-row: 5 / 7; }
     .slot-flasks  { grid-column: 2 / 8; grid-row: 7 / 8; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 9px; }
+
+    .belt-art-box {
+      width: 54px;
+      height: 38px;
+      flex-shrink: 0;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .belt-art-box img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.72));
+      transition: transform 0.22s var(--ease-out);
+      pointer-events: none;
+    }
+    .gear-slot:hover .belt-art-box img { transform: scale(1.07); }
+    .slot-belt-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      z-index: 1;
+    }
 
     .gear-slot.is-compact {
       padding: 4px;
@@ -604,11 +642,13 @@
     .gear-slot.is-compact .slot-label { font-size: 8px; letter-spacing: 0.25px; }
     .gear-slot.is-compact .slot-item-name { display: none; }
     .gear-slot.is-compact .slot-top-stat { display: none; }
-    .gear-slot.is-compact .slot-art-wrap { padding: 7px 3px 2px; width: 100%; height: 100%; }
+    .gear-slot.is-compact .slot-art-wrap { padding: 13px 4px 3px; width: 100%; height: 100%; }
 
     .slot-art-wrap {
       flex: 1;
+      min-width: 0;
       min-height: 0;
+      overflow: hidden;
       display: grid;
       place-items: center;
       padding: 2px;
@@ -616,9 +656,12 @@
       z-index: 1;
     }
     .slot-art-img {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      display: block;
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72));
       transition: transform 0.22s var(--ease-out);
       pointer-events: none;
@@ -634,7 +677,10 @@
     }
     .flask-tray-cell {
       width: 34px;
-      height: 38px;
+      height: 42px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
       border-radius: 6px;
       background: rgba(8, 10, 15, 0.85);
       border: 1px solid var(--border);
@@ -643,9 +689,12 @@
       padding: 3px;
     }
     .flask-tray-cell img {
+      width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
+      display: block;
       filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
     }
     .flask-tray-cell.is-empty {
@@ -806,6 +855,9 @@
     .bis-thumb {
       width: 38px;
       height: 38px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
       border-radius: 8px;
       background: rgba(8, 10, 15, 0.85);
       border: 1px solid var(--border);
@@ -817,10 +869,13 @@
     .bis-thumb.rarity-unique { border-color: rgba(224, 141, 79, 0.42); background: radial-gradient(circle, rgba(224, 141, 79, 0.15), rgba(8, 10, 15, 0.9)); }
     .bis-thumb.rarity-rare { border-color: rgba(250, 204, 21, 0.35); background: radial-gradient(circle, rgba(250, 204, 21, 0.1), rgba(8, 10, 15, 0.9)); }
     .bis-thumb.rarity-magic { border-color: rgba(96, 165, 250, 0.35); background: radial-gradient(circle, rgba(96, 165, 250, 0.12), rgba(8, 10, 15, 0.9)); }
-    .bis-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7)); }
+    .bis-thumb img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7)); }
     .insp-thumb {
       width: 44px;
       height: 44px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
       border-radius: 9px;
       background: rgba(8, 10, 15, 0.88);
       border: 1px solid var(--border-bright);
@@ -829,7 +884,38 @@
       padding: 4px;
       flex-shrink: 0;
     }
-    .insp-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7)); }
+    .insp-thumb img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7)); }
+
+    /* poe.ninja Stat Strip */
+    .stat-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      padding: 7px 11px;
+      margin-bottom: 12px;
+      background: rgba(8, 10, 15, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-pill-kv { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); }
+    .stat-pill-kv strong { font-weight: 700; color: var(--text); }
+    .stat-pill-kv strong.crit { color: #fca5a5; }
+    .stat-pill-kv strong.ok { color: #86efac; }
+    .stat-pill-kv strong.spirit { color: var(--spirit); }
+
+    .socket-tip-row {
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--text-dim);
+    }
+    .socket-tip-row strong { color: var(--text); }
     .bis-row:hover { background: var(--panel-hover); border-color: var(--border-bright); }
     .bis-row:active { transform: scale(0.992); }
     .bis-row.selected { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28); }
@@ -998,6 +1084,30 @@
       transform: translateY(-1px);
     }
     .gem-chip:active { transform: scale(0.96); }
+    .gem-chip.gem-owned { border-color: rgba(48, 209, 88, 0.42); background: rgba(48, 209, 88, 0.07); }
+    .gem-chip.gem-todo { opacity: 0.86; }
+    .gem-icon-wrap {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(8, 10, 15, 0.85);
+      border: 1px solid var(--border-bright);
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .gem-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
 
     .socket-dot {
       width: 10px;
@@ -1610,6 +1720,9 @@
     .gt-thumb {
       width: 38px;
       height: 38px;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
       border-radius: 8px;
       background: rgba(8, 10, 15, 0.85);
       border: 1px solid var(--border-bright);
@@ -1618,7 +1731,7 @@
       padding: 3px;
       flex-shrink: 0;
     }
-    .gt-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7)); }
+    .gt-thumb img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7)); }
     .gear-tooltip.rarity-unique .gt-head { background: linear-gradient(180deg, rgba(175, 96, 37, 0.25), rgba(175, 96, 37, 0.08)); }
     .gear-tooltip.rarity-rare .gt-head { background: linear-gradient(180deg, rgba(250, 204, 21, 0.16), rgba(250, 204, 21, 0.04)); }
     .gear-tooltip.rarity-magic .gt-head { background: linear-gradient(180deg, rgba(96, 165, 250, 0.18), rgba(96, 165, 250, 0.04)); }
@@ -1727,6 +1840,16 @@
         grid-column: auto !important;
         grid-row: auto !important;
         min-height: 88px;
+      }
+      .gear-slot .slot-top-stat { display: block; }
+      .slot-belt {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 6px 8px;
+      }
+      .belt-art-box {
+        width: 100%;
+        height: 40px;
       }
       .slot-flasks {
         grid-column: 1 / -1 !important;
@@ -1905,6 +2028,8 @@
 
           <div class="paperdoll-grid" id="paperdollGrid"></div>
 
+          <div class="stat-strip" id="tenuunStatStrip"></div>
+
           <div class="inspector" id="slotInspector"></div>
         </div>
 
@@ -1984,6 +2109,14 @@
               <span class="pill spirit" id="treePointCount">0 / 131 Punkte</span>
             </div>
             <div class="muted" id="treeStageDesc" style="margin-top:4px;"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-section-title">
+              <span>Nächste Einzelpunkte (Reihenfolge)</span>
+              <span class="muted" id="treeNextPathCount">0</span>
+            </div>
+            <div class="node-jump-list" id="treeNextPathList"></div>
           </div>
 
           <div>
@@ -2419,6 +2552,7 @@
             note: "27% Spirit, 39% Allies Damage & +6% Allies Ele Res sind super für den Start — aber es fehlt '+1/+2 to Level of all Minion Skills'!"
           },
           bis: { item: "Rattling Sceptre (Omen / Rattling Base)", kind: "Rare Base", base: "Rattling Sceptre", url: "https://poe2db.tw/us/Rattling_Sceptre", img: "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Scepters/Basetypes/Sceptre01.webp", keyStat: "+5 Minion Skills, 50–65% Spirit, Allies Damage & Attack/Cast Speed", why: "Gratis Skeletal Warriors für Muster & Pain Offering + maximaler Spirit- und Minion-Level-Skalierer." },
+          socketTip: "Zepter haben keine Runen-Sockel — achte stattdessen auf '+Level of all Minion Skills' und Spirit%.",
           phases: {
             p1: { name: "Rattling Sceptre", rarity: "rare", topStat: "+1–2 Minion Skills / Spirit", budget: "Rattling Sceptre (Shop/Drop) mit +1 Minion Skills", endgame: "Rattling Sceptre mit +2 Minion Skills & Spirit%", trade: "+Level of all Minion Skills\n#% increased Spirit\nAllies in your Presence deal #% increased Damage", stats: [
               ["+Level of all Minion Skills", "Stärkster Damage-Stat im ganzen Spiel für Minions."],
@@ -2464,6 +2598,7 @@
             note: "+21 ES, +13% Fire & +8% Cold Res sind okay. 32% Spell Crit wirkt allerdings nicht auf Minions — später mehr ES + Lightning Res."
           },
           bis: { item: "Prism Guardian", kind: "Unique", base: "Intricate Crest Shield", url: "https://poe2db.tw/us/Prism_Guardian", img: "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/PrismGuardian.webp", keyStat: "+50 Spirit, +1% Buff Res Eff. pro 100 Max Life, +10–20% All Ele Res", why: "Schlüsselschild für T15+: drückt deinen Spirit massiv nach oben für 4+ Plague Harvesters + vollen Zoo." },
+          socketTip: "Akt 2–3 Offhand: Storm Rune (+12% Lightning Res) oder Glacial Rune (+12% Cold Res). Endgame Shield: Soul Core für +All Ele Res.",
           phases: {
             p1: { name: "Energy Shield Focus", rarity: "rare", topStat: "+ES & Elemental Res", budget: "Beliebiger Focus mit Energy Shield & Resistenzen", endgame: "Oaksworn (Unique) oder Rare High-ES Focus", trade: "+# to Maximum Energy Shield\n#% to Elemental Resistances", stats: [
               ["Maximum Energy Shield", "Erster Puffer über deinem Leben."],
@@ -2505,6 +2640,7 @@
             note: "73 ES & +12 Life sind nett, aber null Resistenzen und kein +Minion Skills. Ziel: Ash Crown (+1 Minion) oder ES-Helm mit Lightning/Cold Res."
           },
           bis: { item: "Kamasan Tiara", kind: "Rare Base", base: "Lvl 75 ES-Helm (103 Base ES)", url: "https://poe2db.tw/us/Kamasan_Tiara", img: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Helmets/Basetypes/HelmetInt05.webp", keyStat: "+2 Minion Skills, 350–450+ ES, Max Life, Chaos/Ele Res", why: "Stärkste reine Energy-Shield-Basis im Endgame; Kampagne davor perfekt mit Ash Crown (+1 Minion Skills)." },
+          socketTip: "Akt 2–3: Storm Rune (+12% Lightning Res) oder Glacial Rune. Endgame: Iron Rune (+20% ES) oder Soul Core für +ES / Chaos Res.",
           phases: {
             p1: { name: "ES / Life Helmet", rarity: "rare", topStat: "Life + Resistances", budget: "Drop-Helm mit Leben & Resi", endgame: "Ash Crown (Unique) oder +1 Minion Helmet", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Basis-Überleben in Akt 1–2."],
@@ -2546,6 +2682,7 @@
             note: "+32 Spirit auf der Rüstung plus Fire/Cold Res ist stark! Behalten, bis du eine Chest mit mehr ES + Spirit (oder Enfolding Dawn) findest."
           },
           bis: { item: "Vile Robe", kind: "Rare Base", base: "Lvl 65 ES-Rüstung (171 Base ES)", url: "https://poe2db.tw/us/Vile_Robe", img: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.webp", keyStat: "+55–61 Spirit, 700–900+ ES, Max Life, Chaos/Ele Res", why: "Beste Pure-ES-Basis für hohe T15-Pools (ersetzt später das Kampagnen-Unique Enfolding Dawn)." },
+          socketTip: "Akt 2–3 (bis zu 2 Sockel): 2× Storm Rune (+24% Lightning Res) oder Glacial Rune. Endgame: 2× Iron Rune (+40% Armour/ES) oder Max ES Soul Cores.",
           phases: {
             p1: { name: "Enfolding Dawn / ES Chest", rarity: "unique", topStat: "+100 Spirit (Enfolding Dawn)", budget: "Rare Chest mit Life + ES + Res", endgame: "Enfolding Dawn (Unique) für riesigen frühen Spirit-Boost", trade: "Enfolding Dawn\n(oder Rare Body Armour: Life + Energy Shield + Resistances)", stats: [
               ["+100 Spirit (Enfolding Dawn)", "Falls verfügbar, verdoppelt es fast deine Armee in der Kampagne!"],
@@ -2588,6 +2725,7 @@
             note: "+18 Dex & Fire/Cold Res helfen bei Gem-Anforderungen, aber hat 0 Spirit & kein +Minion Skills. Ziel: Solar Amulet mit Spirit & Lightning Res!"
           },
           bis: { item: "Solar Amulet", kind: "Rare Base", base: "Implicit +(10–15) Spirit", url: "https://poe2db.tw/us/Solar_Amulet", img: "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/Basetypes/SolarAmulet.webp", keyStat: "+3 Minion Skills, +50–56 Explicit Spirit, %ES, Max Life + Anoint", why: "Unersetzlich durch das feste Spirit-Implicit und bis zu +3 Minion Skill Levels." },
+          socketTip: "Delirium Anoint (Distilled Emotions): Top-Wahl = 'The Noble Wolf' (+5% Spirit Res. Eff. +10 Dex) oder 'Patient Barrier' (+50% Max ES) bzw. 'Among the Hordes' (+3% MS + 10% Minion MS).",
           phases: {
             p1: { name: "Solar Amulet", rarity: "magic", topStat: "+Spirit Implicit & Life", budget: "Solar Amulet (gibt von Natur aus Spirit!)", endgame: "Solar Amulet mit +Spirit & +Minion Skills", trade: "Solar Amulet\n+# to Spirit\n+# to Maximum Life", stats: [
               ["Solar Amulet Base", "Hat automatisch +10 bis +15 Spirit als Implicit!"],
@@ -2628,6 +2766,7 @@
             note: "+1 Melee Skills & 13% Crit sind für Minions nutzlos, nur +7% Fire Res. Schnell gegen Handschuhe mit Lightning/Cold Res + Life/ES tauschen!"
           },
           bis: { item: "Sirenscale Gloves", kind: "Rare Base", base: "Lvl 80 ES-Handschuhe (54 Base ES)", url: "https://poe2db.tw/us/Sirenscale_Gloves", img: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Basetypes/GlovesInt06.webp", keyStat: "200+ ES, Max Life, Chaos + Ele Res, fehlende Str/Dex", why: "Höchste reine ES-Handschuh-Basis in PoE 2 (Midgame davor: Embellished Gloves)." },
+          socketTip: "Akt 2–3: Storm Rune (+12% Lightning Res) oder Glacial Rune. Endgame: Iron Rune (+20% ES) oder Chaos-Res-Soul-Core.",
           phases: {
             p1: { name: "ES / Life Gloves", rarity: "rare", topStat: "Life + 2x Res", budget: "Handschuhe mit Leben & Resistenzen", endgame: "ES Gloves mit Life + Res", trade: "+# to Maximum Life\n#% to Elemental Resistances", stats: [
               ["Maximum Life", "Überleben."],
@@ -2777,6 +2916,7 @@
             note: "Du hast aktuell 0% Movement Speed (96% Gesamt-Speed)! Für Hands-Free brauchst du dringend 15–25% Movement Speed + Resistenzen."
           },
           bis: { item: "Bones of Ullr", kind: "Unique", base: "Lattice Sandals", url: "https://poe2db.tw/us/Bones_of_Ullr", img: "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Boots/Uniques/BonesOfUllr.webp", keyStat: "20–30% Undead Minion Reservation Efficiency", why: "Bringt oft einen extra Spectre — später ab genug Spirit auch tauschebar gegen Sandsworn Sandals (35% MS + High ES)." },
+          socketTip: "Akt 2–3: Storm Rune (+12% Lightning Res) oder Glacial Rune. Endgame: Iron Rune (+20% ES) oder Movement-Speed-/Chaos-Res-Soul-Core.",
           phases: {
             p1: { name: "Movement Speed Boots", rarity: "magic", topStat: "15–20% Move Speed + Res", budget: "Hauptsache Movement Speed! (Hands-Free = Laufen)", endgame: "20% Movement Speed + Life + Res", trade: "#% increased Movement Speed\n+# to Maximum Life", stats: [
               ["Movement Speed", "Dein einziger 'aktiver Skill' ist Laufen — je schneller, desto besser!"],
@@ -2878,11 +3018,24 @@
         }
       ];
 
+      const TENUUN_OWNED_GEMS = new Set([
+        "Spectre: Plague Harvester (BEHALTEN!)",
+        "Brutality II",
+        "Demon Magus (Vassal of K'Tash)",
+        "Detonate Dead",
+        "Ravenous Swarm",
+        "Skeletal Warrior (von Rattling Sceptre)",
+        "Skeletal Warrior + Cleric / Sniper (Muster-Basis)",
+        "Pain Offering",
+        "Danse Macabre",
+        "Prolonged Duration I"
+      ]);
+
       const GEM_DATA = {
         p1: {
           auto: [
             {
-              main: { name: "Skeletal Arsonist / Skeletal Sniper", color: "r", spirit: "~36 Spirit/ea", desc: "Dein bester Übergangs-Minion in Akt 1–2, bis du Ende Akt 2 'Bind Spectre' bekommst." },
+              main: { name: "Skeletal Arsonist / Skeletal Sniper", color: "r", spirit: "~36 Spirit/ea", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchArsonistSkillGem.webp", desc: "Dein bester Übergangs-Minion in Akt 1–2, bis du Ende Akt 2 'Bind Spectre' bekommst." },
               links: [
                 { name: "Minion Splash I", color: "r", desc: "Flächenschaden beim Durchlaufen der Kampagne." },
                 { name: "Rapid Attacks", color: "g", desc: "Schnellere Angriffe für alle Minions." },
@@ -2890,14 +3043,14 @@
               ]
             },
             {
-              main: { name: "Skeletal Warrior (von Rattling Sceptre)", color: "r", spirit: "0 Spirit (Gratis)", desc: "Kommt gratis mit dem Zepter. Tankt vorne und zählt später als eigener Typ für 'Muster'!" },
+              main: { name: "Skeletal Warrior (von Rattling Sceptre)", color: "r", spirit: "0 Spirit (Gratis)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchWarriorSkillGem.webp", desc: "Kommt gratis mit dem Zepter. Tankt vorne und zählt später als eigener Typ für 'Muster'!" },
               links: [
                 { name: "Meat Shield", color: "b", desc: "Macht die Skelette deutlich zäher." },
                 { name: "Minion Mastery", color: "b", desc: "+1 Gem-Level für Leben & Schaden." }
               ]
             },
             {
-              main: { name: "Raging Spirits", color: "r", spirit: "30 Spirit", desc: "Optionale Feuer-Totenköpfe (kannst du ab Akt 3 gegen Ravenous Swarm tauschen, wenn du 0-Button willst)." },
+              main: { name: "Raging Spirits", color: "r", spirit: "30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchReservationRagingSpiritsSkillGem.webp", desc: "Optionale Feuer-Totenköpfe (kannst du ab Akt 3 gegen Ravenous Swarm tauschen, wenn du 0-Button willst)." },
               links: [
                 { name: "Feeding Frenzy", color: "b", desc: "Mehr Minion-Schaden." },
                 { name: "Fire Attunement", color: "r", desc: "Extra Feuerschaden." }
@@ -2906,7 +3059,7 @@
           ],
           boss: [
             {
-              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "NUR BEI BOSSEN drücken! Opfert kurz ein Skelett und gibt deiner gesamten Armee einen riesigen Speed- & Schadens-Boost." },
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "NUR BEI BOSSEN drücken! Opfert kurz ein Skelett und gibt deiner gesamten Armee einen riesigen Speed- & Schadens-Boost." },
               links: [
                 { name: "Prolonged Duration", color: "b", desc: "Verlängert die Buff-Dauer beim Boss." },
                 { name: "Magnified Area", color: "b", desc: "Vergrößert die Aura auf alle deine Fernkampf-Minions." }
@@ -2917,7 +3070,7 @@
         p2: {
           auto: [
             {
-              main: { name: "Spectre: Plague Harvester (BEHALTEN!)", color: "b", spirit: "84 Base Spirit", desc: "Dein aktueller Spectre aus Akt 2 Dreadnought ist bereits S-Tier Endgame! Hat Gap-Closer-Dash, eigenen Physical Leech & extrem schnelle Angriffe. (Günstigere Alternative bei wenig Spirit: Vaal Guard ~55 Spirit)." },
+              main: { name: "Spectre: Plague Harvester (BEHALTEN!)", color: "b", spirit: "84 Base Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchBindSpectreSkillGem.webp", desc: "Dein aktueller Spectre aus Akt 2 Dreadnought ist bereits S-Tier Endgame! Hat Gap-Closer-Dash, eigenen Physical Leech & extrem schnelle Angriffe. (Günstigere Alternative bei wenig Spirit: Vaal Guard ~55 Spirit)." },
               links: [
                 { name: "Brutality II", color: "r", desc: "Hast du schon! Starker physischer Multiplikator für die Wespe." },
                 { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-More-Damage & Aggressivität." },
@@ -2925,7 +3078,7 @@
               ]
             },
             {
-              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (1.0 Ascendancy!)", desc: "Der Hands-Free-Trick: Sockle Detonate Dead DIREKT in deinen Demon Magus — er sprengt Leichen vollautomatisch mit 0 Tasten für dich! (Gesockelte Spells manuell nachleveln!)" },
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (1.0 Ascendancy!)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDemonMagusSkillGem.webp", desc: "Der Hands-Free-Trick: Sockle Detonate Dead DIREKT in deinen Demon Magus — er sprengt Leichen vollautomatisch mit 0 Tasten für dich! (Gesockelte Spells manuell nachleveln!)" },
               links: [
                 { name: "Detonate Dead", color: "b", desc: "Magus sprengt getötete Mobs automatisch — riesiger Map-Clear!" },
                 { name: "Rapid Casting II", color: "b", desc: "Magus castet deutlich schneller." },
@@ -2933,7 +3086,7 @@
               ]
             },
             {
-              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "v1.0 Buff: Greift 40% schneller an & läuft PERMANENT! Arbeitet als zweiter physischer Schwarm neben Plague Harvester." },
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchRavenousSwarmSkillGem.webp", desc: "v1.0 Buff: Greift 40% schneller an & läuft PERMANENT! Arbeitet als zweiter physischer Schwarm neben Plague Harvester." },
               links: [
                 { name: "Brutality II", color: "r", desc: "Hast du schon — starker Phys-Multiplikator." },
                 { name: "Rapid Attacks I / II", color: "g", desc: "Noch schnellere Swarm-Hits." },
@@ -2941,7 +3094,7 @@
               ]
             },
             {
-              main: { name: "Skeletal Warrior + Cleric / Sniper (Muster-Basis)", color: "b", spirit: "0 + ~25 Spirit", desc: "Gratis Warriors vom Zepter (mit Meat Shield + Sacrificial Lamb I + Last Gasp) als Tank & Pain-Offering-Opfer + 1× Cleric für Heilung." },
+              main: { name: "Skeletal Warrior + Cleric / Sniper (Muster-Basis)", color: "b", spirit: "0 + ~25 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchClericSkillGem.webp", desc: "Gratis Warriors vom Zepter (mit Meat Shield + Sacrificial Lamb I + Last Gasp) als Tank & Pain-Offering-Opfer + 1× Cleric für Heilung." },
               links: [
                 { name: "Meat Shield", color: "b", desc: "Hält Frontline & Cleric am Leben." },
                 { name: "Sacrificial Lamb I", color: "r", desc: "Perfekt für Pain Offering." }
@@ -2950,7 +3103,7 @@
           ],
           boss: [
             {
-              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Beim normalen Laufen 0 Tasten — nur bei Bossen einmal stellen für massiven Attack/Cast-Speed & Damage!" },
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "Beim normalen Laufen 0 Tasten — nur bei Bossen einmal stellen für massiven Attack/Cast-Speed & Damage!" },
               links: [
                 { name: "Danse Macabre", color: "r", desc: "Hast du schon — stärkt den Offering-Buff!" },
                 { name: "Prolonged Duration I", color: "b", desc: "Längere Buff-Zeit." },
@@ -2962,7 +3115,7 @@
         p3: {
           auto: [
             {
-              main: { name: "Spectre: Plague Harvester (2–3x)", color: "b", spirit: "84 Base Spirit", desc: "Mit Ignagduk (+30), Gemcrust Skull (+40) & Lord of Horrors laufen 2–3+ Wespen plus der gesamte Muster-Zoo!" },
+              main: { name: "Spectre: Plague Harvester (2–3x)", color: "b", spirit: "84 Base Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchBindSpectreSkillGem.webp", desc: "Mit Ignagduk (+30), Gemcrust Skull (+40) & Lord of Horrors laufen 2–3+ Wespen plus der gesamte Muster-Zoo!" },
               links: [
                 { name: "Muster", color: "b", desc: "v1.0 Core-Support! Gibt massig More Damage pro unterschiedlichem aktivem Minion-Typ!" },
                 { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-Schadensmultiplikator." },
@@ -2971,7 +3124,7 @@
               ]
             },
             {
-              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", desc: "Automatischer Detonate-Dead-Sprengmeister (0 Spirit!)." },
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDemonMagusSkillGem.webp", desc: "Automatischer Detonate-Dead-Sprengmeister (0 Spirit!)." },
               links: [
                 { name: "Detonate Dead", color: "b", desc: "Auto-Corpse-Explosionen." },
                 { name: "Rapid Casting II", color: "b", desc: "Schnellere Casts." },
@@ -2979,7 +3132,7 @@
               ]
             },
             {
-              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "Permanenter v1.0-Schwarm + weiterer eigener Typ für 'Muster'." },
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchRavenousSwarmSkillGem.webp", desc: "Permanenter v1.0-Schwarm + weiterer eigener Typ für 'Muster'." },
               links: [
                 { name: "Brutality II", color: "r", desc: "Mehr Phys-Damage." },
                 { name: "Feeding Frenzy II", color: "b", desc: "Mehr Minion-Damage." },
@@ -2987,7 +3140,7 @@
               ]
             },
             {
-              main: { name: "Convalescence", color: "b", spirit: "30 Spirit", desc: "v1.0 ES-Sustain! (Altes Grim Feast verdoppelt in 1.0 kein ES mehr)." },
+              main: { name: "Convalescence", color: "b", spirit: "30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/ConvalescenceSkillGem.webp", desc: "v1.0 ES-Sustain! (Altes Grim Feast verdoppelt in 1.0 kein ES mehr)." },
               links: [
                 { name: "Second Wind III", color: "g", desc: "Extra Aufladung für Notfälle." },
                 { name: "Cooldown Recovery II", color: "b", desc: "Schneller wieder bereit." },
@@ -2995,7 +3148,7 @@
               ]
             },
             {
-              main: { name: "1× Skeletal Storm Mage + 1× Cleric (Muster-Zoo)", color: "b", spirit: "~25 Spirit/ea", desc: "Storm Mage setzt automatisch Shock (+20%+ Damage für alles!); Cleric heilt & belebt Minions." },
+              main: { name: "1× Skeletal Storm Mage + 1× Cleric (Muster-Zoo)", color: "b", spirit: "~25 Spirit/ea", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchStormSkillGem.webp", desc: "Storm Mage setzt automatisch Shock (+20%+ Damage für alles!); Cleric heilt & belebt Minions." },
               links: [
                 { name: "Shock + Elemental Penetration", color: "b", desc: "Auf Storm Mage für konstanten Boss-Shock." },
                 { name: "Meat Shield II + Elemental Army", color: "b", desc: "Auf Cleric für Überleben." }
@@ -3004,7 +3157,7 @@
           ],
           boss: [
             {
-              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Einziger aktiver Button beim Bosskampf." },
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "Einziger aktiver Button beim Bosskampf." },
               links: [
                 { name: "Magnified Area II", color: "b", desc: "Große Aura für alle Spectres." },
                 { name: "Meat Shield II", color: "b", desc: "Schützt den Offering-Spike davor, in Boss-AoEs sofort zu zerplatzen!" },
@@ -3017,7 +3170,7 @@
         p4: {
           auto: [
             {
-              main: { name: "Spectre: Plague Harvester (4+x — Lvl-97-Vorbild)", color: "b", spirit: "84 Base Spirit", desc: "Mit Prism Guardian + Beidat's Will + Bones of Ullr (500–600 Spirit) zerlegen 4+ Plague Harvesters jede T15+ Map." },
+              main: { name: "Spectre: Plague Harvester (4+x — Lvl-97-Vorbild)", color: "b", spirit: "84 Base Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchBindSpectreSkillGem.webp", desc: "Mit Prism Guardian + Beidat's Will + Bones of Ullr (500–600 Spirit) zerlegen 4+ Plague Harvesters jede T15+ Map." },
               links: [
                 { name: "Muster", color: "b", desc: "Skaliert mit deinem gesamten 6–7-Typen-Zoo." },
                 { name: "Feeding Frenzy II", color: "b", desc: "Pflicht-More-Damage Link." },
@@ -3027,7 +3180,7 @@
               ]
             },
             {
-              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", desc: "Vollautomatischer Corpse-Explosion-Turret auf deinem Rücken." },
+              main: { name: "Demon Magus (Vassal of K'Tash)", color: "b", spirit: "0 Spirit (Gratis)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchDemonMagusSkillGem.webp", desc: "Vollautomatischer Corpse-Explosion-Turret auf deinem Rücken." },
               links: [
                 { name: "Detonate Dead", color: "b", desc: "Auto-Clear." },
                 { name: "Rapid Casting II", color: "b", desc: "Schnellere Magus-Casts." },
@@ -3036,7 +3189,7 @@
               ]
             },
             {
-              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", desc: "Permanenter 1.0-Schwarm — volle Endgame-Links." },
+              main: { name: "Ravenous Swarm", color: "g", spirit: "30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchRavenousSwarmSkillGem.webp", desc: "Permanenter 1.0-Schwarm — volle Endgame-Links." },
               links: [
                 { name: "Brutality II", color: "r", desc: "Phys More Damage." },
                 { name: "Feeding Frenzy II", color: "b", desc: "Minion Damage." },
@@ -3046,7 +3199,7 @@
               ]
             },
             {
-              main: { name: "Muster-Zoo: Storm Mage + Brute + Cleric + Convalescence", color: "b", spirit: "Zoo + 30 Spirit", desc: "1× Storm Mage (Shock), 1× Brute (Culling Strike II + Amanamu's Tithe), 1× Cleric (Heal), Warriors (0 Spirit) & Convalescence (Second Wind III + Cooldown Recovery II)." },
+              main: { name: "Muster-Zoo: Storm Mage + Brute + Cleric + Convalescence", color: "b", spirit: "Zoo + 30 Spirit", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchStormSkillGem.webp", desc: "1× Storm Mage (Shock), 1× Brute (Culling Strike II + Amanamu's Tithe), 1× Cleric (Heal), Warriors (0 Spirit) & Convalescence (Second Wind III + Cooldown Recovery II)." },
               links: [
                 { name: "Culling Strike II (auf Brute)", color: "r", desc: "Exekutiert Bosse automatisch!" },
                 { name: "Shock (auf Storm Mage)", color: "b", desc: "Erhöht erlittenen Schaden auf Bossen." }
@@ -3055,7 +3208,7 @@
           ],
           boss: [
             {
-              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", desc: "Kurz beim Map-Boss oder Pinnacle-Boss stellen, danach nur ausweichen." },
+              main: { name: "Pain Offering", color: "b", spirit: "0 Spirit (Boss Button)", img: "https://cdn.poe2db.tw/image/Art/2DItems/Gems/New/WitchPainOfferingSkillGem.webp", desc: "Kurz beim Map-Boss oder Pinnacle-Boss stellen, danach nur ausweichen." },
               links: [
                 { name: "Magnified Area II", color: "b", desc: "Deckt die ganze Arena ab." },
                 { name: "Meat Shield II", color: "b", desc: "Hält den Spike am Leben." },
@@ -3225,6 +3378,7 @@
         renderFocusBanner();
         renderTabs();
         renderPaperdoll();
+        renderStatStrip();
         renderSlotInspector();
         renderBisList();
         renderGems();
@@ -3283,7 +3437,23 @@
                 ${cols.map(c => {
                   const items = p.focus.filter(f => f.col === c.key);
                   const colDone = items.filter(f => state.checkedFocus[f.id]).length;
-                  return `
+                  if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
                     <div class="focus-col">
                       <div class="focus-col-title">
                         <span class="focus-col-label"><span class="col-dot ${c.dot}"></span>${c.title}</span>
@@ -3291,7 +3461,23 @@
                       </div>
                       ${items.map(f => {
                         const checked = !!state.checkedFocus[f.id];
-                        return `
+                        if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
                           <label class="focus-item ${checked ? "done" : ""}">
                             <input type="checkbox" data-focus="${f.id}" ${checked ? "checked" : ""} />
                             <span class="focus-text">${f.text}</span>
@@ -3494,10 +3680,42 @@
               ? `<div class="flask-tray-cell is-empty" title="Leerer 2. Charm-Slot (Topaz Charm einlegen)">${escapeHtml(t.label)}</div>`
               : `<div class="flask-tray-cell" title="${escapeHtml(t.label)}"><img src="${t.src}" alt="${escapeHtml(t.label)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /></div>`
             ).join("");
+            if (slot.id === "belt") {
             return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
               <div class="gear-slot slot-flasks rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
                 <div class="flask-tray">${trayHtml}</div>
                 <div class="slot-flasks-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
                   <div class="slot-top">
                     <span class="slot-label">${slot.label}</span>
                     ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
@@ -3542,6 +3760,24 @@
         });
       }
 
+      function renderStatStrip() {
+        const el = document.getElementById("tenuunStatStrip");
+        if (!el) return;
+        const r = state.readiness || {};
+        const spirit = calcStats().totalSpirit;
+        const resCls = v => v < 0 ? "crit" : v >= 50 ? "ok" : "";
+        el.innerHTML = `
+          <span class="stat-pill-kv">Life <strong>${r.life ?? TENUUN_PROFILE.life}</strong></span>
+          <span class="stat-pill-kv">ES <strong>${r.es ?? TENUUN_PROFILE.es}</strong></span>
+          <span class="stat-pill-kv">Spirit <strong class="spirit">${spirit}</strong></span>
+          <span class="stat-pill-kv">Fire <strong class="${resCls(r.fireRes)}">${r.fireRes}%</strong></span>
+          <span class="stat-pill-kv">Cold <strong class="${resCls(r.coldRes)}">${r.coldRes}%</strong></span>
+          <span class="stat-pill-kv">Light <strong class="${resCls(r.lightRes)}">${r.lightRes}%</strong></span>
+          <span class="stat-pill-kv">Chaos <strong class="${r.chaosRes < 0 ? "crit" : ""}">${r.chaosRes}%</strong></span>
+          <span class="stat-pill-kv">MS <strong class="${parseInt(TENUUN_PROFILE.moveSpeed, 10) < 100 ? "crit" : "ok"}">${TENUUN_PROFILE.moveSpeed}</strong></span>
+        `;
+      }
+
       function renderBisList() {
         const container = document.getElementById("bisShoppingList");
         if (!container) return;
@@ -3551,6 +3787,22 @@
           const isEqP4 = !!state.equippedSlots[`p4_${slot.id}`];
           const kindCls = b.kind === "Unique" ? "bis-kind-unique" : "bis-kind-rare";
           const rarCls = b.kind === "Unique" ? "rarity-unique" : "rarity-rare";
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <div class="bis-row ${isSel ? "selected" : ""}" data-bis-slot="${slot.id}">
               <div class="bis-thumb ${rarCls}">${renderArtWithFallback(b.img, b.item, SLOT_SVGS[slot.id] || "", "")}</div>
@@ -3573,6 +3825,22 @@
         const jewelRows = BIS_JEWELS.map(j => {
           const kindCls = j.kind === "Unique" ? "bis-kind-unique" : "bis-kind-rare";
           const rarCls = j.kind === "Unique" ? "rarity-unique" : "rarity-rare";
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <div class="bis-row is-jewel">
               <div class="bis-thumb ${rarCls}">${renderArtWithFallback(j.img, j.item, "", "")}</div>
@@ -3679,6 +3947,12 @@
             </div>
           ` : ""}
 
+          ${slot.socketTip ? `
+            <div class="socket-tip-row">
+              <strong>Runen / Anoint:</strong> ${escapeHtml(slot.socketTip)}
+            </div>
+          ` : ""}
+
           <strong style="font-size:12px; color:var(--text-dim);">Must-Have Stat-Priorität:</strong>
           <ul class="stat-rank-list">
             ${info.stats.map((st, idx) => `
@@ -3712,30 +3986,42 @@
         const data = GEM_DATA[state.phase];
         const container = document.getElementById("gemListContainer");
 
+        const showOwnedHint = state.phase === "p2";
         const renderGroup = (title, badgeClass, items) => `
           <div class="gem-group-title"><span class="pill ${badgeClass}">${title}</span></div>
-          ${items.map(g => `
+          ${items.map(g => {
+            const mainDot = `<span class="socket-dot sock-${g.main.color}"></span>`;
+            const mainIcon = g.main.img
+              ? `<span class="gem-icon-wrap">${renderArtWithFallback(g.main.img, g.main.name, mainDot, "")}</span>`
+              : mainDot;
+            const mainOwned = showOwnedHint && TENUUN_OWNED_GEMS.has(g.main.name);
+            return `
             <div class="gem-card">
               <div class="gem-card-head">
                 <div class="gem-main-name">
-                  <span class="gem-chip" data-gemdesc="${escapeHtml(g.main.desc)}" data-gemname="${escapeHtml(g.main.name)}">
-                    <span class="socket-dot sock-${g.main.color}"></span>
-                    <strong>${g.main.name}</strong>
+                  <span class="gem-chip ${mainOwned ? "gem-owned" : ""}" data-gemdesc="${escapeHtml(g.main.desc)}" data-gemname="${escapeHtml(g.main.name)}">
+                    ${mainIcon}
+                    <strong>${mainOwned ? "✓ " : ""}${g.main.name}</strong>
                   </span>
                 </div>
                 <span class="pill spirit">${g.main.spirit}</span>
               </div>
               <div class="socket-chain">
-                ${g.links.length ? g.links.map((l, li) => `
-                  ${li > 0 ? '<span class="link-dash">─</span>' : '<span class="muted">Supports:</span>'}
-                  <span class="gem-chip" data-gemdesc="${escapeHtml(l.desc)}" data-gemname="${escapeHtml(l.name)}">
-                    <span class="socket-dot sock-${l.color}"></span>
-                    <span>${l.name}</span>
-                  </span>
-                `).join("") : '<span class="muted">Keine Support-Gems nötig — einfach aktivieren.</span>'}
+                ${g.links.length ? g.links.map((l, li) => {
+                  const supOwned = showOwnedHint && TENUUN_OWNED_GEMS.has(l.name);
+                  const supCls = showOwnedHint ? (supOwned ? "gem-owned" : "gem-todo") : "";
+                  return `
+                    ${li > 0 ? '<span class="link-dash">─</span>' : '<span class="muted">Supports:</span>'}
+                    <span class="gem-chip ${supCls}" data-gemdesc="${escapeHtml(l.desc)}" data-gemname="${escapeHtml(l.name)}">
+                      <span class="socket-dot sock-${l.color}"></span>
+                      <span>${supOwned ? "✓ " : ""}${l.name}</span>
+                    </span>
+                  `;
+                }).join("") : '<span class="muted">Keine Support-Gems nötig — einfach aktivieren.</span>'}
               </div>
             </div>
-          `).join("")}
+          `;
+          }).join("")}
         `;
 
         container.innerHTML =
@@ -4095,6 +4381,72 @@
         return lines.sort((a, b) => score(a) - score(b) || a.localeCompare(b));
       }
 
+      function computeNextStepPath(stageSet, allocatedSet, limit = 8) {
+        if (!T.e || !T.e.length) return [];
+        const adj = new Map();
+        for (const [u, v] of T.e) {
+          if (!adj.has(u)) adj.set(u, []);
+          if (!adj.has(v)) adj.set(v, []);
+          adj.get(u).push(v);
+          adj.get(v).push(u);
+        }
+        const sim = new Set(allocatedSet);
+        const remaining = [...stageSet].filter(id => !sim.has(id) && T.n[id]);
+        if (!remaining.length) return [];
+        const steps = [];
+
+        const isHighValue = id => T.n[id] && T.n[id][2] !== "S";
+
+        while (steps.length < limit) {
+          const frontier = [...stageSet].filter(id => {
+            if (sim.has(id) || !T.n[id]) return false;
+            return (adj.get(id) || []).some(nb => sim.has(nb));
+          });
+          if (!frontier.length) {
+            // Also include unallocated Ascendancy nodes belonging to stageSet if reachable only within asc tree
+            const ascFallback = [...stageSet].find(id => !sim.has(id) && T.n[id] && T.n[id][5] === 1 && isHighValue(id));
+            if (ascFallback !== undefined) {
+              steps.push(ascFallback);
+              sim.add(ascFallback);
+              continue;
+            }
+            break;
+          }
+
+          // BFS distance from each frontier node inside remaining stageSet to nearest unallocated high-value node
+          let bestId = frontier[0];
+          let bestScore = Infinity;
+          for (const fid of frontier) {
+            if (isHighValue(fid)) {
+              const ascPenalty = T.n[fid][5] ? 0.5 : 0;
+              if (ascPenalty < bestScore) { bestScore = ascPenalty; bestId = fid; }
+              continue;
+            }
+            // Short BFS inside stageSet \ sim
+            const q = [[fid, 1]];
+            const seen = new Set([fid]);
+            let foundDist = 999;
+            while (q.length) {
+              const [cur, d] = q.shift();
+              for (const nb of (adj.get(cur) || [])) {
+                if (sim.has(nb) || seen.has(nb) || !stageSet.has(nb)) continue;
+                if (isHighValue(nb)) { foundDist = d + 1; break; }
+                seen.add(nb);
+                q.push([nb, d + 1]);
+              }
+              if (foundDist < 999) break;
+            }
+            if (foundDist < bestScore) {
+              bestScore = foundDist;
+              bestId = fid;
+            }
+          }
+          steps.push(bestId);
+          sim.add(bestId);
+        }
+        return steps;
+      }
+
       function renderTreeSidebarAndStageBar() {
         const bar = document.getElementById("treeStageBar");
         if (!bar) return;
@@ -4122,6 +4474,30 @@
         document.getElementById("treePointCount").textContent =
           `${stageSet.size} / ${T.endgame.length} Punkte` + (userSet.size ? ` · ${userSet.size} abgehakt` : "");
 
+        // Step-by-step single-node sequence (next 8 points)
+        const allocatedUnion = new Set([...tenuunSet, ...userSet]);
+        const pathStageSet = stageIdx === 0 && T.stages[1] ? new Set(T.stages[1].nodes) : stageSet;
+        const stepPath = computeNextStepPath(pathStageSet, allocatedUnion, 8);
+        document.getElementById("treeNextPathCount").textContent = stepPath.length;
+        const pathList = document.getElementById("treeNextPathList");
+        pathList.innerHTML = stepPath.length ? stepPath.map((id, i) => {
+          const nd = T.n[id];
+          const isImp = nd[2] !== "S";
+          const kind = nd[5] ? "Asc" : nd[2] === "J" ? "Jewel" : nd[2] === "K" ? "Key" : nd[2] === "N" ? "Notable" : "Reise";
+          return `
+            <button type="button" class="node-jump-item" data-jump="${id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span class="step-badge">#${i + 1}</span>
+                  <strong style="color:${isImp ? "#fde68a" : "var(--text)"};">${nd[3]}</strong>
+                </span>
+                <span class="pill ${isImp ? "spirit" : ""}" style="font-size:10px;">${kind}</span>
+              </div>
+              <span class="muted" style="font-size:11px;">${(nd[4] || []).slice(0, 2).join(" • ")}</span>
+            </button>
+          `;
+        }).join("") : '<div class="muted">Alle Punkte dieser Stufe sind bereits vergeben.</div>';
+
         // Next notables/jewels/ascendancy in active stage not yet on Tenuun
         const nextNodes = [...stageSet]
           .filter(id => !tenuunSet.has(id) && T.n[id] && T.n[id][2] !== "S")
@@ -4133,6 +4509,22 @@
           const nd = T.n[id];
           const done = userSet.has(id);
           const tag = nd[5] ? "Ascendancy" : nd[2] === "J" ? "Jewel Socket" : nd[2] === "K" ? "Keystone" : "Notable";
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <button type="button" class="node-jump-item ${done ? "user-done" : ""}" data-jump="${id}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -4154,6 +4546,22 @@
         ownedList.innerHTML = ownedNodes.map(id => {
           const nd = T.n[id];
           const isRespec = T.respec.includes(id);
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <button type="button" class="node-jump-item" data-jump="${id}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
@@ -4481,6 +4889,22 @@
         const el = document.getElementById("ascChecklist");
         el.innerHTML = ASCENDANCY_STEPS.map(a => {
           const done = !!state.checkedAscendancy[a.id];
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <label class="check-row ${done ? "checked" : ""}">
               <input type="checkbox" data-asc="${a.id}" ${done ? "checked" : ""} />
@@ -4510,6 +4934,22 @@
         const el = document.getElementById("questChecklist");
         el.innerHTML = QUEST_STEPS.map(q => {
           const done = !!state.checkedQuests[q.id];
+          if (slot.id === "belt") {
+            return `
+              <div class="gear-slot slot-belt rarity-${rarity} ${isSel ? "selected" : ""} ${isEq ? "equipped" : ""}" data-slot="${slot.id}">
+                <div class="belt-art-box">${renderArtWithFallback(artSrc, displayName, silSvg, "")}</div>
+                <div class="slot-belt-body">
+                  <div class="slot-top">
+                    <span class="slot-label">${slot.label}</span>
+                    ${isEq ? '<span class="slot-check-badge">✓ OK</span>' : (showDiag ? `<span class="slot-status-badge slot-status-${cur.status}">${cur.badge}</span>` : "")}
+                  </div>
+                  <div class="slot-item-name" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displayName}</div>
+                  <div class="slot-top-stat" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${displaySub}</div>
+                </div>
+              </div>
+            `;
+          }
+
           return `
             <label class="check-row ${done ? "checked" : ""}">
               <input type="checkbox" data-quest="${q.id}" ${done ? "checked" : ""} />
@@ -4752,6 +5192,7 @@
           syncCalculatorInputs();
           renderCalculator();
           renderReadiness();
+          renderStatStrip();
         });
         num.addEventListener("input", () => {
           state.calc[key] = Math.max(0, Number(num.value) || 0);
@@ -4759,6 +5200,7 @@
           syncCalculatorInputs();
           renderCalculator();
           renderReadiness();
+          renderStatStrip();
         });
       };
 
@@ -4768,7 +5210,7 @@
 
       document.getElementById("chkBeidat").addEventListener("change", e => {
         state.calc.beidat = e.target.checked;
-        saveState(); renderCalculator(); renderReadiness();
+        saveState(); renderCalculator(); renderReadiness(); renderStatStrip();
       });
       document.getElementById("chkLordHorrors").addEventListener("change", e => {
         state.calc.lordHorrors = e.target.checked;
@@ -4818,15 +5260,15 @@
 
       document.getElementById("presetAct2").addEventListener("click", () => {
         Object.assign(state.calc, { baseSpirit: 189, maxLife: 520, beidat: false, lordHorrors: false, extraEff: 0, spectreCost: 84, spectres: 1, clerics: 0, levelMinions: 1, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
-        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness(); renderStatStrip();
       });
       document.getElementById("presetAct3").addEventListener("click", () => {
         Object.assign(state.calc, { baseSpirit: 219, maxLife: 900, beidat: false, lordHorrors: true, extraEff: 0, spectreCost: 84, spectres: 2, clerics: 1, levelMinions: 0, ravenousSwarm: true, convalescence: false, ragingSpirits: false, blasphemy: false });
-        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness(); renderStatStrip();
       });
       document.getElementById("presetMaps").addEventListener("click", () => {
         Object.assign(state.calc, { baseSpirit: 420, maxLife: 3500, beidat: true, lordHorrors: true, extraEff: 12, spectreCost: 84, spectres: 4, clerics: 1, levelMinions: 2, ravenousSwarm: true, convalescence: true, ragingSpirits: false, blasphemy: false });
-        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness();
+        saveState(); syncCalculatorInputs(); renderCalculator(); renderReadiness(); renderStatStrip();
       });
 
       // Readiness bindings
@@ -4840,7 +5282,7 @@
       ].forEach(([id, key]) => {
         document.getElementById(id).addEventListener("input", e => {
           state.readiness[key] = Number(e.target.value) || 0;
-          saveState(); renderReadiness();
+          saveState(); renderReadiness(); renderStatStrip();
         });
       });
 
