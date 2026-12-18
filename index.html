@@ -3367,6 +3367,7 @@
       let localUpdatedAt = (() => {
         try { return Number(localStorage.getItem(STORAGE_SYNC_TS_KEY) || "0") || 0; } catch { return 0; }
       })();
+      let editSeq = 0;
       let cloudPushTimer = null;
       let cloudSyncInFlight = false;
       let lastCloudPullAt = 0;
@@ -3452,6 +3453,7 @@
 
       async function pushCloudState() {
         if (!CLOUD_SYNC_ENABLED || cloudSyncInFlight) return;
+        const sentSeq = editSeq;
         const sentAt = localUpdatedAt || Date.now();
         localUpdatedAt = sentAt;
         const useForce = pendingCloudForce;
@@ -3467,7 +3469,7 @@
           });
           if (res.status === 409) {
             const conflictData = await res.json();
-            if (conflictData && conflictData.state && localUpdatedAt <= sentAt) {
+            if (conflictData && conflictData.state && editSeq === sentSeq) {
               state = normalizeState(conflictData.state);
               localUpdatedAt = Number(conflictData.updatedAt) || Date.now();
               writeLocalOnly(localUpdatedAt);
@@ -3481,16 +3483,18 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const savedAt = Number(data.updatedAt) || sentAt;
-          if (savedAt > localUpdatedAt) localUpdatedAt = savedAt;
-          writeLocalOnly(localUpdatedAt);
-          const hhmm = formatSyncTime(localUpdatedAt);
+          if (editSeq === sentSeq) {
+            localUpdatedAt = savedAt;
+            writeLocalOnly(localUpdatedAt);
+          }
+          const hhmm = formatSyncTime(savedAt);
           setSyncStatus("synced", "Cloud Sync", `PC ↔ Handy synchron${hhmm ? ` (Stand ${hhmm})` : ""} — Klick zum Aktualisieren`);
         } catch {
           pendingCloudForce = pendingCloudForce || useForce;
           setSyncStatus("offline", "Nur lokal", "Cloud-Sync gerade offline — lokal gespeichert");
         } finally {
           cloudSyncInFlight = false;
-          if (localUpdatedAt > sentAt && !cloudPushTimer) {
+          if (editSeq > sentSeq && !cloudPushTimer) {
             scheduleCloudPush(false, false);
           }
         }
@@ -3549,6 +3553,7 @@
       }
 
       function saveState(silent = true, opts = {}) {
+        editSeq += 1;
         localUpdatedAt = Date.now();
         writeLocalOnly(localUpdatedAt);
         if (!silent) showToast("Fortschritt gespeichert");
